@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 
 import 'lumen_theme_data.dart';
 
+/// App-level brightness selection for [LumenApp].
+enum LumenThemeMode { system, light, dark }
+
 /// Makes [LumenThemeData] available to descendant widgets.
 class LumenTheme extends InheritedWidget {
   const LumenTheme({
@@ -35,7 +38,7 @@ class LumenApp extends StatelessWidget {
     required this.home,
     required this.theme,
     this.darkTheme,
-    this.themeMode = ThemeMode.system,
+    this.themeMode = LumenThemeMode.system,
     this.debugShowCheckedModeBanner = false,
     super.key,
   });
@@ -43,7 +46,7 @@ class LumenApp extends StatelessWidget {
   final Widget home;
   final LumenThemeData theme;
   final LumenThemeData? darkTheme;
-  final ThemeMode themeMode;
+  final LumenThemeMode themeMode;
   final bool debugShowCheckedModeBanner;
 
   @override
@@ -55,9 +58,9 @@ class LumenApp extends StatelessWidget {
         final platformBrightness =
             MediaQuery.platformBrightnessOf(context);
         final useDark = switch (themeMode) {
-          ThemeMode.system => platformBrightness == Brightness.dark,
-          ThemeMode.light => false,
-          ThemeMode.dark => true,
+          LumenThemeMode.system => platformBrightness == Brightness.dark,
+          LumenThemeMode.light => false,
+          LumenThemeMode.dark => true,
         };
         final selected = useDark ? (darkTheme ?? theme) : theme;
         return LumenTheme(
