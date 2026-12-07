@@ -71,7 +71,7 @@ class LumenThemeData {
     final base = brightness == LumenBrightness.dark
         ? LumenColorScheme.dark
         : LumenColorScheme.light;
-    final palette = colors ?? _paletteFor(style, base);
+    final palette = colors ?? _paletteFor(style, base, brightness);
     return LumenThemeData(
       style: style,
       brightness: brightness,
@@ -108,6 +108,7 @@ class LumenThemeData {
   static LumenColorScheme _paletteFor(
     LumenStyle style,
     LumenColorScheme base,
+    LumenBrightness brightness,
   ) {
     final primary = switch (style) {
       LumenStyle.lumen => const Color(0xFF5B5BD6),
@@ -118,12 +119,13 @@ class LumenThemeData {
       LumenStyle.mono => const Color(0xFF27272A),
       LumenStyle.aurora => const Color(0xFF0D9488),
     };
-    final foreground = style == LumenStyle.mono && base == LumenColorScheme.light
+    final primaryForeground = style == LumenStyle.mono &&
+            brightness == LumenBrightness.light
         ? const Color(0xFFFFFFFF)
         : base.primaryForeground;
     return base.copyWith(
       primary: primary,
-      primaryForeground: foreground,
+      primaryForeground: primaryForeground,
       focus: primary,
     );
   }
