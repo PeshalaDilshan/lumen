@@ -68,4 +68,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(selected, 'two');
   });
+
+  testWidgets('Escape closes an open select and restores trigger focus',
+      (tester) async {
+    await tester.pumpWidget(themed(
+      LumenSelect<String>(options: options, onChanged: (_) {}),
+    ));
+    await tester.tap(find.text('Select an option'));
+    await tester.pumpAndSettle();
+    expect(find.text('One'), findsOneWidget);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+
+    expect(find.text('One'), findsNothing);
+    expect(tester.binding.focusManager.primaryFocus, isNotNull);
+  });
+
+  testWidgets('disabled select options cannot be activated', (tester) async {
+    String? selected;
+    await tester.pumpWidget(themed(
+      LumenSelect<String>(
+        options: const [
+          LumenSelectOption(value: 'locked', label: 'Locked', enabled: false),
+          LumenSelectOption(value: 'open', label: 'Open'),
+        ],
+        onChanged: (value) => selected = value,
+      ),
+    ));
+    await tester.tap(find.text('Select an option'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Locked'));
+    await tester.pumpAndSettle();
+    expect(selected, isNull);
+  });
 }

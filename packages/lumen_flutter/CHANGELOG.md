@@ -1,7 +1,8 @@
 ## 0.1.0
 
 - Add LumenSelect, LumenDropdownMenu, and LumenCombobox selection controls.
-- Add a shared anchored overlay foundation for selection menus.
+- Add shared anchored overlay, keyboard dismissal, focus traversal, and focus restoration.
+- Add reusable accessible menu-item interaction and keyboard activation.
 
 - Initial foundation scaffold.
 - Add custom color, spacing, radius, typography, and theme primitives.

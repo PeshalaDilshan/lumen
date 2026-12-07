@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import '../../foundation/lumen_theme.dart';
 import '../select/lumen_select.dart';
 import '../selection/lumen_menu_anchor.dart';
+import '../selection/lumen_menu_item.dart';
 import '../text_field/lumen_text_field.dart';
 
 /// A searchable single-value selector.
@@ -97,6 +98,7 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
               child: LumenTextField(
                 controller: _searchController,
                 placeholder: widget.searchPlaceholder,
+                autofocus: true,
                 onChanged: (value) => setState(() => _query = value),
               ),
             ),
@@ -124,13 +126,14 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          for (final option in filtered)
+                          for (var index = 0; index < filtered.length; index++)
                             _ComboboxOption<T>(
-                              option: option,
-                              selected: option.value == widget.value,
-                              onTap: option.enabled
+                              index: index,
+                              option: filtered[index],
+                              selected: filtered[index].value == widget.value,
+                              onTap: filtered[index].enabled
                                   ? () {
-                                      widget.onChanged?.call(option.value);
+                                      widget.onChanged?.call(filtered[index].value);
                                       _searchController.clear();
                                       setState(() => _query = '');
                                       close();
@@ -155,62 +158,47 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
   }
 }
 
-class _ComboboxOption<T> extends StatefulWidget {
+class _ComboboxOption<T> extends StatelessWidget {
   const _ComboboxOption({
+    required this.index,
     required this.option,
     required this.selected,
     required this.onTap,
   });
 
+  final int index;
   final LumenSelectOption<T> option;
   final bool selected;
   final VoidCallback? onTap;
 
   @override
-  State<_ComboboxOption<T>> createState() => _ComboboxOptionState<T>();
-}
-
-class _ComboboxOptionState<T> extends State<_ComboboxOption<T>> {
-  bool _hovered = false;
-
-  @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: EdgeInsets.symmetric(
-            horizontal: theme.spacing.sm,
-            vertical: theme.spacing.xs,
-          ),
-          decoration: BoxDecoration(
-            color: _hovered ? theme.colors.accent : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(theme.radius.sm),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  widget.option.label,
-                  style: theme.typography.body.copyWith(
-                    color: widget.option.enabled
-                        ? theme.colors.foreground
-                        : theme.colors.mutedForeground,
-                  ),
-                ),
+    return LumenMenuItem(
+      index: index,
+      enabled: option.enabled,
+      autofocus: false,
+      onPressed: onTap,
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              option.label,
+              style: theme.typography.body.copyWith(
+                color: option.enabled
+                    ? theme.colors.foreground
+                    : theme.colors.mutedForeground,
               ),
-              if (widget.selected)
-                Text('✓', style: theme.typography.body.copyWith(
-                  color: theme.colors.primary,
-                )),
-            ],
+            ),
           ),
-        ),
+          if (selected)
+            Text(
+              '✓',
+              style: theme.typography.body.copyWith(
+                color: theme.colors.primary,
+              ),
+            ),
+        ],
       ),
     );
   }

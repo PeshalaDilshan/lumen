@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_theme.dart';
 import '../selection/lumen_menu_anchor.dart';
+import '../selection/lumen_menu_item.dart';
 
 /// An action or value displayed inside [LumenDropdownMenu].
 class LumenDropdownMenuItem<T> {
@@ -50,12 +51,13 @@ class LumenDropdownMenu<T> extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            for (final item in items)
+            for (var index = 0; index < items.length; index++)
               _DropdownMenuTile<T>(
-                item: item,
-                onTap: item.enabled && onSelected != null
+                index: index,
+                item: items[index],
+                onTap: items[index].enabled && onSelected != null
                     ? () {
-                        onSelected!(item.value);
+                        onSelected!(items[index].value);
                         close();
                       }
                     : null,
@@ -67,59 +69,43 @@ class LumenDropdownMenu<T> extends StatelessWidget {
   }
 }
 
-class _DropdownMenuTile<T> extends StatefulWidget {
-  const _DropdownMenuTile({required this.item, required this.onTap});
+class _DropdownMenuTile<T> extends StatelessWidget {
+  const _DropdownMenuTile({
+    required this.index,
+    required this.item,
+    required this.onTap,
+  });
 
+  final int index;
   final LumenDropdownMenuItem<T> item;
   final VoidCallback? onTap;
 
   @override
-  State<_DropdownMenuTile<T>> createState() => _DropdownMenuTileState<T>();
-}
-
-class _DropdownMenuTileState<T> extends State<_DropdownMenuTile<T>> {
-  bool _hovered = false;
-
-  @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: EdgeInsets.symmetric(
-            horizontal: theme.spacing.sm,
-            vertical: theme.spacing.xs,
-          ),
-          decoration: BoxDecoration(
-            color: _hovered ? theme.colors.accent : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(theme.radius.sm),
-          ),
-          child: Row(
-            children: [
-              if (widget.item.leading != null) ...[
-                widget.item.leading!,
-                SizedBox(width: theme.spacing.sm),
-              ],
-              Expanded(
-                child: Text(
-                  widget.item.label,
-                  style: theme.typography.body.copyWith(
-                    color: !widget.item.enabled
-                        ? theme.colors.mutedForeground
-                        : widget.item.destructive
-                            ? theme.colors.destructive
-                            : theme.colors.foreground,
-                  ),
-                ),
+    return LumenMenuItem(
+      index: index,
+      enabled: item.enabled && onTap != null,
+      onPressed: onTap,
+      child: Row(
+        children: [
+          if (item.leading != null) ...[
+            item.leading!,
+            SizedBox(width: theme.spacing.sm),
+          ],
+          Expanded(
+            child: Text(
+              item.label,
+              style: theme.typography.body.copyWith(
+                color: !item.enabled
+                    ? theme.colors.mutedForeground
+                    : item.destructive
+                        ? theme.colors.destructive
+                        : theme.colors.foreground,
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

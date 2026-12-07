@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_theme.dart';
 import '../selection/lumen_menu_anchor.dart';
+import '../selection/lumen_menu_item.dart';
 
 /// An option displayed by [LumenSelect] and [LumenCombobox].
 class LumenSelectOption<T> {
@@ -139,11 +140,14 @@ class _SelectOptionList<T> extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final option in options)
+          for (var index = 0; index < options.length; index++)
             _SelectOptionTile<T>(
-              option: option,
-              selected: option.value == selectedValue,
-              onTap: option.enabled ? () => onSelected(option) : null,
+              index: index,
+              option: options[index],
+              selected: options[index].value == selectedValue,
+              onTap: options[index].enabled
+                  ? () => onSelected(options[index])
+                  : null,
             ),
         ],
       ),
@@ -151,69 +155,50 @@ class _SelectOptionList<T> extends StatelessWidget {
   }
 }
 
-class _SelectOptionTile<T> extends StatefulWidget {
+class _SelectOptionTile<T> extends StatelessWidget {
   const _SelectOptionTile({
+    required this.index,
     required this.option,
     required this.selected,
     required this.onTap,
   });
 
+  final int index;
   final LumenSelectOption<T> option;
   final bool selected;
   final VoidCallback? onTap;
 
   @override
-  State<_SelectOptionTile<T>> createState() => _SelectOptionTileState<T>();
-}
-
-class _SelectOptionTileState<T> extends State<_SelectOptionTile<T>> {
-  bool _hovered = false;
-
-  @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 40),
-          padding: EdgeInsets.symmetric(
-            horizontal: theme.spacing.sm,
-            vertical: theme.spacing.xs,
-          ),
-          decoration: BoxDecoration(
-            color: _hovered ? theme.colors.accent : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(theme.radius.sm),
-          ),
-          child: Row(
-            children: [
-              if (widget.option.leading != null) ...[
-                widget.option.leading!,
-                SizedBox(width: theme.spacing.sm),
-              ],
-              Expanded(
-                child: Text(
-                  widget.option.label,
-                  style: theme.typography.body.copyWith(
-                    color: widget.option.enabled
-                        ? theme.colors.foreground
-                        : theme.colors.mutedForeground,
-                  ),
-                ),
+    return LumenMenuItem(
+      index: index,
+      enabled: option.enabled,
+      onPressed: onTap,
+      child: Row(
+        children: [
+          if (option.leading != null) ...[
+            option.leading!,
+            SizedBox(width: theme.spacing.sm),
+          ],
+          Expanded(
+            child: Text(
+              option.label,
+              style: theme.typography.body.copyWith(
+                color: option.enabled
+                    ? theme.colors.foreground
+                    : theme.colors.mutedForeground,
               ),
-              if (widget.selected)
-                Text(
-                  '✓',
-                  style: theme.typography.body.copyWith(
-                    color: theme.colors.primary,
-                  ),
-                ),
-            ],
+            ),
           ),
-        ),
+          if (selected)
+            Text(
+              '✓',
+              style: theme.typography.body.copyWith(
+                color: theme.colors.primary,
+              ),
+            ),
+        ],
       ),
     );
   }
