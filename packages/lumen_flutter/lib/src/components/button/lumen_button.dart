@@ -1,6 +1,8 @@
-import 'package:flutter/gestures.dart';
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_color_scheme.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// Visual treatment for [LumenButton].
@@ -135,10 +137,8 @@ class _LumenButtonState extends State<LumenButton> {
                         SizedBox(
                           width: 14,
                           height: 14,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            valueColor:
-                                AlwaysStoppedAnimation<Color>(foreground),
+                          child: CustomPaint(
+                            painter: _LumenSpinnerPainter(foreground),
                           ),
                         ),
                         SizedBox(width: theme.spacing.sm),
@@ -155,7 +155,7 @@ class _LumenButtonState extends State<LumenButton> {
     );
   }
 
-  _ButtonPalette _buttonPalette(dynamic colors) {
+  _ButtonPalette _buttonPalette(LumenColorScheme colors) {
     return switch (widget.variant) {
       LumenButtonVariant.primary => _ButtonPalette(
           colors.primary,
@@ -186,4 +186,31 @@ class _ButtonPalette {
 
   final Color background;
   final Color foreground;
+}
+
+class _LumenSpinnerPainter extends CustomPainter {
+  const _LumenSpinnerPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+    final bounds = Offset.zero & size;
+    canvas.drawArc(
+      bounds.deflate(1),
+      -math.pi / 2,
+      math.pi * 1.45,
+      false,
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_LumenSpinnerPainter oldDelegate) =>
+      color != oldDelegate.color;
 }
