@@ -1,0 +1,218 @@
+import 'package:flutter/widgets.dart';
+
+import '../../foundation/lumen_theme.dart';
+import '../label/lumen_label.dart';
+
+/// A theme-aware text input built on Flutter's EditableText primitive.
+class LumenTextField extends StatefulWidget {
+  const LumenTextField({
+    this.controller,
+    this.focusNode,
+    this.label,
+    this.placeholder,
+    this.helperText,
+    this.errorText,
+    this.onChanged,
+    this.onSubmitted,
+    this.keyboardType,
+    this.textInputAction,
+    this.obscureText = false,
+    this.enabled = true,
+    this.readOnly = false,
+    this.autofocus = false,
+    this.minLines = 1,
+    this.maxLines = 1,
+    this.prefix,
+    this.suffix,
+    super.key,
+  }) : assert(minLines == null || maxLines == null || minLines <= maxLines);
+
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final String? label;
+  final String? placeholder;
+  final String? helperText;
+  final String? errorText;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final bool obscureText;
+  final bool enabled;
+  final bool readOnly;
+  final bool autofocus;
+  final int? minLines;
+  final int? maxLines;
+  final Widget? prefix;
+  final Widget? suffix;
+
+  @override
+  State<LumenTextField> createState() => _LumenTextFieldState();
+}
+
+class _LumenTextFieldState extends State<LumenTextField> {
+  late final TextEditingController _controller;
+  late final FocusNode _focusNode;
+  late final bool _ownsController;
+  late final bool _ownsFocusNode;
+  bool _focused = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsController = widget.controller == null;
+    _ownsFocusNode = widget.focusNode == null;
+    _controller = widget.controller ?? TextEditingController();
+    _focusNode = widget.focusNode ?? FocusNode();
+    _focusNode.addListener(_handleFocusChange);
+  }
+
+  void _handleFocusChange() {
+    if (mounted) setState(() => _focused = _focusNode.hasFocus);
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_handleFocusChange);
+    if (_ownsFocusNode) _focusNode.dispose();
+    if (_ownsController) _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    final colors = theme.colors;
+    final invalid = widget.errorText != null;
+    final borderColor = !widget.enabled
+        ? colors.border
+        : invalid
+            ? colors.destructive
+            : _focused
+                ? colors.focus
+                : colors.input;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (widget.label != null) ...[
+          LumenLabel(
+            isDisabled: !widget.enabled,
+            child: Text(widget.label!),
+          ),
+          SizedBox(height: theme.spacing.xs),
+        ],
+        AnimatedContainer(
+          duration: theme.effectiveMotionDuration,
+          curve: theme.motion.standard,
+          padding: EdgeInsets.symmetric(
+            horizontal: theme.spacing.md,
+            vertical: theme.spacing.sm,
+          ),
+          decoration: BoxDecoration(
+            color: widget.enabled ? colors.surface : colors.muted,
+            borderRadius: BorderRadius.circular(theme.radius.md),
+            border: Border.all(
+              color: borderColor,
+              width: _focused ? 1.5 : 1,
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (widget.prefix != null) ...[
+                widget.prefix!,
+                SizedBox(width: theme.spacing.sm),
+              ],
+              Expanded(
+                child: EditableText(
+                  controller: _controller,
+                  focusNode: _focusNode,
+                  style: theme.typography.body.copyWith(
+                    color: widget.enabled
+                        ? colors.foreground
+                        : colors.mutedForeground,
+                  ),
+                  cursorColor: colors.focus,
+                  backgroundCursorColor: colors.mutedForeground,
+                  selectionColor: colors.focus.withValues(alpha: 0.25),
+                  keyboardType: widget.keyboardType,
+                  textInputAction: widget.textInputAction,
+                  obscureText: widget.obscureText,
+                  readOnly: widget.readOnly || !widget.enabled,
+                  autofocus: widget.autofocus,
+                  minLines: widget.minLines,
+                  maxLines: widget.maxLines,
+                  onChanged: widget.onChanged,
+                  onSubmitted: widget.onSubmitted,
+                  enableInteractiveSelection: widget.enabled,
+                  textCapitalization: TextCapitalization.none,
+                ),
+              ),
+              if (widget.suffix != null) ...[
+                SizedBox(width: theme.spacing.sm),
+                widget.suffix!,
+              ],
+            ],
+          ),
+        ),
+        if (widget.errorText != null || widget.helperText != null) ...[
+          SizedBox(height: theme.spacing.xs),
+          Text(
+            widget.errorText ?? widget.helperText!,
+            style: theme.typography.label.copyWith(
+              color: invalid ? colors.destructive : colors.mutedForeground,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// Multi-line variant of [LumenTextField].
+class LumenTextArea extends StatelessWidget {
+  const LumenTextArea({
+    this.controller,
+    this.focusNode,
+    this.label,
+    this.placeholder,
+    this.helperText,
+    this.errorText,
+    this.onChanged,
+    this.minLines = 3,
+    this.maxLines = 6,
+    this.enabled = true,
+    super.key,
+  });
+
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final String? label;
+  final String? placeholder;
+  final String? helperText;
+  final String? errorText;
+  final ValueChanged<String>? onChanged;
+  final int minLines;
+  final int maxLines;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return LumenTextField(
+      controller: controller,
+      focusNode: focusNode,
+      label: label,
+      placeholder: placeholder,
+      helperText: helperText,
+      errorText: errorText,
+      onChanged: onChanged,
+      minLines: minLines,
+      maxLines: maxLines,
+      enabled: enabled,
+      keyboardType: TextInputType.multiline,
+      textInputAction: TextInputAction.newline,
+    );
+  }
+}

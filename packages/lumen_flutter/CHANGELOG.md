@@ -7,4 +7,5 @@
 ## Unreleased
 
 - Add reusable Label, Badge, Card, Separator, Avatar, and Skeleton components.
-- Add widget tests for the first core visual primitives.
+- Add TextField, TextArea, Checkbox, Radio, and Switch form controls.
+- Add widget tests for core visual primitives and form controls.
