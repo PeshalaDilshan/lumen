@@ -53,9 +53,9 @@ class _LumenButtonState extends State<LumenButton> {
     final background = disabled
         ? colors.muted
         : _pressed
-            ? palette.background.withAlpha((palette.background.alpha * 0.86).round())
+            ? _interactionColor(palette.background, theme.isDark, 0.14)
             : _hovered
-                ? palette.background.withAlpha((palette.background.alpha * 0.92).round())
+                ? _interactionColor(palette.background, theme.isDark, 0.08)
                 : palette.background;
     final foreground =
         disabled ? colors.mutedForeground : palette.foreground;
@@ -186,6 +186,14 @@ class _LumenButtonState extends State<LumenButton> {
         ),
     };
   }
+}
+
+Color _interactionColor(Color color, bool isDark, double amount) {
+  return Color.lerp(
+    color,
+    isDark ? const Color(0xFFFFFFFF) : const Color(0xFF000000),
+    amount,
+  )!;
 }
 
 class _ButtonPalette {
