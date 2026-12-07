@@ -60,10 +60,14 @@ void main() {
       ),
     );
 
-    final node = tester.getSemantics(find.byType(LumenButton));
-    expect(node.hasFlag(SemanticsFlag.isButton), isTrue);
-    expect(node.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
-    expect(node.hasFlag(SemanticsFlag.isEnabled), isFalse);
+    expect(
+      tester.getSemantics(find.byType(LumenButton)),
+      matchesSemantics(
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+      ),
+    );
     semantics.dispose();
   });
 }
