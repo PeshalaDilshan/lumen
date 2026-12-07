@@ -126,28 +126,46 @@ class _LumenTextFieldState extends State<LumenTextField> {
                 SizedBox(width: theme.spacing.sm),
               ],
               Expanded(
-                child: EditableText(
-                  controller: _controller,
-                  focusNode: _focusNode,
-                  style: theme.typography.body.copyWith(
-                    color: widget.enabled
-                        ? colors.foreground
-                        : colors.mutedForeground,
-                  ),
-                  cursorColor: colors.focus,
-                  backgroundCursorColor: colors.mutedForeground,
-                  selectionColor: colors.focus.withValues(alpha: 0.25),
-                  keyboardType: widget.keyboardType,
-                  textInputAction: widget.textInputAction,
-                  obscureText: widget.obscureText,
-                  readOnly: widget.readOnly || !widget.enabled,
-                  autofocus: widget.autofocus,
-                  minLines: widget.minLines,
-                  maxLines: widget.maxLines,
-                  onChanged: widget.onChanged,
-                  onSubmitted: widget.onSubmitted,
-                  enableInteractiveSelection: widget.enabled,
-                  textCapitalization: TextCapitalization.none,
+                child: Stack(
+                  alignment: AlignmentDirectional.centerStart,
+                  children: [
+                    EditableText(
+                      controller: _controller,
+                      focusNode: _focusNode,
+                      style: theme.typography.body.copyWith(
+                        color: widget.enabled
+                            ? colors.foreground
+                            : colors.mutedForeground,
+                      ),
+                      cursorColor: colors.focus,
+                      backgroundCursorColor: colors.mutedForeground,
+                      selectionColor: colors.focus.withOpacity(0.25),
+                      keyboardType: widget.keyboardType,
+                      textInputAction: widget.textInputAction,
+                      obscureText: widget.obscureText,
+                      readOnly: widget.readOnly || !widget.enabled,
+                      autofocus: widget.autofocus,
+                      minLines: widget.minLines,
+                      maxLines: widget.maxLines,
+                      onChanged: widget.onChanged,
+                      onSubmitted: widget.onSubmitted,
+                      enableInteractiveSelection: widget.enabled,
+                      textCapitalization: TextCapitalization.none,
+                    ),
+                    if (widget.placeholder != null)
+                      ValueListenableBuilder<TextEditingValue>(
+                        valueListenable: _controller,
+                        builder: (context, value, child) => value.text.isEmpty
+                            ? IgnorePointer(child: child)
+                            : const SizedBox.shrink(),
+                        child: Text(
+                          widget.placeholder!,
+                          style: theme.typography.body.copyWith(
+                            color: colors.mutedForeground,
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
               if (widget.suffix != null) ...[
