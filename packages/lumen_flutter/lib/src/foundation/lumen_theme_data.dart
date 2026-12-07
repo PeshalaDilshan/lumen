@@ -1,7 +1,10 @@
 import 'package:flutter/painting.dart';
 
+import 'lumen_breakpoints.dart';
 import 'lumen_color_scheme.dart';
+import 'lumen_motion.dart';
 import 'lumen_radius.dart';
+import 'lumen_shadows.dart';
 import 'lumen_spacing.dart';
 import 'lumen_typography.dart';
 
@@ -20,6 +23,9 @@ class LumenThemeData {
     required this.typography,
     this.spacing = const LumenSpacing(),
     this.radius = const LumenRadius(),
+    this.shadows = const LumenShadows(),
+    this.motion = const LumenMotion(),
+    this.breakpoints = const LumenBreakpoints(),
     this.motionDuration = const Duration(milliseconds: 180),
     this.reduceMotion = false,
   });
@@ -30,13 +36,16 @@ class LumenThemeData {
   final LumenTypography typography;
   final LumenSpacing spacing;
   final LumenRadius radius;
+  final LumenShadows shadows;
+  final LumenMotion motion;
+  final LumenBreakpoints breakpoints;
   final Duration motionDuration;
   final bool reduceMotion;
 
   bool get isDark => brightness == LumenBrightness.dark;
 
   Duration get effectiveMotionDuration =>
-      reduceMotion ? Duration.zero : motionDuration;
+      motion.resolve(motionDuration, reduceMotion: reduceMotion);
 
   factory LumenThemeData.light({
     LumenStyle style = LumenStyle.lumen,
@@ -66,6 +75,9 @@ class LumenThemeData {
     LumenColorScheme? colors,
     LumenSpacing spacing = const LumenSpacing(),
     LumenRadius radius = const LumenRadius(),
+    LumenShadows shadows = const LumenShadows(),
+    LumenMotion motion = const LumenMotion(),
+    LumenBreakpoints breakpoints = const LumenBreakpoints(),
     bool reduceMotion = false,
   }) {
     final base = brightness == LumenBrightness.dark
@@ -79,6 +91,9 @@ class LumenThemeData {
       typography: LumenTypography.defaults(color: palette.foreground),
       spacing: spacing,
       radius: radius,
+      shadows: shadows,
+      motion: motion,
+      breakpoints: breakpoints,
       reduceMotion: reduceMotion,
     );
   }
@@ -90,6 +105,9 @@ class LumenThemeData {
     LumenTypography? typography,
     LumenSpacing? spacing,
     LumenRadius? radius,
+    LumenShadows? shadows,
+    LumenMotion? motion,
+    LumenBreakpoints? breakpoints,
     Duration? motionDuration,
     bool? reduceMotion,
   }) {
@@ -100,6 +118,9 @@ class LumenThemeData {
       typography: typography ?? this.typography,
       spacing: spacing ?? this.spacing,
       radius: radius ?? this.radius,
+      shadows: shadows ?? this.shadows,
+      motion: motion ?? this.motion,
+      breakpoints: breakpoints ?? this.breakpoints,
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
     );
