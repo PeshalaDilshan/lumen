@@ -23,10 +23,14 @@ class LumenMenuAnchor extends StatefulWidget {
 class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   final OverlayPortalController _controller = OverlayPortalController();
   final LayerLink _layerLink = LayerLink();
+  final GlobalKey _targetKey = GlobalKey();
   final FocusNode _triggerFocusNode = FocusNode(debugLabel: 'Lumen menu trigger');
   final FocusScopeNode _menuFocusScopeNode =
       FocusScopeNode(debugLabel: 'Lumen menu');
   bool _isOpen = false;
+  bool _alignRight = false;
+  bool _openAbove = false;
+  double _menuWidth = 240;
 
   void _toggle() {
     if (_isOpen) {
@@ -35,9 +39,45 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
       _controller.show();
       setState(() => _isOpen = true);
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _isOpen) _menuFocusScopeNode.requestFocus();
+        if (!mounted || !_isOpen) return;
+        _measurePlacement();
+        _menuFocusScopeNode.requestFocus();
       });
     }
+  }
+
+  void _measurePlacement() {
+    final renderObject = _targetKey.currentContext?.findRenderObject();
+    if (renderObject is! RenderBox || !renderObject.hasSize) return;
+
+    final media = MediaQuery.of(context);
+    final targetOrigin = renderObject.localToGlobal(Offset.zero);
+    final targetSize = renderObject.size;
+    final safeRight = media.size.width - media.padding.right - 8;
+    final safeBottom = media.size.height - media.padding.bottom;
+    final safeTop = media.padding.top;
+    final maxWidth = (media.size.width - media.padding.horizontal - 16)
+        .clamp(0.0, double.infinity)
+        .toDouble();
+    final desiredWidth = widget.width ?? targetSize.width;
+    final nextWidth = desiredWidth.clamp(0.0, maxWidth).toDouble();
+    final nextAlignRight = targetOrigin.dx + nextWidth > safeRight;
+    final spaceBelow =
+        safeBottom - (targetOrigin.dy + targetSize.height);
+    final spaceAbove = targetOrigin.dy - safeTop;
+    final nextOpenAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
+
+    if (_menuWidth == nextWidth &&
+        _alignRight == nextAlignRight &&
+        _openAbove == nextOpenAbove) {
+      return;
+    }
+
+    setState(() {
+      _menuWidth = nextWidth;
+      _alignRight = nextAlignRight;
+      _openAbove = nextOpenAbove;
+    });
   }
 
   void _close({bool restoreFocus = true}) {
@@ -96,15 +136,21 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
             CompositedTransformFollower(
               link: _layerLink,
               showWhenUnlinked: false,
-              targetAnchor: Alignment.bottomLeft,
-              followerAnchor: Alignment.topLeft,
-              offset: const Offset(0, 4),
+              targetAnchor: Alignment(
+                _alignRight ? 1 : -1,
+                _openAbove ? -1 : 1,
+              ),
+              followerAnchor: Alignment(
+                _alignRight ? 1 : -1,
+                _openAbove ? 1 : -1,
+              ),
+              offset: Offset(0, _openAbove ? -4 : 4),
               child: FocusScope(
                 node: _menuFocusScopeNode,
                 child: FocusTraversalGroup(
                   policy: OrderedTraversalPolicy(),
                   child: Container(
-                    width: widget.width ?? 240,
+                    width: _menuWidth,
                     constraints: const BoxConstraints(maxHeight: 280),
                     decoration: BoxDecoration(
                       color: theme.colors.surface,
@@ -113,10 +159,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
                       boxShadow: theme.shadows.level2,
                     ),
                     clipBehavior: Clip.antiAlias,
-                    child: widget.menuBuilder(
-                      context,
-                      () => _close(),
-                    ),
+                    child: widget.menuBuilder(context, () => _close()),
                   ),
                 ),
               ),
@@ -124,6 +167,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
           ],
         ),
         child: CompositedTransformTarget(
+          key: _targetKey,
           link: _layerLink,
           child: Semantics(
             button: true,
