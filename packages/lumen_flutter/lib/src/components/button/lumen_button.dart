@@ -53,9 +53,9 @@ class _LumenButtonState extends State<LumenButton> {
     final background = disabled
         ? colors.muted
         : _pressed
-            ? palette.background.withOpacity(0.86)
+            ? palette.background.withAlpha((palette.background.alpha * 0.86).round())
             : _hovered
-                ? palette.background.withOpacity(0.92)
+                ? palette.background.withAlpha((palette.background.alpha * 0.92).round())
                 : palette.background;
     final foreground =
         disabled ? colors.mutedForeground : palette.foreground;
@@ -113,6 +113,13 @@ class _LumenButtonState extends State<LumenButton> {
               duration: theme.effectiveMotionDuration,
               curve: Curves.easeOut,
               width: widget.fullWidth ? double.infinity : null,
+              constraints: BoxConstraints(
+                minHeight: switch (widget.size) {
+                  LumenButtonSize.small => 36,
+                  LumenButtonSize.medium => 44,
+                  LumenButtonSize.large => 48,
+                },
+              ),
               padding: padding,
               decoration: BoxDecoration(
                 color: background,
