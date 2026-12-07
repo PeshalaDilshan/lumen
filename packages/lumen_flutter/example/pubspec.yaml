@@ -1,0 +1,17 @@
+name: lumen_flutter_example
+description: Example application for the lumen_flutter package.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  lumen_flutter:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
