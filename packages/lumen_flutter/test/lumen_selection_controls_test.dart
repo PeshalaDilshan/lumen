@@ -1,0 +1,71 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lumen_flutter/lumen_flutter.dart';
+
+void main() {
+  Widget themed(Widget child) => LumenTheme(
+        data: LumenThemeData.light(),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(child: child),
+        ),
+      );
+
+  const options = [
+    LumenSelectOption<String>(value: 'one', label: 'One'),
+    LumenSelectOption<String>(value: 'two', label: 'Two'),
+  ];
+
+  testWidgets('select opens options and reports selection', (tester) async {
+    String? selected;
+    await tester.pumpWidget(themed(
+      LumenSelect<String>(
+        options: options,
+        onChanged: (value) => selected = value,
+      ),
+    ));
+    await tester.tap(find.text('Select an option'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Two'));
+    await tester.pumpAndSettle();
+    expect(selected, 'two');
+  });
+
+  testWidgets('dropdown menu reports selected item', (tester) async {
+    String? selected;
+    await tester.pumpWidget(themed(
+      LumenDropdownMenu<String>(
+        items: const [
+          LumenDropdownMenuItem(value: 'edit', label: 'Edit'),
+          LumenDropdownMenuItem(value: 'delete', label: 'Delete'),
+        ],
+        onSelected: (value) => selected = value,
+        child: const Text('Actions'),
+      ),
+    ));
+    await tester.tap(find.text('Actions'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(selected, 'delete');
+  });
+
+  testWidgets('combobox filters options', (tester) async {
+    String? selected;
+    await tester.pumpWidget(themed(
+      LumenCombobox<String>(
+        options: options,
+        onChanged: (value) => selected = value,
+      ),
+    ));
+    await tester.tap(find.text('Select an option'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText), 'Tw');
+    await tester.pumpAndSettle();
+    expect(find.text('One'), findsNothing);
+    expect(find.text('Two'), findsOneWidget);
+    await tester.tap(find.text('Two'));
+    await tester.pumpAndSettle();
+    expect(selected, 'two');
+  });
+}

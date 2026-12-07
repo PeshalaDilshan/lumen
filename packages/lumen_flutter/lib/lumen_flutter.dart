@@ -22,3 +22,7 @@ export 'src/foundation/lumen_spacing.dart';
 export 'src/foundation/lumen_theme.dart';
 export 'src/foundation/lumen_theme_data.dart';
 export 'src/foundation/lumen_typography.dart';
+
+export 'src/components/combobox/lumen_combobox.dart';
+export 'src/components/dropdown_menu/lumen_dropdown_menu.dart';
+export 'src/components/select/lumen_select.dart';
