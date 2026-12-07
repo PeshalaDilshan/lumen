@@ -2,8 +2,6 @@
 ///
 /// This package intentionally uses Flutter's widget, rendering, and
 /// foundation layers without depending on Material or Cupertino widgets.
-library lumen_flutter;
-
 export 'src/components/button/lumen_button.dart';
 export 'src/foundation/lumen_breakpoints.dart';
 export 'src/foundation/lumen_color_scheme.dart';
