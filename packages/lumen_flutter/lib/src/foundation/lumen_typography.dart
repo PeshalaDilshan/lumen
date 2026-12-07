@@ -29,7 +29,7 @@ class LumenTypography {
         color: color,
         fontSize: 28,
         height: 1.2,
-        fontWeight: FontWeight.w650,
+        fontWeight: FontWeight.w600,
         letterSpacing: -0.7,
       ),
       title: TextStyle(
