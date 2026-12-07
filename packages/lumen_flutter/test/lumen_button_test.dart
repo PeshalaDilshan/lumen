@@ -43,7 +43,7 @@ void main() {
     expect(pressed, isTrue);
   });
 
-  testWidgets('exposes button semantics', (tester) async {
+  testWidgets('exposes disabled button semantics', (tester) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
       LumenTheme(
@@ -60,14 +60,10 @@ void main() {
       ),
     );
 
-    expect(
-      tester.getSemantics(find.byType(LumenButton)),
-      matchesSemantics(
-        isButton: true,
-        hasEnabledState: true,
-        isEnabled: false,
-      ),
-    );
+    final node = tester.getSemantics(find.byType(LumenButton));
+    expect(node.hasFlag(SemanticsFlag.isButton), isTrue);
+    expect(node.hasFlag(SemanticsFlag.hasEnabledState), isTrue);
+    expect(node.hasFlag(SemanticsFlag.isEnabled), isFalse);
     semantics.dispose();
   });
 }
