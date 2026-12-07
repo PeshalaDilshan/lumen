@@ -11,6 +11,10 @@ on:
       - "packages/lumen_flutter/**"
       - ".github/workflows/flutter.yml"
 
+concurrency:
+  group: flutter-package-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
