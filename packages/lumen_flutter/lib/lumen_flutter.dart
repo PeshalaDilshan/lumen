@@ -2,7 +2,13 @@
 ///
 /// This package intentionally uses Flutter's widget, rendering, and
 /// foundation layers without depending on Material or Cupertino widgets.
+export 'src/components/avatar/lumen_avatar.dart';
+export 'src/components/badge/lumen_badge.dart';
 export 'src/components/button/lumen_button.dart';
+export 'src/components/card/lumen_card.dart';
+export 'src/components/label/lumen_label.dart';
+export 'src/components/separator/lumen_separator.dart';
+export 'src/components/skeleton/lumen_skeleton.dart';
 export 'src/foundation/lumen_breakpoints.dart';
 export 'src/foundation/lumen_color_scheme.dart';
 export 'src/foundation/lumen_motion.dart';
