@@ -145,14 +145,21 @@ class LumenThemeData {
     LumenColorScheme base,
     LumenBrightness brightness,
   ) {
-    final primary = switch (style) {
-      LumenStyle.lumen => const Color(0xFF5B5BD6),
-      LumenStyle.slate => const Color(0xFF475569),
-      LumenStyle.mist => const Color(0xFF64748B),
-      LumenStyle.ember => const Color(0xFFEA580C),
-      LumenStyle.sage => const Color(0xFF4D7C5A),
-      LumenStyle.mono => const Color(0xFF27272A),
-      LumenStyle.aurora => const Color(0xFF0D9488),
+    final primary = switch ((style, brightness)) {
+      (LumenStyle.lumen, LumenBrightness.light) => const Color(0xFF5B5BD6),
+      (LumenStyle.slate, LumenBrightness.light) => const Color(0xFF475569),
+      (LumenStyle.mist, LumenBrightness.light) => const Color(0xFF64748B),
+      (LumenStyle.ember, LumenBrightness.light) => const Color(0xFFEA580C),
+      (LumenStyle.sage, LumenBrightness.light) => const Color(0xFF4D7C5A),
+      (LumenStyle.mono, LumenBrightness.light) => const Color(0xFF27272A),
+      (LumenStyle.aurora, LumenBrightness.light) => const Color(0xFF0D9488),
+      (LumenStyle.lumen, LumenBrightness.dark) => const Color(0xFF818CF8),
+      (LumenStyle.slate, LumenBrightness.dark) => const Color(0xFF94A3B8),
+      (LumenStyle.mist, LumenBrightness.dark) => const Color(0xFFCBD5E1),
+      (LumenStyle.ember, LumenBrightness.dark) => const Color(0xFFFB923C),
+      (LumenStyle.sage, LumenBrightness.dark) => const Color(0xFF86A98C),
+      (LumenStyle.mono, LumenBrightness.dark) => const Color(0xFFE4E4E7),
+      (LumenStyle.aurora, LumenBrightness.dark) => const Color(0xFF2DD4BF),
     };
     final primaryForeground = _contrastingForeground(primary);
 
