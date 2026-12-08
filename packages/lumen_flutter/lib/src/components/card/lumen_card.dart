@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// A themed content surface with optional interaction.
@@ -36,30 +37,41 @@ class _LumenCardState extends State<LumenCard> {
       LumenCardElevation.low => theme.shadows.level1,
       LumenCardElevation.medium => theme.shadows.level2,
     };
-    return MouseRegion(
-      cursor: widget.onTap == null
-          ? SystemMouseCursors.basic
-          : SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: theme.effectiveMotionDuration,
-          curve: Curves.easeOut,
-          padding: widget.padding ?? EdgeInsets.all(theme.spacing.lg),
-          decoration: BoxDecoration(
-            color: _hovered && widget.onTap != null
-                ? theme.colors.accent
-                : theme.colors.surface,
-            borderRadius: BorderRadius.circular(theme.radius.lg),
-            border: widget.showBorder
-                ? Border.all(color: theme.colors.border)
-                : null,
-            boxShadow: shadows,
+    final interactive = widget.onTap != null;
+    return Semantics(
+      button: interactive,
+      enabled: interactive,
+      child: LumenControlFocus(
+        enabled: interactive,
+        onActivate: widget.onTap,
+        borderRadius: theme.radius.lg,
+        child: MouseRegion(
+          cursor: interactive
+              ? SystemMouseCursors.click
+              : SystemMouseCursors.basic,
+          onEnter: (_) => setState(() => _hovered = true),
+          onExit: (_) => setState(() => _hovered = false),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: widget.onTap,
+            child: AnimatedContainer(
+              duration: theme.effectiveMotionDuration,
+              curve: Curves.easeOut,
+              constraints: BoxConstraints(minHeight: interactive ? 44 : 0),
+              padding: widget.padding ?? EdgeInsets.all(theme.spacing.lg),
+              decoration: BoxDecoration(
+                color: _hovered && interactive
+                    ? theme.colors.accent
+                    : theme.colors.surface,
+                borderRadius: BorderRadius.circular(theme.radius.lg),
+                border: widget.showBorder
+                    ? Border.all(color: theme.colors.border)
+                    : null,
+                boxShadow: shadows,
+              ),
+              child: widget.child,
+            ),
           ),
-          child: widget.child,
         ),
       ),
     );

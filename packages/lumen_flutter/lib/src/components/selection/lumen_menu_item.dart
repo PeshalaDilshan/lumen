@@ -74,7 +74,7 @@ class _LumenMenuItemState extends State<LumenMenuItem> {
               behavior: HitTestBehavior.opaque,
               onTap: widget.enabled ? widget.onPressed : null,
               child: Container(
-                constraints: const BoxConstraints(minHeight: 40),
+                constraints: const BoxConstraints(minHeight: 44),
                 padding: EdgeInsets.symmetric(
                   horizontal: theme.spacing.sm,
                   vertical: theme.spacing.xs,

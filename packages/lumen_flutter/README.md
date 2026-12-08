@@ -153,9 +153,9 @@ Interactive rows support pointer, keyboard, and semantic activation. Each row mu
 
 ## Accessibility and input
 
-- Buttons and interactive menu items support keyboard focus and activation.
-- Checkbox, radio, and switch controls support Space/Enter activation and have a minimum 44 × 44 logical-pixel hit area.
-- Selection controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.
+- Buttons, interactive cards, and menu items support keyboard focus and activation with visible focus feedback.
+- Checkbox, radio, and switch controls support Space/Enter activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area.
+- Buttons, menu items, and form controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.
 - Calendar, tabs, accordion, and interactive table rows provide keyboard interaction appropriate to each component.
 - Use meaningful labels for icon-only actions and verify contrast when supplying custom color schemes.
 - Set `reduceMotion: true` in `LumenThemeData` to disable theme-driven component transitions.

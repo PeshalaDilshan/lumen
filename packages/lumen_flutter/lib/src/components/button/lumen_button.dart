@@ -114,13 +114,7 @@ class _LumenButtonState extends State<LumenButton> {
               duration: theme.effectiveMotionDuration,
               curve: Curves.easeOut,
               width: widget.fullWidth ? double.infinity : null,
-              constraints: BoxConstraints(
-                minHeight: switch (widget.size) {
-                  LumenButtonSize.small => 36,
-                  LumenButtonSize.medium => 44,
-                  LumenButtonSize.large => 48,
-                },
-              ),
+              constraints: const BoxConstraints(minHeight: 44),
               padding: padding,
               decoration: BoxDecoration(
                 color: background,

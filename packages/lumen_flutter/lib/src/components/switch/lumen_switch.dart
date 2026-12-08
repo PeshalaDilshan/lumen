@@ -1,6 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// A compact on/off control.
@@ -24,16 +24,6 @@ class LumenSwitch extends StatelessWidget {
     if (_active) onChanged!(!value);
   }
 
-  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
-    if (!_active || event is! KeyDownEvent) return KeyEventResult.ignored;
-    if (event.logicalKey == LogicalKeyboardKey.space ||
-        event.logicalKey == LogicalKeyboardKey.enter) {
-      _toggle();
-      return KeyEventResult.handled;
-    }
-    return KeyEventResult.ignored;
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
@@ -41,9 +31,10 @@ class LumenSwitch extends StatelessWidget {
       child: Semantics(
         toggled: value,
         enabled: _active,
-        child: Focus(
-          canRequestFocus: _active,
-          onKeyEvent: _handleKeyEvent,
+        child: LumenControlFocus(
+          enabled: _active,
+          onActivate: _toggle,
+          borderRadius: theme.radius.full,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _active ? _toggle : null,

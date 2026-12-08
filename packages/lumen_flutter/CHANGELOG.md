@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Add keyboard activation and 44-point minimum hit targets to checkbox, radio, and switch controls.
+- Add keyboard activation, visible focus indicators, and 44-point minimum hit targets to checkbox, radio, and switch controls.
 - Preserve mixed-state semantics and complete the tristate checkbox cycle.
 - Add keyboard activation and semantic tap actions to accordion headers, calendar controls, and interactive table rows.
 - Prevent disabled select, combobox, and dropdown-menu triggers from opening through keyboard navigation.

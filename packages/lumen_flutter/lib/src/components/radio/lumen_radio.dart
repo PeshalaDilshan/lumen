@@ -1,6 +1,6 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// A single option in a radio selection group.
@@ -26,16 +26,6 @@ class LumenRadio<T> extends StatelessWidget {
     if (_active && value != groupValue) onChanged!(value);
   }
 
-  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
-    if (!_active || event is! KeyDownEvent) return KeyEventResult.ignored;
-    if (event.logicalKey == LogicalKeyboardKey.space ||
-        event.logicalKey == LogicalKeyboardKey.enter) {
-      _select();
-      return KeyEventResult.handled;
-    }
-    return KeyEventResult.ignored;
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
@@ -45,9 +35,10 @@ class LumenRadio<T> extends StatelessWidget {
         inMutuallyExclusiveGroup: true,
         checked: selected,
         enabled: _active,
-        child: Focus(
-          canRequestFocus: _active,
-          onKeyEvent: _handleKeyEvent,
+        child: LumenControlFocus(
+          enabled: _active,
+          onActivate: _select,
+          borderRadius: theme.radius.full,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: _active ? _select : null,
