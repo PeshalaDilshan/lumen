@@ -167,6 +167,7 @@ Dialog, sheet, popover, tooltip, and menu components share visual surface primit
 - Dialogs and sheets should handle short viewports and the software keyboard.
 - Anchored overlays should position relative to their trigger, flip when vertical space is limited, align within horizontal viewport bounds, constrain to available space, and respond to viewport changes.
 - Dismissal should restore focus when a meaningful trigger exists.
+- Breadcrumbs communicate hierarchy and current location; pagination is controlled by the application and must not own data-fetching or routing state. Both should expose navigation semantics and remain usable on narrow layouts.
 - Overlay transitions must use shared motion tokens and honor reduced motion.
 - Avoid implementing separate, subtly incompatible focus and dismissal systems for each overlay.
 
@@ -178,6 +179,7 @@ The current package includes:
 - **Primitives:** Button, ButtonGroup, Toggle, ToggleGroup, Label, Badge, Card, Separator, Avatar, Skeleton, Spinner, Empty, Kbd, Alert, Progress.
 - **Forms:** Field, FieldGroup, InputGroup, TextField, TextArea, Checkbox, Radio, Switch, Slider.
 - **Selection:** Select, Combobox, DropdownMenu.
+- **Navigation:** Breadcrumb, Pagination.
 - **Overlays:** Dialog, Sheet, Popover, Tooltip.
 - **Advanced:** Tabs, Accordion, Calendar, Table.
 

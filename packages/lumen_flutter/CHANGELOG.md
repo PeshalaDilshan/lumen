@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add controlled `LumenPagination` with compact page windows, optional first/last actions, and semantic current-page state.
+- Add horizontally scrollable `LumenBreadcrumb` navigation with keyboard-operable destinations and current-page semantics.
 - Add reusable `LumenSpinner`, `LumenEmpty`, and `LumenKbd` shared utility components.
 - Constrain anchored popovers to the visible viewport, flip above triggers when needed, and align to available horizontal space.
 - Keep the shared menu keyboard observer out of normal focus traversal.

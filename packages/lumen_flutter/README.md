@@ -69,6 +69,8 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenAvatar`, `LumenSkeleton`, `LumenSpinner`
 - `LumenEmpty` — reusable no-results and empty-state composition
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
+- `LumenBreadcrumb` — responsive hierarchy navigation
+- `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
 - `LumenProgress` — accessible determinate and indeterminate linear progress
 
@@ -85,6 +87,27 @@ LumenEmpty(
 )
 
 Row(children: const [Text('Open search'), LumenKbd(label: '⌘'), LumenKbd(label: 'K')])
+```
+
+### Navigation
+
+`LumenBreadcrumb` displays a hierarchy of destinations. Each item accepts a widget label and an optional callback; mark the current destination with `current: true`. The trail scrolls horizontally when it cannot fit. `LumenPagination` is controlled by the parent and reports the requested page through `onPageChanged`; it does not fetch data or mutate application state.
+
+```dart
+LumenBreadcrumb(
+  items: [
+    LumenBreadcrumbItem(label: const Text('Projects'), onPressed: openProjects),
+    LumenBreadcrumbItem(label: const Text('Design system'), onPressed: openDesignSystem),
+    LumenBreadcrumbItem(label: const Text('Components'), current: true),
+  ],
+)
+
+LumenPagination(
+  page: currentPage,
+  pageCount: totalPages,
+  onPageChanged: (page) => setState(() => currentPage = page),
+  showFirstLast: true,
+)
 ```
 
 ### Feedback and status
@@ -117,6 +140,7 @@ LumenProgress(
 - `LumenToggleGroup` — layout for related toggle controls
 - `LumenSlider` — keyboard- and screen-reader-accessible range input
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
+- `LumenBreadcrumb`, `LumenPagination`
 
 
 A toggle is a two-state button rather than a switch: use it for toolbar actions and view modes. A toggle group only arranges its children; it does not own selection state or impose a single-/multi-select policy. `LumenSlider` is controlled through `value` and `onChanged`, supports optional discrete `divisions`, arrow-key increments, and Home/End boundaries.
@@ -295,7 +319,7 @@ Interactive rows support pointer, keyboard, and semantic activation, visible foc
 
 ## Accessibility and input
 
-- Buttons, interactive cards, and menu items support keyboard focus and activation with visible focus feedback.
+- Buttons, interactive cards, menu items, breadcrumb destinations, and pagination controls support keyboard focus and activation with visible focus feedback.
 - Dialog and sheet content is placed in a scroll view to remain usable in short viewports. Prefer content that sizes itself naturally; avoid placing vertical `Expanded` or `Flexible` children directly inside their scrollable content.
 - Checkbox, radio, switch, and toggle controls support keyboard activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area. Sliders support arrow-key adjustment, Home/End boundaries, and semantic increase/decrease actions. Radio controls also move focus with arrow keys; keep related radio options together in focus traversal order.
 - Text fields expose their label, helper/error hint, enabled, read-only, and obscured state through semantics. Error messages are announced as live-region updates.

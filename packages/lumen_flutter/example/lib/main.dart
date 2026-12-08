@@ -24,6 +24,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
   bool _checked = true;
   String? _selectedPlan = 'Starter';
   DateTime? _selectedDate = DateTime.now();
+  int _page = 3;
 
   @override
   Widget build(BuildContext context) {
@@ -390,6 +391,48 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   ],
                                   alternatingRows: true,
                                   onRowTap: (index) {},
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Navigation',
+                                description: 'Hierarchical location and controlled page navigation.',
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    LumenBreadcrumb(
+                                      items: [
+                                        LumenBreadcrumbItem(
+                                          label: const Text('Workspace'),
+                                          onPressed: () {},
+                                        ),
+                                        LumenBreadcrumbItem(
+                                          label: const Text('Design system'),
+                                          onPressed: () {},
+                                        ),
+                                        const LumenBreadcrumbItem(
+                                          label: Text('Components'),
+                                          current: true,
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
+                                    LumenPagination(
+                                      page: _page,
+                                      pageCount: 24,
+                                      showFirstLast: true,
+                                      onPageChanged: (page) =>
+                                          setState(() => _page = page),
+                                    ),
+                                    SizedBox(height: theme.spacing.xs),
+                                    Text(
+                                      'Page $_page of 24',
+                                      textAlign: TextAlign.center,
+                                      style: theme.typography.label.copyWith(
+                                        color: colors.mutedForeground,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
                               SizedBox(height: theme.spacing.lg),
