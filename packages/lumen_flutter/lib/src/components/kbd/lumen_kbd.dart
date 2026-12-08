@@ -34,7 +34,6 @@ class LumenKbd extends StatelessWidget {
               label,
               style: theme.typography.label.copyWith(
                 color: theme.colors.foreground,
-                fontFeatures: const [],
               ),
             ),
           ),

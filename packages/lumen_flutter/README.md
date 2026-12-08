@@ -78,7 +78,7 @@ Use `LumenSpinner` for short-running indeterminate operations, `LumenEmpty` for 
 
 ```dart
 LumenEmpty(
-  icon: const Icon(Icons.inbox_outlined),
+  icon: const Text('✉'),
   title: const Text('No messages yet'),
   description: const Text('New conversations will appear here.'),
   action: LumenButton(onPressed: startMessage, child: const Text('New message')),
