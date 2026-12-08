@@ -122,6 +122,7 @@ Accessibility is part of component correctness.
 - Disabled controls must be skipped by traversal and ignore activation.
 - Use conventional key behavior: Enter/Space for activation, arrow keys for related options and tabs, and Escape for dismissible overlays.
 - Modal surfaces must keep focus within the active modal while open and restore focus to the invoking control when dismissed.
+- Shared key-event observer nodes must not introduce additional keyboard-traversal stops around the actual interactive control.
 - Do not create redundant nested focus targets or duplicate semantic actions.
 
 ### Semantics

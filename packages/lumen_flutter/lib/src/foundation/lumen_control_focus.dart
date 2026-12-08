@@ -33,8 +33,10 @@ class _LumenControlFocusState extends State<LumenControlFocus> {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return Focus(
-      canRequestFocus: widget.enabled,
-      skipTraversal: !widget.enabled,
+      // This ancestor observes key events from the actual control focus node.
+      // It must not become a second keyboard-traversal target.
+      canRequestFocus: false,
+      skipTraversal: true,
       onKeyEvent: widget.onKeyEvent,
       child: FocusableActionDetector(
         focusNode: widget.focusNode,
