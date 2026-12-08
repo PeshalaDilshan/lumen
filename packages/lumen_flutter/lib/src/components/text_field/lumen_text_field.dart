@@ -120,6 +120,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
             : _focused
                 ? colors.focus
                 : colors.input;
+    final semanticHint = widget.errorText ?? widget.helperText;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,28 +159,35 @@ class _LumenTextFieldState extends State<LumenTextField> {
                 child: Stack(
                   alignment: AlignmentDirectional.centerStart,
                   children: [
-                    EditableText(
-                      controller: _controller,
-                      focusNode: _focusNode,
-                      style: theme.typography.body.copyWith(
-                        color: widget.enabled
-                            ? colors.foreground
-                            : colors.mutedForeground,
+                    Semantics(
+                      label: widget.label,
+                      hint: semanticHint,
+                      enabled: widget.enabled,
+                      readOnly: widget.readOnly,
+                      obscured: widget.obscureText,
+                      child: EditableText(
+                        controller: _controller,
+                        focusNode: _focusNode,
+                        style: theme.typography.body.copyWith(
+                          color: widget.enabled
+                              ? colors.foreground
+                              : colors.mutedForeground,
+                        ),
+                        cursorColor: colors.focus,
+                        backgroundCursorColor: colors.mutedForeground,
+                        selectionColor: colors.focus.withOpacity(0.25),
+                        keyboardType: widget.keyboardType,
+                        textInputAction: widget.textInputAction,
+                        obscureText: widget.obscureText,
+                        readOnly: widget.readOnly || !widget.enabled,
+                        autofocus: widget.autofocus,
+                        minLines: widget.minLines,
+                        maxLines: widget.maxLines,
+                        onChanged: widget.onChanged,
+                        onSubmitted: widget.onSubmitted,
+                        enableInteractiveSelection: widget.enabled,
+                        textCapitalization: TextCapitalization.none,
                       ),
-                      cursorColor: colors.focus,
-                      backgroundCursorColor: colors.mutedForeground,
-                      selectionColor: colors.focus.withOpacity(0.25),
-                      keyboardType: widget.keyboardType,
-                      textInputAction: widget.textInputAction,
-                      obscureText: widget.obscureText,
-                      readOnly: widget.readOnly || !widget.enabled,
-                      autofocus: widget.autofocus,
-                      minLines: widget.minLines,
-                      maxLines: widget.maxLines,
-                      onChanged: widget.onChanged,
-                      onSubmitted: widget.onSubmitted,
-                      enableInteractiveSelection: widget.enabled,
-                      textCapitalization: TextCapitalization.none,
                     ),
                     if (widget.placeholder != null)
                       ValueListenableBuilder<TextEditingValue>(
@@ -204,12 +212,15 @@ class _LumenTextFieldState extends State<LumenTextField> {
             ],
           ),
         ),
-        if (widget.errorText != null || widget.helperText != null) ...[
+        if (semanticHint != null) ...[
           SizedBox(height: theme.spacing.xs),
-          Text(
-            widget.errorText ?? widget.helperText!,
-            style: theme.typography.label.copyWith(
-              color: invalid ? colors.destructive : colors.mutedForeground,
+          Semantics(
+            liveRegion: invalid,
+            child: Text(
+              semanticHint,
+              style: theme.typography.label.copyWith(
+                color: invalid ? colors.destructive : colors.mutedForeground,
+              ),
             ),
           ),
         ],

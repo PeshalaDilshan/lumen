@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// A month-based calendar for selecting a single date.
@@ -39,8 +40,6 @@ class _LumenCalendarState extends State<LumenCalendar> {
     return DateTime(now.year, now.month, now.day);
   }
 
-  // Supplying onChanged opts into controlled selection. This keeps null a
-  // meaningful externally controlled value, so callers can clear selection.
   bool get _isControlled =>
       widget.isControlled ||
       widget.selectedDate != null ||
@@ -64,8 +63,6 @@ class _LumenCalendarState extends State<LumenCalendar> {
         oldWidget.selectedDate != null ||
         oldWidget.onChanged != null;
     if (wasControlled && !_isControlled) {
-      // Preserve the last externally selected date when switching to
-      // uncontrolled mode.
       _internalSelected = oldWidget.selectedDate;
     }
 
@@ -232,17 +229,10 @@ class _CalendarNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-
-    return Focus(
-      onKeyEvent: (node, event) {
-        if (event is KeyDownEvent &&
-            (event.logicalKey == LogicalKeyboardKey.enter ||
-                event.logicalKey == LogicalKeyboardKey.space)) {
-          onPressed();
-          return KeyEventResult.handled;
-        }
-        return KeyEventResult.ignored;
-      },
+    return LumenControlFocus(
+      enabled: true,
+      onActivate: onPressed,
+      borderRadius: theme.radius.sm,
       child: Semantics(
         button: true,
         label: label,
@@ -250,12 +240,14 @@ class _CalendarNavButton extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onPressed,
-          child: Padding(
-            padding: EdgeInsets.all(theme.spacing.sm),
-            child: Text(
-              symbol,
-              style: theme.typography.title.copyWith(
-                color: theme.colors.foreground,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            child: Center(
+              child: Text(
+                symbol,
+                style: theme.typography.title.copyWith(
+                  color: theme.colors.foreground,
+                ),
               ),
             ),
           ),
@@ -292,33 +284,32 @@ class _CalendarDay extends StatelessWidget {
             : inVisibleMonth
                 ? theme.colors.foreground
                 : theme.colors.mutedForeground;
+    const weekdays = [
+      'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+    ];
+    const months = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December',
+    ];
     final dateLabel =
-        '${date.year}-${date.month.toString().padLeft(2, '0')}-'
-        '${date.day.toString().padLeft(2, '0')}';
+        '${weekdays[date.weekday - 1]}, ${months[date.month - 1]} ${date.day}, ${date.year}';
 
-    return Focus(
-      canRequestFocus: enabled,
-      onKeyEvent: (node, event) {
-        if (enabled &&
-            event is KeyDownEvent &&
-            (event.logicalKey == LogicalKeyboardKey.enter ||
-                event.logicalKey == LogicalKeyboardKey.space)) {
-          onPressed(date);
-          return KeyEventResult.handled;
-        }
-        return KeyEventResult.ignored;
-      },
+    return LumenControlFocus(
+      enabled: enabled,
+      onActivate: enabled ? () => onPressed(date) : null,
+      borderRadius: theme.radius.md,
       child: Semantics(
         button: true,
         selected: selected,
         enabled: enabled,
         label: dateLabel,
+        hint: today ? 'Today' : null,
         onTap: enabled ? () => onPressed(date) : null,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled ? () => onPressed(date) : null,
           child: Container(
-            height: 40,
+            height: 44,
             margin: const EdgeInsets.all(1),
             decoration: BoxDecoration(
               color: selected ? theme.colors.primary : const Color(0x00000000),

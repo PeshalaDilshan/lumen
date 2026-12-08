@@ -10,6 +10,7 @@ class LumenControlFocus extends StatefulWidget {
     required this.onActivate,
     required this.child,
     this.borderRadius = 6,
+    this.onKeyEvent,
     super.key,
   });
 
@@ -17,6 +18,7 @@ class LumenControlFocus extends StatefulWidget {
   final VoidCallback? onActivate;
   final Widget child;
   final double borderRadius;
+  final KeyEventResult Function(FocusNode node, KeyEvent event)? onKeyEvent;
 
   @override
   State<LumenControlFocus> createState() => _LumenControlFocusState();
@@ -28,32 +30,35 @@ class _LumenControlFocusState extends State<LumenControlFocus> {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return FocusableActionDetector(
-      enabled: widget.enabled,
-      onShowFocusHighlight: (value) {
-        if (_showFocus != value) setState(() => _showFocus = value);
-      },
-      shortcuts: const <ShortcutActivator, Intent>{
-        SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-        SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-      },
-      actions: <Type, Action<Intent>>{
-        ActivateIntent: CallbackAction<ActivateIntent>(
-          onInvoke: (intent) {
-            if (widget.enabled) widget.onActivate?.call();
-            return null;
-          },
-        ),
-      },
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: _showFocus ? theme.colors.focus : const Color(0x00000000),
-            width: 1.5,
+    return Focus(
+      onKeyEvent: widget.onKeyEvent,
+      child: FocusableActionDetector(
+        enabled: widget.enabled,
+        onShowFocusHighlight: (value) {
+          if (_showFocus != value) setState(() => _showFocus = value);
+        },
+        shortcuts: const <ShortcutActivator, Intent>{
+          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+          SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+        },
+        actions: <Type, Action<Intent>>{
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (intent) {
+              if (widget.enabled) widget.onActivate?.call();
+              return null;
+            },
           ),
-          borderRadius: BorderRadius.circular(widget.borderRadius),
+        },
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border.all(
+              color: _showFocus ? theme.colors.focus : const Color(0x00000000),
+              width: 1.5,
+            ),
+            borderRadius: BorderRadius.circular(widget.borderRadius),
+          ),
+          child: widget.child,
         ),
-        child: widget.child,
       ),
     );
   }

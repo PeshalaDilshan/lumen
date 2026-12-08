@@ -34,6 +34,13 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   bool _alignRight = false;
   bool _openAbove = false;
   double _menuWidth = 240;
+  double _menuMaxHeight = 280;
+
+  void _schedulePlacement() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _isOpen) _measurePlacement();
+    });
+  }
 
   void _toggle() {
     if (!widget.enabled && !_isOpen) return;
@@ -42,12 +49,18 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
     } else {
       _controller.show();
       setState(() => _isOpen = true);
+      _schedulePlacement();
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !_isOpen) return;
-        _measurePlacement();
         _menuFocusScopeNode.requestFocus();
       });
     }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_isOpen) _schedulePlacement();
   }
 
   void _measurePlacement() {
@@ -58,22 +71,29 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
     final targetOrigin = renderObject.localToGlobal(Offset.zero);
     final targetSize = renderObject.size;
     final safeRight = media.size.width - media.padding.right - 8;
-    final safeBottom = media.size.height - media.padding.bottom;
+    final safeBottom = media.size.height -
+        (media.viewInsets.bottom > media.padding.bottom
+            ? media.viewInsets.bottom
+            : media.padding.bottom);
     final safeTop = media.padding.top;
     final maxWidth = (media.size.width - media.padding.horizontal - 16)
-        .clamp(0.0, double.infinity)
+        .clamp(1.0, double.infinity)
         .toDouble();
     final desiredWidth = widget.width ?? targetSize.width;
-    final nextWidth = desiredWidth.clamp(0.0, maxWidth).toDouble();
+    final nextWidth = desiredWidth.clamp(1.0, maxWidth).toDouble();
     final nextAlignRight = targetOrigin.dx + nextWidth > safeRight;
     final spaceBelow =
-        safeBottom - (targetOrigin.dy + targetSize.height);
-    final spaceAbove = targetOrigin.dy - safeTop;
+        (safeBottom - (targetOrigin.dy + targetSize.height)).clamp(0.0, double.infinity);
+    final spaceAbove =
+        (targetOrigin.dy - safeTop).clamp(0.0, double.infinity);
     final nextOpenAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
+    final availableHeight = nextOpenAbove ? spaceAbove : spaceBelow;
+    final nextMaxHeight = (availableHeight - 8).clamp(1.0, 280.0).toDouble();
 
     if (_menuWidth == nextWidth &&
         _alignRight == nextAlignRight &&
-        _openAbove == nextOpenAbove) {
+        _openAbove == nextOpenAbove &&
+        _menuMaxHeight == nextMaxHeight) {
       return;
     }
 
@@ -81,6 +101,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
       _menuWidth = nextWidth;
       _alignRight = nextAlignRight;
       _openAbove = nextOpenAbove;
+      _menuMaxHeight = nextMaxHeight;
     });
   }
 
@@ -156,7 +177,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
                   policy: OrderedTraversalPolicy(),
                   child: LumenOverlaySurface(
                     width: _menuWidth,
-                    maxHeight: 280,
+                    maxHeight: _menuMaxHeight,
                     borderRadius: BorderRadius.circular(theme.radius.md),
                     child: widget.menuBuilder(context, () => _close()),
                   ),

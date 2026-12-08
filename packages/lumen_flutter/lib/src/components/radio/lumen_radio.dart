@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_control_focus.dart';
@@ -26,6 +27,22 @@ class LumenRadio<T> extends StatelessWidget {
     if (_active && value != groupValue) onChanged!(value);
   }
 
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (!_active || event is! KeyDownEvent) return KeyEventResult.ignored;
+    switch (event.logicalKey) {
+      case LogicalKeyboardKey.arrowRight:
+      case LogicalKeyboardKey.arrowDown:
+        node.nextFocus();
+        return KeyEventResult.handled;
+      case LogicalKeyboardKey.arrowLeft:
+      case LogicalKeyboardKey.arrowUp:
+        node.previousFocus();
+        return KeyEventResult.handled;
+      default:
+        return KeyEventResult.ignored;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
@@ -38,6 +55,7 @@ class LumenRadio<T> extends StatelessWidget {
         child: LumenControlFocus(
           enabled: _active,
           onActivate: _select,
+          onKeyEvent: _handleKeyEvent,
           borderRadius: theme.radius.full,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
