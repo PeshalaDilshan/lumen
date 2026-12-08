@@ -173,8 +173,8 @@ Dialog, sheet, popover, tooltip, and menu components share visual surface primit
 The current package includes:
 
 - **Foundations:** `LumenApp`, `LumenTheme`, `LumenThemeData`, color scheme, typography, spacing, radius, shadows, motion, and breakpoints.
-- **Primitives:** Button, Label, Badge, Card, Separator, Avatar, Skeleton.
-- **Forms:** TextField, TextArea, Checkbox, Radio, Switch.
+- **Primitives:** Button, ButtonGroup, Label, Badge, Card, Separator, Avatar, Skeleton, Alert, Progress.
+- **Forms:** Field, FieldGroup, InputGroup, TextField, TextArea, Checkbox, Radio, Switch.
 - **Selection:** Select, Combobox, DropdownMenu.
 - **Overlays:** Dialog, Sheet, Popover, Tooltip.
 - **Advanced:** Tabs, Accordion, Calendar, Table.

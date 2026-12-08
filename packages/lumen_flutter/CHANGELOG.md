@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Add composable `LumenAlert` with standard and destructive variants, independent content slots, and opt-in live-region announcements.
+- Add accessible determinate `LumenProgress` with theme-aware track/fill styling and percentage semantics.
+
 - Add composable `LumenInputGroup` and `LumenInputGroupAddon` with shared focus styling and leading, trailing, header, and footer slots.
 - Add responsive `LumenButtonGroup` with horizontal wrapping, vertical orientation, and optional group semantics label.
 - Allow text fields and text areas to disable their own surface decoration when embedded in a shared input group.

@@ -3,6 +3,7 @@
 /// This package intentionally uses Flutter's widget, rendering, and
 /// foundation layers without depending on Material or Cupertino widgets.
 export 'src/components/accordion/lumen_accordion.dart';
+export 'src/components/alert/lumen_alert.dart';
 export 'src/components/avatar/lumen_avatar.dart';
 export 'src/components/badge/lumen_badge.dart';
 export 'src/components/button/lumen_button.dart';
@@ -15,6 +16,7 @@ export 'src/components/input_group/lumen_input_group.dart';
 export 'src/components/button_group/lumen_button_group.dart';
 export 'src/components/label/lumen_label.dart';
 export 'src/components/popover/lumen_popover.dart';
+export 'src/components/progress/lumen_progress.dart';
 export 'src/components/radio/lumen_radio.dart';
 export 'src/components/separator/lumen_separator.dart';
 export 'src/components/sheet/lumen_sheet.dart';

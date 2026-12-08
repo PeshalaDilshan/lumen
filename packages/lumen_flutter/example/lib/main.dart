@@ -116,6 +116,36 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
+                                title: 'Feedback and status',
+                                description: 'Contextual callouts and progress feedback.',
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    const LumenAlert(
+                                      title: Text('Profile updated'),
+                                      description: Text(
+                                        'Your changes have been saved successfully.',
+                                      ),
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
+                                    const LumenAlert(
+                                      variant: LumenAlertVariant.destructive,
+                                      title: Text('Unable to sync'),
+                                      description: Text(
+                                        'Check your connection and try again.',
+                                      ),
+                                      liveRegion: true,
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
+                                    const LumenProgress(
+                                      value: 0.68,
+                                      semanticLabel: 'Upload progress',
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
                                 title: 'Form controls',
                                 description: 'Text input, selection and state.',
                                 child: Column(

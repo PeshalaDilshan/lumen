@@ -62,65 +62,65 @@ class _LumenInputGroupState extends State<LumenInputGroup> {
         skipTraversal: true,
         onFocusChange: (value) => setState(() => _focused = value),
         child: AnimatedContainer(
-        duration: theme.effectiveMotionDuration,
-        curve: theme.motion.standard,
-        decoration: BoxDecoration(
-          color: widget.enabled ? colors.surface : colors.muted,
-          borderRadius: BorderRadius.circular(theme.radius.md),
-          border: Border.all(
-            color: borderColor,
-            width: _focused ? 1.5 : 1,
+          duration: theme.effectiveMotionDuration,
+          curve: theme.motion.standard,
+          decoration: BoxDecoration(
+            color: widget.enabled ? colors.surface : colors.muted,
+            borderRadius: BorderRadius.circular(theme.radius.md),
+            border: Border.all(
+              color: borderColor,
+              width: _focused ? 1.5 : 1,
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (widget.header != null)
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    theme.spacing.md,
+                    theme.spacing.sm,
+                    theme.spacing.md,
+                    theme.spacing.xs,
+                  ),
+                  child: widget.header,
+                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  if (widget.leading != null)
+                    Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        start: theme.spacing.md,
+                        end: theme.spacing.sm,
+                      ),
+                      child: widget.leading,
+                    ),
+                  Expanded(child: widget.child),
+                  if (widget.trailing != null)
+                    Padding(
+                      padding: EdgeInsetsDirectional.only(
+                        start: theme.spacing.sm,
+                        end: theme.spacing.md,
+                      ),
+                      child: widget.trailing,
+                    ),
+                ],
+              ),
+              if (widget.footer != null)
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    theme.spacing.md,
+                    theme.spacing.xs,
+                    theme.spacing.md,
+                    theme.spacing.sm,
+                  ),
+                  child: widget.footer,
+                ),
+            ],
           ),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (widget.header != null)
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  theme.spacing.md,
-                  theme.spacing.sm,
-                  theme.spacing.md,
-                  theme.spacing.xs,
-                ),
-                child: widget.header,
-              ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                if (widget.leading != null)
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      start: theme.spacing.md,
-                      end: theme.spacing.sm,
-                    ),
-                    child: widget.leading,
-                  ),
-                Expanded(child: widget.child),
-                if (widget.trailing != null)
-                  Padding(
-                    padding: EdgeInsetsDirectional.only(
-                      start: theme.spacing.sm,
-                      end: theme.spacing.md,
-                    ),
-                    child: widget.trailing,
-                  ),
-              ],
-            ),
-            if (widget.footer != null)
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  theme.spacing.md,
-                  theme.spacing.xs,
-                  theme.spacing.md,
-                  theme.spacing.sm,
-                ),
-                child: widget.footer,
-              ),
-          ],
-        ),
-      ),
       ),
     );
   }
@@ -138,7 +138,8 @@ class LumenInputGroupAddon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final content = DefaultTextStyle(
+
+    return DefaultTextStyle(
       style: theme.typography.label.copyWith(
         color: theme.colors.mutedForeground,
       ),
@@ -150,7 +151,5 @@ class LumenInputGroupAddon extends StatelessWidget {
         child: child,
       ),
     );
-
-    return content;
   }
 }

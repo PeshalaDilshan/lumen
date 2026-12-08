@@ -67,6 +67,24 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenButtonGroup` — responsive grouping for related actions
 - `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
 - `LumenAvatar`, `LumenSkeleton`
+- `LumenAlert` — standard and destructive contextual callouts
+- `LumenProgress` — accessible determinate linear progress
+
+### Feedback and status
+
+`LumenAlert` accepts independent title, description, leading and custom-content slots. Set `liveRegion: true` only when an alert is inserted or updated in response to an event that should be announced. `LumenProgress` is determinate and accepts a value from `0.0` to `1.0`; its semantic value is exposed as a percentage.
+
+```dart
+LumenAlert(
+  title: const Text('Changes saved'),
+  description: const Text('Your profile has been updated.'),
+)
+
+LumenProgress(
+  value: 0.68,
+  semanticLabel: 'Upload progress',
+)
+```
 
 ### Form and selection
 
