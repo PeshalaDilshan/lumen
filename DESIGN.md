@@ -97,7 +97,7 @@ The package is organized around two layers:
 - `src/foundation/`: theme data, tokens, breakpoints, shared focus behavior, and overlay surface primitives.
 - `src/components/<component>/`: public component implementations grouped by responsibility.
 
-`LumenContextMenu` composes contextual actions over the shared anchored menu infrastructure. `LumenNavigationMenu` is a layout primitive that exposes active destination state without owning route state. `LumenCommand` provides a searchable, grouped action surface with keyboard focus navigation; it intentionally leaves route presentation, global shortcuts, and dismissal ownership to the application. `LumenToast` and `LumenToastRegion` provide accessible notification presentation and stacking without owning application queue or timeout policy. Shared utility components include `LumenSpinner` for reduced-motion-aware activity feedback, `LumenEmpty` for reusable empty-state layout, and `LumenKbd` for keyboard shortcut presentation. These remain independent presentation primitives rather than introducing global loading or navigation state.
+`LumenContextMenu` composes contextual actions over the shared anchored menu infrastructure. `LumenNavigationMenu` is a layout primitive that exposes active destination state without owning route state. `LumenResizable` provides a two-panel split layout with pointer, keyboard, and semantic resizing while leaving panel content and persistence to the application. `LumenCommand` provides a searchable, grouped action surface with keyboard focus navigation; it intentionally leaves route presentation, global shortcuts, and dismissal ownership to the application. `LumenToast` and `LumenToastRegion` provide accessible notification presentation and stacking without owning application queue or timeout policy. Shared utility components include `LumenSpinner` for reduced-motion-aware activity feedback, `LumenEmpty` for reusable empty-state layout, and `LumenKbd` for keyboard shortcut presentation. These remain independent presentation primitives rather than introducing global loading or navigation state.
 
 Form and action composition follows the open-code, composable approach used by shadcn/ui: `LumenField` owns label/description/control/error layout while the control owns its input behavior and accessible name. `LumenFieldGroup` provides consistent grouping rhythm. `LumenInputGroup` owns a shared control surface and provides leading, trailing, header and footer slots; embedded controls can disable their own decoration to avoid nested surfaces. `LumenButtonGroup` owns only action layout and group semantics, leaving activation and focus behavior to each button. `LumenToggle` provides a two-state button primitive, while `LumenToggleGroup` remains layout-only and leaves selection policy to the application. `LumenSlider` is a controlled range input with keyboard and semantic adjustment. Keep layout primitives independent from specific input implementations so custom controls can participate without adapters.
 
@@ -153,6 +153,7 @@ Components should work from narrow mobile widths through desktop layouts.
 - Menus, popovers, dialogs, and sheets must remain inside the visible viewport and account for keyboard insets.
 - Long overlay content must remain scrollable.
 - Horizontal collections such as tabs and tables should provide an intentional overflow strategy (scrolling or caller-controlled layout), never accidental clipping.
+- Resizable split layouts require bounded constraints along their split axis and must preserve configured minimum panel extents when space permits.
 - Form controls must allow labels, helper text, prefixes, and suffixes to wrap or adapt without forcing overflow.
 - `LumenField` defaults to vertical layout; responsive orientation switches at the theme's compact breakpoint using incoming constraints, not device size.
 - Calendar day targets retain a 44 × 44 logical-pixel minimum; narrow viewports may scroll horizontally rather than compressing the seven-day grid.
@@ -181,7 +182,7 @@ The current package includes:
 - **Selection:** Select, Combobox, DropdownMenu.
 - **Navigation:** Breadcrumb, Pagination, NavigationMenu, ContextMenu, Command.
 - **Overlays:** Dialog, Sheet, Popover, Tooltip.
-- **Advanced:** Tabs, Accordion, Calendar, Table.
+- **Advanced:** Tabs, Accordion, Calendar, Table, Resizable.
 
 The example application is the visual and interaction reference for the current component set. Documentation must describe actual behavior and known limitations; do not document planned functionality as shipped.
 

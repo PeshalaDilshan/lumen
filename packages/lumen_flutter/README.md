@@ -68,6 +68,7 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
 - `LumenAvatar`, `LumenSkeleton`, `LumenSpinner`
 - `LumenEmpty` — reusable no-results and empty-state composition
+- `LumenResizable` — accessible horizontal or vertical split panes with draggable and keyboard-adjustable dividers
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
 - `LumenBreadcrumb` — responsive hierarchy navigation
@@ -220,7 +221,7 @@ LumenProgress(
 - `LumenToggleGroup` — layout for related toggle controls
 - `LumenSlider` — keyboard- and screen-reader-accessible range input
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
-- `LumenBreadcrumb`, `LumenPagination`, `LumenNavigationMenu`, `LumenContextMenu`
+- `LumenBreadcrumb`, `LumenPagination`, `LumenNavigationMenu`, `LumenContextMenu`, `LumenResizable`
 
 
 A toggle is a two-state button rather than a switch: use it for toolbar actions and view modes. A toggle group only arranges its children; it does not own selection state or impose a single-/multi-select policy. `LumenSlider` is controlled through `value` and `onChanged`, supports optional discrete `divisions`, arrow-key increments, and Home/End boundaries.
@@ -328,6 +329,20 @@ LumenFieldGroup(
 - `LumenPopover` — anchored panel that flips above its trigger and aligns within viewport bounds
 - `LumenTooltip`
 
+### Resizable layouts
+
+`LumenResizable` lays out two panels along a horizontal or vertical axis. Use `ratio` with `onChanged` for controlled sizing, or `initialRatio` for internal sizing. Minimum extents are measured in logical pixels and the parent must provide a finite size along the split axis. The divider supports pointer dragging, arrow-key adjustment, Home/End boundaries, and semantic increase/decrease actions.
+
+```dart
+LumenResizable(
+  first: const Center(child: Text('Navigation panel')),
+  second: const Center(child: Text('Main workspace')),
+  initialRatio: 0.28,
+  minFirstExtent: 180,
+  minSecondExtent: 320,
+)
+```
+
 ### Advanced components
 
 #### Tabs
@@ -405,7 +420,7 @@ Interactive rows support pointer, keyboard, and semantic activation, visible foc
 - Text fields expose their label, helper/error hint, enabled, read-only, and obscured state through semantics. Error messages are announced as live-region updates.
 - Selection menus constrain their width and height to the available viewport, account for the on-screen keyboard, and restore focus to the trigger when dismissed.
 - Buttons, menu items, and form controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.
-- Calendar, tabs, accordion, and interactive table rows provide keyboard interaction appropriate to each component.
+- Calendar, tabs, accordion, interactive table rows, navigation menus, context menus, and resizable split dividers provide keyboard interaction appropriate to each component.
 - Use meaningful labels for icon-only actions and verify contrast when supplying custom color schemes.
 - `LumenApp` respects the platform's reduced-animation accessibility preference. Set `reduceMotion: true` in `LumenThemeData` to disable theme-driven transitions explicitly.
 

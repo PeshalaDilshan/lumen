@@ -25,6 +25,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
   String? _selectedPlan = 'Starter';
   DateTime? _selectedDate = DateTime.now();
   int _page = 3;
+  double _splitRatio = 0.32;
 
   @override
   Widget build(BuildContext context) {
@@ -420,6 +421,39 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   ],
                                   alternatingRows: true,
                                   onRowTap: (index) {},
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Resizable panels',
+                                description: 'Split a workspace and resize it with pointer or keyboard input.',
+                                child: SizedBox(
+                                  height: 164,
+                                  child: LumenResizable(
+                                    ratio: _splitRatio,
+                                    onChanged: (value) => setState(() => _splitRatio = value),
+                                    minFirstExtent: 120,
+                                    minSecondExtent: 160,
+                                    first: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: colors.muted,
+                                        borderRadius: BorderRadius.circular(theme.radius.md),
+                                      ),
+                                      child: Center(
+                                        child: Text('Sidebar', style: theme.typography.label.copyWith(color: colors.foreground)),
+                                      ),
+                                    ),
+                                    second: DecoratedBox(
+                                      decoration: BoxDecoration(
+                                        color: colors.surface,
+                                        border: Border.all(color: colors.border),
+                                        borderRadius: BorderRadius.circular(theme.radius.md),
+                                      ),
+                                      child: Center(
+                                        child: Text('Workspace', style: theme.typography.label.copyWith(color: colors.foreground)),
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
                               SizedBox(height: theme.spacing.lg),

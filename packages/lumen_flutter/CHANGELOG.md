@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Add `LumenResizable` split panels with horizontal/vertical layout, pointer dragging, keyboard adjustment, and semantics.
 - Add `LumenContextMenu` with secondary-click, long-press, keyboard activation, and shared menu focus behavior.
 - Add controlled-state `LumenNavigationMenu` layout for horizontal and vertical destination lists.
 - Correct the pagination edge-window calculation and keep numeric page ranges typed as integers.
