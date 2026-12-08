@@ -46,12 +46,14 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
   bool _triggerHovered = false;
   bool _contentHovered = false;
   bool _focused = false;
+  bool _contentFocused = false;
+  bool _alignRight = false;
   bool _openAbove = false;
   double _surfaceWidth = 320;
   double _surfaceMaxHeight = 280;
 
   bool get _shouldRemainOpen =>
-      _triggerHovered || _contentHovered || _focused;
+      _triggerHovered || _contentHovered || _focused || _contentFocused;
 
   void _schedulePlacement() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -76,6 +78,7 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
             .clamp(1.0, double.infinity)
             .toDouble();
     final width = widget.width.clamp(1.0, maxWidth).toDouble();
+    final alignRight = origin.dx + width > media.size.width - media.padding.right - 8;
     final below = (bottom - origin.dy - size.height - widget.offset.dy)
         .clamp(0.0, double.infinity)
         .toDouble();
@@ -89,12 +92,14 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
         (openAbove ? above : below).clamp(1.0, 360.0).toDouble();
     if (_surfaceWidth == width &&
         _openAbove == openAbove &&
+        _alignRight == alignRight &&
         _surfaceMaxHeight == maxHeight) {
       return;
     }
     setState(() {
       _surfaceWidth = width;
       _openAbove = openAbove;
+      _alignRight = alignRight;
       _surfaceMaxHeight = maxHeight;
     });
   }
@@ -135,6 +140,11 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
     value ? _scheduleOpen() : _scheduleClose();
   }
 
+  void _onContentFocus(bool value) {
+    _contentFocused = value;
+    value ? _scheduleOpen() : _scheduleClose();
+  }
+
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is KeyDownEvent &&
         event.logicalKey == LogicalKeyboardKey.escape &&
@@ -142,6 +152,7 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
       _triggerHovered = false;
       _contentHovered = false;
       _focused = false;
+      _contentFocused = false;
       _openTimer?.cancel();
       _closeTimer?.cancel();
       _portal.hide();
@@ -179,8 +190,9 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final targetAnchor = Alignment(0, _openAbove ? -1 : 1);
-    final followerAnchor = Alignment(0, _openAbove ? 1 : -1);
+    final horizontalAnchor = _alignRight ? 1.0 : -1.0;
+    final targetAnchor = Alignment(horizontalAnchor, _openAbove ? -1 : 1);
+    final followerAnchor = Alignment(horizontalAnchor, _openAbove ? 1 : -1);
     final offset = Offset(
       widget.offset.dx,
       _openAbove ? -widget.offset.dy : widget.offset.dy,
@@ -200,12 +212,15 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
           child: MouseRegion(
             onEnter: (_) => _onContentHover(true),
             onExit: (_) => _onContentHover(false),
-            child: LumenOverlaySurface(
+            child: Focus(
+              onFocusChange: _onContentFocus,
+              child: LumenOverlaySurface(
               width: _surfaceWidth,
               maxWidth: MediaQuery.sizeOf(context).width - 16,
               maxHeight: _surfaceMaxHeight,
               padding: EdgeInsets.all(theme.spacing.md),
-              child: widget.content,
+                child: widget.content,
+              ),
             ),
           ),
         ),
