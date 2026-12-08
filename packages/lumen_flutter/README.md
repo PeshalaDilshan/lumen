@@ -151,6 +151,17 @@ LumenTable(
 
 Interactive rows support pointer, keyboard, and semantic activation. Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
 
+## Accessibility and input
+
+- Buttons and interactive menu items support keyboard focus and activation.
+- Checkbox, radio, and switch controls support Space/Enter activation and have a minimum 44 × 44 logical-pixel hit area.
+- Selection controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.
+- Calendar, tabs, accordion, and interactive table rows provide keyboard interaction appropriate to each component.
+- Use meaningful labels for icon-only actions and verify contrast when supplying custom color schemes.
+- Set `reduceMotion: true` in `LumenThemeData` to disable theme-driven component transitions.
+
+Accessibility support is an ongoing part of development. Validate the actual experience with keyboard-only navigation, TalkBack/VoiceOver, large text, and high-contrast custom palettes before shipping an application.
+
 ## Interactive gallery
 
 Run the example application from `packages/lumen_flutter/example` to explore component states, styles, brightness modes, overlays and advanced components.
@@ -178,6 +189,10 @@ flutter test
 - Theme tokens and custom palettes are first-class.
 - Keyboard, focus and screen-reader support are designed into components.
 - Motion respects the theme's reduced-motion setting.
+
+## Publishing
+
+The package is not yet released. Review [PUBLISHING.md](PUBLISHING.md) before preparing a pub.dev release. Do not publish until API, accessibility, compatibility, and archive checks have been completed.
 
 ## License
 

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_theme.dart';
@@ -19,47 +20,74 @@ class LumenRadio<T> extends StatelessWidget {
   final Widget? label;
   final bool enabled;
 
+  bool get _active => enabled && onChanged != null;
+
+  void _select() {
+    if (_active && value != groupValue) onChanged!(value);
+  }
+
+  KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
+    if (!_active || event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (event.logicalKey == LogicalKeyboardKey.space ||
+        event.logicalKey == LogicalKeyboardKey.enter) {
+      _select();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final selected = value == groupValue;
-    final active = enabled && onChanged != null;
-    return Semantics(
-      inMutuallyExclusiveGroup: true,
-      checked: selected,
-      enabled: active,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: active && !selected ? () => onChanged!(value) : null,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedContainer(
-              duration: theme.effectiveMotionDuration,
-              width: 18,
-              height: 18,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: selected
-                      ? theme.colors.primary
-                      : theme.colors.input,
-                  width: selected ? 5 : 1.5,
+    return MergeSemantics(
+      child: Semantics(
+        inMutuallyExclusiveGroup: true,
+        checked: selected,
+        enabled: _active,
+        child: Focus(
+          canRequestFocus: _active,
+          onKeyEvent: _handleKeyEvent,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _active ? _select : null,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedContainer(
+                      duration: theme.effectiveMotionDuration,
+                      width: 18,
+                      height: 18,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: selected
+                              ? theme.colors.primary
+                              : theme.colors.input,
+                          width: selected ? 5 : 1.5,
+                        ),
+                      ),
+                    ),
+                    if (label != null) ...[
+                      SizedBox(width: theme.spacing.sm),
+                      DefaultTextStyle(
+                        style: theme.typography.body.copyWith(
+                          color: _active
+                              ? theme.colors.foreground
+                              : theme.colors.mutedForeground,
+                        ),
+                        child: label!,
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ),
-            if (label != null) ...[
-              SizedBox(width: theme.spacing.sm),
-              DefaultTextStyle(
-                style: theme.typography.body.copyWith(
-                  color: active
-                      ? theme.colors.foreground
-                      : theme.colors.mutedForeground,
-                ),
-                child: label!,
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );
