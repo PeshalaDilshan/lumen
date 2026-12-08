@@ -331,7 +331,25 @@ LumenFieldGroup(
 - `LumenDialog.show<T>()`
 - `LumenSheet.show<T>()` with bottom, left and right presentation
 - `LumenPopover` — anchored panel that flips above its trigger and aligns within viewport bounds
-- `LumenTooltip`
+- `LumenTooltip`, `LumenHoverCard` — compact, non-interactive contextual hints
+- `LumenHoverCard` — delayed rich previews with interactive content
+
+`LumenHoverCard` opens after a short hover or keyboard-focus delay. The preview stays open while the pointer moves from its trigger into the panel, and Escape dismisses it. Use `LumenTooltip` for short, non-interactive labels.
+
+```dart
+LumenHoverCard(
+  trigger: const Text('View project details'),
+  content: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: const [
+      Text('Project Atlas'),
+      SizedBox(height: 8),
+      Text('A collaborative workspace for product teams.'),
+    ],
+  ),
+)
+```
 
 ### Resizable layouts
 

@@ -649,6 +649,28 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       message: 'A short contextual hint',
                                       child: Text('Hover or focus for tooltip'),
                                     ),
+                                    LumenHoverCard(
+                                      trigger: const Text('Hover for project preview'),
+                                      content: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Text(
+                                            'Project Atlas',
+                                            style: theme.typography.title.copyWith(
+                                              color: colors.foreground,
+                                            ),
+                                          ),
+                                          SizedBox(height: theme.spacing.xs),
+                                          Text(
+                                            'A collaborative workspace for product teams.',
+                                            style: theme.typography.body.copyWith(
+                                              color: colors.mutedForeground,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                     LumenPopover(
                                       trigger: const Text('Open popover'),
                                       content: Padding(

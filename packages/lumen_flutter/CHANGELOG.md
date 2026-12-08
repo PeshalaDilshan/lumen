@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add `LumenHoverCard` for delayed, interactive hover and keyboard-focus previews.
+
 - Add configurable route labels to dialog and sheet semantics for clearer assistive-technology announcements.
 - Add `LumenResizable` split panels with horizontal/vertical layout, pointer dragging, keyboard adjustment, and semantics.
 - Add `LumenContextMenu` with secondary-click, long-press, keyboard activation, and shared menu focus behavior.

@@ -39,6 +39,7 @@ export 'src/components/toggle_group/lumen_toggle_group.dart';
 export 'src/components/slider/lumen_slider.dart';
 export 'src/components/text_field/lumen_text_field.dart';
 export 'src/components/tooltip/lumen_tooltip.dart';
+export 'src/components/hover_card/lumen_hover_card.dart';
 
 export 'src/components/combobox/lumen_combobox.dart';
 export 'src/components/dropdown_menu/lumen_dropdown_menu.dart';
