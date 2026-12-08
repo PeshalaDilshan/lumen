@@ -128,6 +128,18 @@ class LumenThemeData {
     );
   }
 
+  static Color _contrastingForeground(Color background) {
+    const lightForeground = Color(0xFFFFFFFF);
+    const darkForeground = Color(0xFF111827);
+    final backgroundLuminance = background.computeLuminance();
+    final lightContrast =
+        (1.0 + 0.05) / (backgroundLuminance + 0.05);
+    final darkLuminance = darkForeground.computeLuminance();
+    final darkContrast = (backgroundLuminance + 0.05) /
+        (darkLuminance + 0.05);
+    return lightContrast >= darkContrast ? lightForeground : darkForeground;
+  }
+
   static LumenColorScheme _paletteFor(
     LumenStyle style,
     LumenColorScheme base,
@@ -142,10 +154,8 @@ class LumenThemeData {
       LumenStyle.mono => const Color(0xFF27272A),
       LumenStyle.aurora => const Color(0xFF0D9488),
     };
-    final primaryForeground = style == LumenStyle.mono &&
-            brightness == LumenBrightness.light
-        ? const Color(0xFFFFFFFF)
-        : base.primaryForeground;
+    final primaryForeground = _contrastingForeground(primary);
+
     return base.copyWith(
       primary: primary,
       primaryForeground: primaryForeground,

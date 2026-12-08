@@ -43,6 +43,7 @@ class LumenTabs extends StatefulWidget {
 
 class _LumenTabsState extends State<LumenTabs> {
   late int _selectedIndex;
+  late List<FocusNode> _tabFocusNodes;
 
   int get _activeIndex {
     final requested = widget.selectedIndex ?? _selectedIndex;
@@ -59,12 +60,30 @@ class _LumenTabsState extends State<LumenTabs> {
   void initState() {
     super.initState();
     _selectedIndex = _validIndex(widget.initialIndex);
+    _tabFocusNodes = List.generate(widget.tabs.length, (_) => FocusNode());
   }
 
   @override
   void didUpdateWidget(covariant LumenTabs oldWidget) {
     super.didUpdateWidget(oldWidget);
     _selectedIndex = _validIndex(_selectedIndex);
+    if (oldWidget.tabs.length != widget.tabs.length) {
+      final previous = _tabFocusNodes;
+      _tabFocusNodes = List.generate(widget.tabs.length, (index) {
+        return index < previous.length ? previous[index] : FocusNode();
+      });
+      for (var index = widget.tabs.length; index < previous.length; index++) {
+        previous[index].dispose();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final node in _tabFocusNodes) {
+      node.dispose();
+    }
+    super.dispose();
   }
 
   int _validIndex(int requested) {
@@ -90,12 +109,20 @@ class _LumenTabsState extends State<LumenTabs> {
     widget.onChanged?.call(index);
   }
 
+  void _focusAndSelect(int index) {
+    if (index < 0 || index >= widget.tabs.length || !widget.tabs[index].enabled) {
+      return;
+    }
+    _select(index);
+    _tabFocusNodes[index].requestFocus();
+  }
+
   void _move(int from, int direction) {
     for (var offset = 1; offset <= widget.tabs.length; offset++) {
       final candidate =
           (from + direction * offset + widget.tabs.length) % widget.tabs.length;
       if (widget.tabs[candidate].enabled) {
-        _select(candidate);
+        _focusAndSelect(candidate);
         return;
       }
     }
@@ -111,6 +138,7 @@ class _LumenTabsState extends State<LumenTabs> {
         for (var index = 0; index < widget.tabs.length; index++)
           _LumenTabButton(
             item: widget.tabs[index],
+            focusNode: _tabFocusNodes[index],
             selected: selected == index,
             expand: !widget.isScrollable,
             onPressed: () => _select(index),
@@ -124,11 +152,11 @@ class _LumenTabsState extends State<LumenTabs> {
                 return KeyEventResult.handled;
               }
               if (key == LogicalKeyboardKey.home) {
-                _select(widget.tabs.indexWhere((tab) => tab.enabled));
+                _focusAndSelect(widget.tabs.indexWhere((tab) => tab.enabled));
                 return KeyEventResult.handled;
               }
               if (key == LogicalKeyboardKey.end) {
-                _select(widget.tabs.lastIndexWhere((tab) => tab.enabled));
+                _focusAndSelect(widget.tabs.lastIndexWhere((tab) => tab.enabled));
                 return KeyEventResult.handled;
               }
               return KeyEventResult.ignored;
@@ -178,6 +206,7 @@ class _LumenTabsState extends State<LumenTabs> {
 class _LumenTabButton extends StatefulWidget {
   const _LumenTabButton({
     required this.item,
+    required this.focusNode,
     required this.selected,
     required this.expand,
     required this.onPressed,
@@ -185,6 +214,7 @@ class _LumenTabButton extends StatefulWidget {
   });
 
   final LumenTabItem item;
+  final FocusNode focusNode;
   final bool selected;
   final bool expand;
   final VoidCallback onPressed;
@@ -211,6 +241,7 @@ class _LumenTabButtonState extends State<_LumenTabButton> {
       flex: widget.expand ? 1 : 0,
       fit: widget.expand ? FlexFit.tight : FlexFit.loose,
       child: LumenControlFocus(
+        focusNode: widget.focusNode,
         enabled: enabled,
         onActivate: widget.onPressed,
         borderRadius: theme.radius.sm,

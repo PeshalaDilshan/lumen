@@ -393,7 +393,11 @@ class _GalleryHeader extends StatelessWidget {
           bottom: BorderSide(color: theme.colors.border),
         ),
       ),
-      child: Row(
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: theme.spacing.md,
+        runSpacing: theme.spacing.sm,
         children: [
           Text(
             'LUMEN',
@@ -402,7 +406,6 @@ class _GalleryHeader extends StatelessWidget {
               letterSpacing: 1.5,
             ),
           ),
-          const Spacer(),
           SizedBox(
             width: 150,
             child: LumenSelect<LumenStyle>(
@@ -419,7 +422,6 @@ class _GalleryHeader extends StatelessWidget {
               onChanged: onStyleChanged,
             ),
           ),
-          SizedBox(width: theme.spacing.sm),
           LumenButton(
             variant: LumenButtonVariant.ghost,
             onPressed: () => onBrightnessChanged(!dark),

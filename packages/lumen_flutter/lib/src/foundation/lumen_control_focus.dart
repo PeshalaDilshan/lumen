@@ -11,6 +11,7 @@ class LumenControlFocus extends StatefulWidget {
     required this.child,
     this.borderRadius = 6,
     this.onKeyEvent,
+    this.focusNode,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class LumenControlFocus extends StatefulWidget {
   final Widget child;
   final double borderRadius;
   final KeyEventResult Function(FocusNode node, KeyEvent event)? onKeyEvent;
+  final FocusNode? focusNode;
 
   @override
   State<LumenControlFocus> createState() => _LumenControlFocusState();
@@ -35,6 +37,7 @@ class _LumenControlFocusState extends State<LumenControlFocus> {
       skipTraversal: !widget.enabled,
       onKeyEvent: widget.onKeyEvent,
       child: FocusableActionDetector(
+        focusNode: widget.focusNode,
         enabled: widget.enabled,
         onShowFocusHighlight: (value) {
           if (_showFocus != value) setState(() => _showFocus = value);
