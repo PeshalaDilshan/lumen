@@ -159,6 +159,39 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
+                                title: 'Field composition',
+                                description: 'Composable labels, descriptions and validation.',
+                                child: LumenFieldGroup(
+                                  children: [
+                                    LumenField(
+                                      label: const Text('Email address'),
+                                      description: const Text(
+                                        'Used for account notifications.',
+                                      ),
+                                      isRequired: true,
+                                      child: const LumenTextField(
+                                        label: 'Email address',
+                                        showLabel: false,
+                                        placeholder: 'you@example.com',
+                                      ),
+                                    ),
+                                    LumenField(
+                                      label: const Text('Display name'),
+                                      orientation: LumenFieldOrientation.responsive,
+                                      error: const Text(
+                                        'Choose a name with at least 3 characters.',
+                                      ),
+                                      child: const LumenTextField(
+                                        label: 'Display name',
+                                        showLabel: false,
+                                        placeholder: 'Your name',
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
                                 title: 'Tabs',
                                 description: 'Switch between related views.',
                                 child: LumenTabs(

@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add composable `LumenField` and `LumenFieldGroup` layouts with vertical, horizontal, and constraint-responsive orientations, supporting descriptions, required markers, and live validation messages.
+
 - Expose sheet surfaces as modal routes in the accessibility semantics tree.
 - Increase light-theme muted text contrast against muted surfaces to meet the 4.5:1 normal-text target.
 - Preserve calendar day hit-target width on narrow layouts with horizontal scrolling.

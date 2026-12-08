@@ -10,6 +10,7 @@ export 'src/components/calendar/lumen_calendar.dart';
 export 'src/components/card/lumen_card.dart';
 export 'src/components/checkbox/lumen_checkbox.dart';
 export 'src/components/dialog/lumen_dialog.dart';
+export 'src/components/field/lumen_field.dart';
 export 'src/components/label/lumen_label.dart';
 export 'src/components/popover/lumen_popover.dart';
 export 'src/components/radio/lumen_radio.dart';

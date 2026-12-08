@@ -69,11 +69,46 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 
 ### Form and selection
 
+- `LumenField`, `LumenFieldGroup` — composable field layout with vertical, horizontal and responsive orientations
 - `LumenTextField`, `LumenTextArea`
 - `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
 
 Text fields accept optional external controllers and focus nodes. When either is replaced during the widget's lifetime, Lumen detaches from the previous object and uses the new one. Internally created objects are disposed by the field; externally supplied objects remain owned by the caller.
+
+### Form composition
+
+Use `LumenField` to compose a visible label, supporting description, control and validation message without forcing the control implementation to own the surrounding layout. The control remains responsible for its own accessible name.
+
+```dart
+LumenFieldGroup(
+  children: [
+    LumenField(
+      label: const Text('Email address'),
+      description: const Text('Used for account notifications.'),
+      isRequired: true,
+      child: LumenTextField(
+        label: 'Email address',
+        showLabel: false,
+        placeholder: 'you@example.com',
+        keyboardType: TextInputType.emailAddress,
+      ),
+    ),
+    LumenField(
+      label: const Text('Display name'),
+      orientation: LumenFieldOrientation.responsive,
+      error: const Text('Choose a name with at least 3 characters.'),
+      child: LumenTextField(
+        label: 'Display name',
+        showLabel: false,
+        placeholder: 'Your name',
+      ),
+    ),
+  ],
+)
+```
+
+`LumenFieldOrientation.vertical` is the default. Use `horizontal` for a fixed side-by-side layout, or `responsive` to switch to horizontal when the available width reaches the theme's compact breakpoint (600 logical pixels by default). For controls such as `LumenTextField` that render their own label, keep the label for semantics and set `showLabel: false` to avoid displaying it twice. Set `isDisabled` for the label treatment and disable the child control through its own API.
 
 ### Overlays
 

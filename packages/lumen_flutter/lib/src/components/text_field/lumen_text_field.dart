@@ -9,6 +9,7 @@ class LumenTextField extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.label,
+    this.showLabel = true,
     this.placeholder,
     this.helperText,
     this.errorText,
@@ -30,6 +31,7 @@ class LumenTextField extends StatefulWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? label;
+  final bool showLabel;
   final String? placeholder;
   final String? helperText;
   final String? errorText;
@@ -126,7 +128,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (widget.label != null) ...[
+        if (widget.label != null && widget.showLabel) ...[
           LumenLabel(
             isDisabled: !widget.enabled,
             child: Text(widget.label!),
@@ -235,6 +237,7 @@ class LumenTextArea extends StatelessWidget {
     this.controller,
     this.focusNode,
     this.label,
+    this.showLabel = true,
     this.placeholder,
     this.helperText,
     this.errorText,
@@ -248,6 +251,7 @@ class LumenTextArea extends StatelessWidget {
   final TextEditingController? controller;
   final FocusNode? focusNode;
   final String? label;
+  final bool showLabel;
   final String? placeholder;
   final String? helperText;
   final String? errorText;
@@ -262,6 +266,7 @@ class LumenTextArea extends StatelessWidget {
       controller: controller,
       focusNode: focusNode,
       label: label,
+      showLabel: showLabel,
       placeholder: placeholder,
       helperText: helperText,
       errorText: errorText,

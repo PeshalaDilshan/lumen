@@ -97,6 +97,8 @@ The package is organized around two layers:
 - `src/foundation/`: theme data, tokens, breakpoints, shared focus behavior, and overlay surface primitives.
 - `src/components/<component>/`: public component implementations grouped by responsibility.
 
+Form composition follows the open-code, composable approach used by shadcn/ui: `LumenField` owns label/description/control/error layout while the control owns its input behavior and accessible name. `LumenFieldGroup` provides consistent grouping rhythm. Keep layout primitives independent from specific input implementations so custom controls can participate without adapters.
+
 Shared behavior belongs in foundation only when multiple components genuinely need it. Avoid speculative abstractions and avoid coupling unrelated components through broad helper APIs.
 
 ## 5. Component API conventions
@@ -150,6 +152,7 @@ Components should work from narrow mobile widths through desktop layouts.
 - Long overlay content must remain scrollable.
 - Horizontal collections such as tabs and tables should provide an intentional overflow strategy (scrolling or caller-controlled layout), never accidental clipping.
 - Form controls must allow labels, helper text, prefixes, and suffixes to wrap or adapt without forcing overflow.
+- `LumenField` defaults to vertical layout; responsive orientation switches at the theme's compact breakpoint using incoming constraints, not device size.
 - Calendar day targets retain a 44 × 44 logical-pixel minimum; narrow viewports may scroll horizontally rather than compressing the seven-day grid.
 - Tab labels may wrap when tabs share available width; dense tab bars should opt into horizontal scrolling.
 - Do not use a breakpoint when normal Flutter constraints can solve the layout more robustly.
