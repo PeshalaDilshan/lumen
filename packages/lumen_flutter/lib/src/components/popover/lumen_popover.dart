@@ -32,7 +32,7 @@ class _LumenPopoverState extends State<LumenPopover> {
   bool _open = false;
   bool _alignRight = false;
   bool _openAbove = false;
-  double _surfaceWidth = 260;
+  late double _surfaceWidth = widget.width;
   double _surfaceMaxHeight = 280;
 
   void _schedulePlacement() {
@@ -126,6 +126,12 @@ class _LumenPopoverState extends State<LumenPopover> {
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;
+  }
+
+  @override
+  void didUpdateWidget(covariant LumenPopover oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.width != widget.width && _open) _schedulePlacement();
   }
 
   @override
