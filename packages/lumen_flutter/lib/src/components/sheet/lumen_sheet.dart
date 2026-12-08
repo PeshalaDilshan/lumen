@@ -83,16 +83,21 @@ class LumenSheet extends StatelessWidget {
           width: isBottom ? double.infinity : width,
           maxWidth: isBottom ? double.infinity : width,
           maxHeight: isBottom
-              ? MediaQuery.sizeOf(context).height * maxHeightFactor
+              ? MediaQuery.sizeOf(context).height *
+                  maxHeightFactor.clamp(0.1, 1.0).toDouble()
               : double.infinity,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(theme.radius.lg),
-            topRight: Radius.circular(theme.radius.lg),
-            bottomLeft: Radius.circular(
+            topLeft: Radius.circular(
               side == LumenSheetSide.left ? 0 : theme.radius.lg,
             ),
-            bottomRight: Radius.circular(
+            topRight: Radius.circular(
               side == LumenSheetSide.right ? 0 : theme.radius.lg,
+            ),
+            bottomLeft: Radius.circular(
+              side == LumenSheetSide.left ? theme.radius.lg : 0,
+            ),
+            bottomRight: Radius.circular(
+              side == LumenSheetSide.right ? theme.radius.lg : 0,
             ),
           ),
           padding: EdgeInsets.all(theme.spacing.lg),
