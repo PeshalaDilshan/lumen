@@ -288,9 +288,13 @@ class _LumenTabButtonState extends State<_LumenTabButton> {
                       ),
                       SizedBox(width: theme.spacing.xs),
                     ],
-                    DefaultTextStyle(
-                      style: theme.typography.label.copyWith(color: foreground),
-                      child: widget.item.label,
+                    Flexible(
+                      flex: 0,
+                      fit: FlexFit.loose,
+                      child: DefaultTextStyle(
+                        style: theme.typography.label.copyWith(color: foreground),
+                        child: widget.item.label,
+                      ),
                     ),
                   ],
                 ),

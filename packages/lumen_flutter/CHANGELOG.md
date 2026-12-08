@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Preserve calendar day hit-target width on narrow layouts with horizontal scrolling.
+- Allow non-scrollable tab labels to wrap within their allocated width; document the scrollable option for dense tab bars.
 - Keep the popover keyboard-event observer out of normal focus traversal.
 - Prevent the shared keyboard-event observer from becoming an extra focus-traversal target.
 - Respect the platform reduced-animation accessibility preference automatically through `LumenApp`.

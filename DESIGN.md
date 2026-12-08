@@ -149,7 +149,8 @@ Components should work from narrow mobile widths through desktop layouts.
 - Long overlay content must remain scrollable.
 - Horizontal collections such as tabs and tables should provide an intentional overflow strategy (scrolling or caller-controlled layout), never accidental clipping.
 - Form controls must allow labels, helper text, prefixes, and suffixes to wrap or adapt without forcing overflow.
-- Calendar and data-grid layouts must be reviewed at narrow widths and large text scales.
+- Calendar day targets retain a 44 × 44 logical-pixel minimum; narrow viewports may scroll horizontally rather than compressing the seven-day grid.
+- Tab labels may wrap when tabs share available width; dense tab bars should opt into horizontal scrolling.
 - Do not use a breakpoint when normal Flutter constraints can solve the layout more robustly.
 
 ## 8. Overlays and navigation

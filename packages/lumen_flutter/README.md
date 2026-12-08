@@ -102,7 +102,7 @@ LumenTabs(
 )
 ```
 
-Use `selectedIndex` with `onChanged` for controlled selection, or `initialIndex` for internal state. Disabled tabs are skipped by keyboard navigation. Tab headers support visible focus feedback, arrow-key movement, and Home/End navigation.
+Use `selectedIndex` with `onChanged` for controlled selection, or `initialIndex` for internal state. Disabled tabs are skipped by keyboard navigation. Tab headers support visible focus feedback, arrow-key movement, and Home/End navigation. Set `isScrollable: true` when labels cannot comfortably fit the available width; labels can wrap when tabs share the available space.
 
 #### Accordion
 
@@ -131,7 +131,7 @@ LumenCalendar(
 )
 ```
 
-The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, keyboard activation, visible focus feedback, and 44-logical-pixel-high date and navigation targets. Date semantics expose a full spoken date and identify today. A non-null `selectedDate` or a supplied `onChanged` opts into controlled selection. To represent an explicitly empty controlled value, set `isControlled: true` with `selectedDate: null`. In uncontrolled mode (no selected date, callback, or explicit controlled flag), the calendar manages its own selection and uses `initialDate` as its starting value.
+The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, keyboard activation, visible focus feedback, and 44 × 44 logical-pixel date targets. On narrow layouts it scrolls horizontally rather than shrinking day targets below the minimum size. Date semantics expose a full spoken date and identify today. A non-null `selectedDate` or a supplied `onChanged` opts into controlled selection. To represent an explicitly empty controlled value, set `isControlled: true` with `selectedDate: null`. In uncontrolled mode (no selected date, callback, or explicit controlled flag), the calendar manages its own selection and uses `initialDate` as its starting value.
 
 #### Table
 

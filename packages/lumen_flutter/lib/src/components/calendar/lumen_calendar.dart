@@ -121,85 +121,99 @@ class _LumenCalendarState extends State<LumenCalendar> {
         _weekdayLabel((widget.firstDayOfWeek - 1 + i) % 7),
     ];
 
-    return Container(
-      width: double.infinity,
-      constraints: const BoxConstraints(maxWidth: 360),
-      padding: EdgeInsets.all(theme.spacing.md),
-      decoration: BoxDecoration(
-        color: theme.colors.surface,
-        border: Border.all(color: theme.colors.border),
-        borderRadius: BorderRadius.circular(theme.radius.lg),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: DefaultTextStyle(
-                  style: theme.typography.title.copyWith(
-                    color: theme.colors.foreground,
-                  ),
-                  child: Text(_monthLabel(_visibleMonth)),
-                ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final availableWidth = constraints.maxWidth;
+        final calendarWidth = availableWidth.isFinite
+            ? availableWidth.clamp(344.0, 360.0).toDouble()
+            : 360.0;
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(
+            width: calendarWidth,
+            child: Container(
+              width: double.infinity,
+              constraints: const BoxConstraints(maxWidth: 360),
+              padding: EdgeInsets.all(theme.spacing.md),
+              decoration: BoxDecoration(
+                color: theme.colors.surface,
+                border: Border.all(color: theme.colors.border),
+                borderRadius: BorderRadius.circular(theme.radius.lg),
               ),
-              _CalendarNavButton(
-                symbol: '‹',
-                label: 'Previous month',
-                onPressed: () => _changeMonth(-1),
-              ),
-              _CalendarNavButton(
-                symbol: '›',
-                label: 'Next month',
-                onPressed: () => _changeMonth(1),
-              ),
-            ],
-          ),
-          SizedBox(height: theme.spacing.md),
-          Row(
-            children: [
-              for (final label in weekdayLabels)
-                Expanded(
-                  child: Center(
-                    child: Text(
-                      label,
-                      style: theme.typography.label.copyWith(
-                        color: theme.colors.mutedForeground,
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          SizedBox(height: theme.spacing.xs),
-          for (var row = 0; row < cellCount ~/ 7; row++)
-            Row(
-              children: [
-                for (var column = 0; column < 7; column++)
-                  Builder(
-                    builder: (context) {
-                      final date = DateTime(
-                        _visibleMonth.year,
-                        _visibleMonth.month,
-                        row * 7 + column - leading + 1,
-                      );
-                      return Expanded(
-                        child: _CalendarDay(
-                          date: date,
-                          inVisibleMonth: date.month == _visibleMonth.month,
-                          selected: _selected != null &&
-                              _dateOnly(_selected!) == _dateOnly(date),
-                          today: _today == _dateOnly(date),
-                          enabled: _isEnabled(date),
-                          onPressed: _select,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: DefaultTextStyle(
+                          style: theme.typography.title.copyWith(
+                            color: theme.colors.foreground,
+                          ),
+                          child: Text(_monthLabel(_visibleMonth)),
                         ),
-                      );
-                    },
+                      ),
+                      _CalendarNavButton(
+                        symbol: '‹',
+                        label: 'Previous month',
+                        onPressed: () => _changeMonth(-1),
+                      ),
+                      _CalendarNavButton(
+                        symbol: '›',
+                        label: 'Next month',
+                        onPressed: () => _changeMonth(1),
+                      ),
+                    ],
                   ),
-              ],
+                  SizedBox(height: theme.spacing.md),
+                  Row(
+                    children: [
+                      for (final label in weekdayLabels)
+                        Expanded(
+                          child: Center(
+                            child: Text(
+                              label,
+                              style: theme.typography.label.copyWith(
+                                color: theme.colors.mutedForeground,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  SizedBox(height: theme.spacing.xs),
+                  for (var row = 0; row < cellCount ~/ 7; row++)
+                    Row(
+                      children: [
+                        for (var column = 0; column < 7; column++)
+                          Builder(
+                            builder: (context) {
+                              final date = DateTime(
+                                _visibleMonth.year,
+                                _visibleMonth.month,
+                                row * 7 + column - leading + 1,
+                              );
+                              return Expanded(
+                                child: _CalendarDay(
+                                  date: date,
+                                  inVisibleMonth: date.month == _visibleMonth.month,
+                                  selected: _selected != null &&
+                                      _dateOnly(_selected!) == _dateOnly(date),
+                                  today: _today == _dateOnly(date),
+                                  enabled: _isEnabled(date),
+                                  onPressed: _select,
+                                ),
+                              );
+                            },
+                          ),
+                      ],
+                    ),
+                ],
+              ),
             ),
-        ],
-      ),
+          ),
+        );
+      },
     );
   }
 
