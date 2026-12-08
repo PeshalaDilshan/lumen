@@ -51,24 +51,53 @@ class LumenTextField extends StatefulWidget {
 }
 
 class _LumenTextFieldState extends State<LumenTextField> {
-  late final TextEditingController _controller;
-  late final FocusNode _focusNode;
-  late final bool _ownsController;
-  late final bool _ownsFocusNode;
+  late TextEditingController _controller;
+  late FocusNode _focusNode;
+  bool _ownsController = false;
+  bool _ownsFocusNode = false;
   bool _focused = false;
 
   @override
   void initState() {
     super.initState();
-    _ownsController = widget.controller == null;
-    _ownsFocusNode = widget.focusNode == null;
-    _controller = widget.controller ?? TextEditingController();
-    _focusNode = widget.focusNode ?? FocusNode();
+    _useController(widget.controller);
+    _useFocusNode(widget.focusNode);
+  }
+
+  void _useController(TextEditingController? controller) {
+    _ownsController = controller == null;
+    _controller = controller ?? TextEditingController();
+  }
+
+  void _useFocusNode(FocusNode? focusNode) {
+    _ownsFocusNode = focusNode == null;
+    _focusNode = focusNode ?? FocusNode();
     _focusNode.addListener(_handleFocusChange);
+    _focused = _focusNode.hasFocus;
   }
 
   void _handleFocusChange() {
     if (mounted) setState(() => _focused = _focusNode.hasFocus);
+  }
+
+  @override
+  void didUpdateWidget(covariant LumenTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.controller != oldWidget.controller) {
+      final oldController = _controller;
+      final disposeOldController = _ownsController;
+      _useController(widget.controller);
+      if (disposeOldController) oldController.dispose();
+    }
+
+    if (widget.focusNode != oldWidget.focusNode) {
+      final oldFocusNode = _focusNode;
+      final disposeOldFocusNode = _ownsFocusNode;
+      oldFocusNode.removeListener(_handleFocusChange);
+      _useFocusNode(widget.focusNode);
+      if (disposeOldFocusNode) oldFocusNode.dispose();
+    }
   }
 
   @override

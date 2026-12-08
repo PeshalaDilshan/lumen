@@ -73,6 +73,8 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
 
+Text fields accept optional external controllers and focus nodes. When either is replaced during the widget's lifetime, Lumen detaches from the previous object and uses the new one. Internally created objects are disposed by the field; externally supplied objects remain owned by the caller.
+
 ### Overlays
 
 - `LumenDialog.show<T>()`
@@ -129,7 +131,7 @@ LumenCalendar(
 )
 ```
 
-The calendar supports date bounds, configurable first weekday, and a custom `isDateEnabled` predicate.
+The calendar supports date bounds, configurable first weekday, and a custom `isDateEnabled` predicate. A non-null `selectedDate` is treated as the externally controlled selection; when it is null, the calendar maintains its own selection.
 
 #### Table
 
@@ -147,7 +149,7 @@ LumenTable(
 )
 ```
 
-Each row must provide one cell per column. Columns can use fixed widths and custom alignment.
+Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
 
 ## Interactive gallery
 

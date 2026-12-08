@@ -1,16 +1,14 @@
+## Unreleased
+
+- Handle runtime replacement of externally supplied text-field controllers and focus nodes without leaking internally owned objects.
+- Document controller and focus-node ownership, calendar selection behaviour, and table overflow guidance.
+
 ## 0.1.0
 
 - Add LumenSelect, LumenDropdownMenu, and LumenCombobox selection controls.
 - Add shared anchored overlay, keyboard dismissal, focus traversal, and focus restoration.
 - Add reusable accessible menu-item interaction and keyboard activation.
-
-- Initial foundation scaffold.
-- Add custom color, spacing, radius, typography, and theme primitives.
-- Add inherited theme access and a basic Lumen button.
-
-## Unreleased
-
-- Add reusable Label, Badge, Card, Separator, Avatar, and Skeleton components.
+- Add Label, Badge, Card, Separator, Avatar, and Skeleton components.
 - Add TextField, TextArea, Checkbox, Radio, and Switch form controls.
 - Add shared overlay surface styling for menus, dialogs, sheets, popovers, and tooltips.
 - Add LumenDialog and LumenSheet modal presentation APIs.
@@ -19,3 +17,4 @@
 - Add LumenAccordion with single- or multiple-section expansion.
 - Add LumenCalendar with date constraints and custom date availability.
 - Add LumenTable with configurable columns, row interactions, and alternating rows.
+- Add the initial custom theme foundation and Lumen button.
