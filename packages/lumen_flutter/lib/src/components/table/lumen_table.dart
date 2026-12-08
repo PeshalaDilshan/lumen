@@ -93,14 +93,30 @@ class _TableRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return MouseRegion(
-      cursor: onTap == null
-          ? SystemMouseCursors.basic
-          : SystemMouseCursors.click,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return Focus(
+      canRequestFocus: onTap != null,
+      onKeyEvent: (node, event) {
+        if (onTap != null &&
+            event is KeyDownEvent &&
+            (event.logicalKey == LogicalKeyboardKey.enter ||
+                event.logicalKey == LogicalKeyboardKey.space)) {
+          onTap!();
+          return KeyEventResult.handled;
+        }
+        return KeyEventResult.ignored;
+      },
+      child: Semantics(
+        button: onTap != null,
+        enabled: onTap != null,
         onTap: onTap,
-        child: ColoredBox(
+        child: MouseRegion(
+          cursor: onTap == null
+              ? SystemMouseCursors.basic
+              : SystemMouseCursors.click,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onTap,
+            child: ColoredBox(
           color: background,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -120,6 +136,8 @@ class _TableRow extends StatelessWidget {
                   ),
                 ),
             ],
+          ),
+            ),
           ),
         ),
       ),

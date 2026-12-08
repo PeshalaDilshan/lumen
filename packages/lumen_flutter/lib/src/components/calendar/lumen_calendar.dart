@@ -214,19 +214,32 @@ class _CalendarNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return Focus(
+      onKeyEvent: (node, event) {
+        if (event is KeyDownEvent &&
+            (event.logicalKey == LogicalKeyboardKey.enter ||
+                event.logicalKey == LogicalKeyboardKey.space)) {
+          onPressed();
+          return KeyEventResult.handled;
+        }
+        return KeyEventResult.ignored;
+      },
+      child: Semantics(
+        button: true,
+        label: label,
         onTap: onPressed,
-        child: Padding(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onPressed,
+          child: Padding(
           padding: EdgeInsets.all(theme.spacing.sm),
           child: Text(
             symbol,
             style: theme.typography.title.copyWith(
               color: theme.colors.foreground,
             ),
+          ),
+          ),
           ),
         ),
       ),
@@ -261,15 +274,28 @@ class _CalendarDay extends StatelessWidget {
             : inVisibleMonth
                 ? theme.colors.foreground
                 : theme.colors.mutedForeground;
-    return Semantics(
-      button: true,
-      selected: selected,
-      enabled: enabled,
-      label: '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+    return Focus(
+      canRequestFocus: enabled,
+      onKeyEvent: (node, event) {
+        if (enabled &&
+            event is KeyDownEvent &&
+            (event.logicalKey == LogicalKeyboardKey.enter ||
+                event.logicalKey == LogicalKeyboardKey.space)) {
+          onPressed(date);
+          return KeyEventResult.handled;
+        }
+        return KeyEventResult.ignored;
+      },
+      child: Semantics(
+        button: true,
+        selected: selected,
+        enabled: enabled,
         onTap: enabled ? () => onPressed(date) : null,
-        child: Container(
+        label: '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled ? () => onPressed(date) : null,
+          child: Container(
           height: 40,
           margin: const EdgeInsets.all(1),
           decoration: BoxDecoration(

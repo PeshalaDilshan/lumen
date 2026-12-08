@@ -120,14 +120,27 @@ class _LumenAccordionTile extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          button: true,
-          expanded: expanded,
-          enabled: enabled,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
+        Focus(
+          canRequestFocus: enabled,
+          onKeyEvent: (node, event) {
+            if (enabled &&
+                event is KeyDownEvent &&
+                (event.logicalKey == LogicalKeyboardKey.enter ||
+                    event.logicalKey == LogicalKeyboardKey.space)) {
+              onTap();
+              return KeyEventResult.handled;
+            }
+            return KeyEventResult.ignored;
+          },
+          child: Semantics(
+            button: true,
+            expanded: expanded,
+            enabled: enabled,
             onTap: enabled ? onTap : null,
-            child: Padding(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: enabled ? onTap : null,
+              child: Padding(
               padding: EdgeInsets.symmetric(vertical: theme.spacing.md),
               child: Row(
                 children: [
@@ -167,6 +180,7 @@ class _LumenAccordionTile extends StatelessWidget {
                     ),
                   ),
                 ],
+                ),
               ),
             ),
           ),
