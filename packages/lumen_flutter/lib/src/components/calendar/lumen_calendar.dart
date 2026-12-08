@@ -7,6 +7,7 @@ class LumenCalendar extends StatefulWidget {
   const LumenCalendar({
     this.selectedDate,
     this.initialDate,
+    this.isControlled = false,
     this.minimumDate,
     this.maximumDate,
     this.firstDayOfWeek = DateTime.monday,
@@ -18,6 +19,7 @@ class LumenCalendar extends StatefulWidget {
 
   final DateTime? selectedDate;
   final DateTime? initialDate;
+  final bool isControlled;
   final DateTime? minimumDate;
   final DateTime? maximumDate;
   final int firstDayOfWeek;
@@ -39,7 +41,10 @@ class _LumenCalendarState extends State<LumenCalendar> {
 
   // Supplying onChanged opts into controlled selection. This keeps null a
   // meaningful externally controlled value, so callers can clear selection.
-  bool get _isControlled => widget.onChanged != null;
+  bool get _isControlled =>
+      widget.isControlled ||
+      widget.selectedDate != null ||
+      widget.onChanged != null;
 
   DateTime? get _selected =>
       _isControlled ? widget.selectedDate : _internalSelected;
@@ -55,7 +60,10 @@ class _LumenCalendarState extends State<LumenCalendar> {
   @override
   void didUpdateWidget(covariant LumenCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.onChanged != null && widget.onChanged == null) {
+    final wasControlled = oldWidget.isControlled ||
+        oldWidget.selectedDate != null ||
+        oldWidget.onChanged != null;
+    if (wasControlled && !_isControlled) {
       // Preserve the last externally selected date when switching to
       // uncontrolled mode.
       _internalSelected = oldWidget.selectedDate;

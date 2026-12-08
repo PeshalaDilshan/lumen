@@ -131,7 +131,7 @@ LumenCalendar(
 )
 ```
 
-The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, and keyboard activation for date and month-navigation controls. Supplying `onChanged` enables controlled selection: `selectedDate` is then authoritative, including when it is null (no date selected). Without `onChanged`, the calendar manages its own selection and uses `initialDate` as its starting value.
+The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, and keyboard activation for date and month-navigation controls. A non-null `selectedDate` or a supplied `onChanged` opts into controlled selection. To represent an explicitly empty controlled value, set `isControlled: true` with `selectedDate: null`. In uncontrolled mode (no selected date, callback, or explicit controlled flag), the calendar manages its own selection and uses `initialDate` as its starting value.
 
 #### Table
 
