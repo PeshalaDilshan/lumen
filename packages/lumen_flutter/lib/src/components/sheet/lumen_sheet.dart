@@ -82,10 +82,10 @@ class LumenSheet extends StatelessWidget {
         child: LumenOverlaySurface(
           width: isBottom ? double.infinity : width,
           maxWidth: isBottom ? double.infinity : width,
-          maxHeight: isBottom
-              ? MediaQuery.sizeOf(context).height *
-                  maxHeightFactor.clamp(0.1, 1.0).toDouble()
-              : double.infinity,
+          maxHeight: MediaQuery.sizeOf(context).height *
+              (isBottom
+                  ? maxHeightFactor.clamp(0.1, 1.0).toDouble()
+                  : 1.0),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(
               side == LumenSheetSide.left ? 0 : theme.radius.lg,
