@@ -51,15 +51,17 @@ class _LumenPopoverState extends State<LumenPopover> {
   }
 
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
-    if (event is KeyDownEvent && _open &&
+    if (event is KeyDownEvent &&
+        _open &&
         event.logicalKey == LogicalKeyboardKey.escape) {
       _close();
       return KeyEventResult.handled;
     }
-    if (event is KeyDownEvent && !_open &&
+    if (event is KeyDownEvent &&
+        !_open &&
         (event.logicalKey == LogicalKeyboardKey.enter ||
-         event.logicalKey == LogicalKeyboardKey.space ||
-         event.logicalKey == LogicalKeyboardKey.arrowDown)) {
+            event.logicalKey == LogicalKeyboardKey.space ||
+            event.logicalKey == LogicalKeyboardKey.arrowDown)) {
       _toggle();
       return KeyEventResult.handled;
     }
@@ -82,6 +84,9 @@ class _LumenPopoverState extends State<LumenPopover> {
         .clamp(0.0, double.infinity)
         .toDouble();
     return Focus(
+      // Key handling belongs to this ancestor, not a separate traversal stop.
+      canRequestFocus: false,
+      skipTraversal: true,
       onKeyEvent: _handleKey,
       child: OverlayPortal(
         controller: _portal,

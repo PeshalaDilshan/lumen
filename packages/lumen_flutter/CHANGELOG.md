@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Keep the popover keyboard-event observer out of normal focus traversal.
 - Prevent the shared keyboard-event observer from becoming an extra focus-traversal target.
 - Respect the platform reduced-animation accessibility preference automatically through `LumenApp`.
 - Use the shared theme motion curve for accordion expansion and skeleton transitions.
