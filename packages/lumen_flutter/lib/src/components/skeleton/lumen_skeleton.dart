@@ -26,7 +26,7 @@ class LumenSkeleton extends StatelessWidget {
     return TweenAnimationBuilder<Color?>(
       tween: ColorTween(begin: base, end: animate ? highlight : base),
       duration: duration,
-      curve: Curves.easeInOut,
+      curve: theme.motion.standard,
       builder: (context, color, child) => Container(
         width: width,
         height: height,

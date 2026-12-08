@@ -63,8 +63,13 @@ class LumenApp extends StatelessWidget {
           LumenThemeMode.dark => true,
         };
         final selected = useDark ? (darkTheme ?? theme) : theme;
+        final respectsReducedMotion =
+            MediaQuery.of(context).disableAnimations;
+        final effectiveTheme = respectsReducedMotion && !selected.reduceMotion
+            ? selected.copyWith(reduceMotion: true)
+            : selected;
         return LumenTheme(
-          data: selected,
+          data: effectiveTheme,
           child: child ?? const SizedBox.shrink(),
         );
       },

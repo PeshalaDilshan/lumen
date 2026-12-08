@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Respect the platform reduced-animation accessibility preference automatically through `LumenApp`.
+- Use the shared theme motion curve for accordion expansion and skeleton transitions.
+
 - Keep dialogs, sheets, and popovers within the visible viewport when the on-screen keyboard is open.
 - Correct the lower corner radii for left- and right-edge sheets.
 

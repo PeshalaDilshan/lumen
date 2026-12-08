@@ -181,7 +181,7 @@ class _LumenAccordionTile extends StatelessWidget {
         ),
         AnimatedSize(
           duration: theme.effectiveMotionDuration,
-          curve: Curves.easeInOut,
+          curve: theme.motion.standard,
           alignment: Alignment.topCenter,
           child: expanded
               ? Padding(

@@ -161,7 +161,7 @@ Interactive rows support pointer, keyboard, and semantic activation, visible foc
 - Buttons, menu items, and form controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.
 - Calendar, tabs, accordion, and interactive table rows provide keyboard interaction appropriate to each component.
 - Use meaningful labels for icon-only actions and verify contrast when supplying custom color schemes.
-- Set `reduceMotion: true` in `LumenThemeData` to disable theme-driven component transitions.
+- `LumenApp` respects the platform's reduced-animation accessibility preference. Set `reduceMotion: true` in `LumenThemeData` to disable theme-driven transitions explicitly.
 
 Accessibility support is an ongoing part of development. Validate the actual experience with keyboard-only navigation, TalkBack/VoiceOver, large text, and high-contrast custom palettes before shipping an application.
 
@@ -191,7 +191,7 @@ flutter test
 - No mandatory runtime dependencies beyond Flutter.
 - Theme tokens and custom palettes are first-class.
 - Keyboard, focus and screen-reader support are designed into components.
-- Motion respects the theme's reduced-motion setting.
+- Motion respects both the platform's reduced-animation preference and the theme's reduced-motion setting.
 
 ## Publishing
 
