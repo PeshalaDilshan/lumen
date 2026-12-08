@@ -131,7 +131,7 @@ LumenCalendar(
 )
 ```
 
-The calendar supports date bounds, configurable first weekday, and a custom `isDateEnabled` predicate. A non-null `selectedDate` is treated as the externally controlled selection; when it is null, the calendar maintains its own selection.
+The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, and keyboard activation for date and month-navigation controls. A non-null `selectedDate` is treated as the externally controlled selection; when it is null, the calendar maintains its own selection.
 
 #### Table
 
@@ -149,7 +149,7 @@ LumenTable(
 )
 ```
 
-Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
+Interactive rows support pointer, keyboard, and semantic activation. Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
 
 ## Interactive gallery
 

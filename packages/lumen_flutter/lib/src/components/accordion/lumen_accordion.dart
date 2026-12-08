@@ -117,6 +117,7 @@ class _LumenAccordionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final enabled = item.enabled;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -141,45 +142,45 @@ class _LumenAccordionTile extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               onTap: enabled ? onTap : null,
               child: Padding(
-              padding: EdgeInsets.symmetric(vertical: theme.spacing.md),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        DefaultTextStyle(
-                          style: theme.typography.label.copyWith(
-                            color: enabled
-                                ? theme.colors.foreground
-                                : theme.colors.mutedForeground,
-                          ),
-                          child: item.title,
-                        ),
-                        if (item.subtitle != null) ...[
-                          SizedBox(height: theme.spacing.xs),
+                padding: EdgeInsets.symmetric(vertical: theme.spacing.md),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
                           DefaultTextStyle(
-                            style: theme.typography.body.copyWith(
-                              color: theme.colors.mutedForeground,
+                            style: theme.typography.label.copyWith(
+                              color: enabled
+                                  ? theme.colors.foreground
+                                  : theme.colors.mutedForeground,
                             ),
-                            child: item.subtitle!,
+                            child: item.title,
                           ),
+                          if (item.subtitle != null) ...[
+                            SizedBox(height: theme.spacing.xs),
+                            DefaultTextStyle(
+                              style: theme.typography.body.copyWith(
+                                color: theme.colors.mutedForeground,
+                              ),
+                              child: item.subtitle!,
+                            ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: theme.spacing.sm),
-                  AnimatedRotation(
-                    turns: expanded ? 0.5 : 0,
-                    duration: theme.effectiveMotionDuration,
-                    child: Text(
-                      '⌄',
-                      style: theme.typography.title.copyWith(
-                        color: theme.colors.mutedForeground,
                       ),
                     ),
-                  ),
-                ],
+                    SizedBox(width: theme.spacing.sm),
+                    AnimatedRotation(
+                      turns: expanded ? 0.5 : 0,
+                      duration: theme.effectiveMotionDuration,
+                      child: Text(
+                        '⌄',
+                        style: theme.typography.title.copyWith(
+                          color: theme.colors.mutedForeground,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

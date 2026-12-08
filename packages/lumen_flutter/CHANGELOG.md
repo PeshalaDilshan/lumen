@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Add keyboard activation and semantic tap actions to accordion headers, calendar controls, and interactive table rows.
 - Handle runtime replacement of externally supplied text-field controllers and focus nodes without leaking internally owned objects.
 - Document controller and focus-node ownership, calendar selection behaviour, and table overflow guidance.
 

@@ -93,6 +93,7 @@ class _TableRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
+
     return Focus(
       canRequestFocus: onTap != null,
       onKeyEvent: (node, event) {
@@ -100,7 +101,7 @@ class _TableRow extends StatelessWidget {
             event is KeyDownEvent &&
             (event.logicalKey == LogicalKeyboardKey.enter ||
                 event.logicalKey == LogicalKeyboardKey.space)) {
-          onTap!();
+          onTap();
           return KeyEventResult.handled;
         }
         return KeyEventResult.ignored;
@@ -117,26 +118,26 @@ class _TableRow extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
             child: ColoredBox(
-          color: background,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              for (var index = 0; index < columns.length; index++)
-                _TableCell(
-                  column: columns[index],
-                  child: DefaultTextStyle(
-                    style: header
-                        ? theme.typography.label.copyWith(
-                            color: theme.colors.mutedForeground,
-                          )
-                        : theme.typography.body.copyWith(
-                            color: theme.colors.foreground,
-                          ),
-                    child: cells[index],
-                  ),
-                ),
-            ],
-          ),
+              color: background,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  for (var index = 0; index < columns.length; index++)
+                    _TableCell(
+                      column: columns[index],
+                      child: DefaultTextStyle(
+                        style: header
+                            ? theme.typography.label.copyWith(
+                                color: theme.colors.mutedForeground,
+                              )
+                            : theme.typography.body.copyWith(
+                                color: theme.colors.foreground,
+                              ),
+                        child: cells[index],
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),

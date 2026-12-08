@@ -214,6 +214,7 @@ class _CalendarNavButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
+
     return Focus(
       onKeyEvent: (node, event) {
         if (event is KeyDownEvent &&
@@ -232,14 +233,13 @@ class _CalendarNavButton extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onPressed,
           child: Padding(
-          padding: EdgeInsets.all(theme.spacing.sm),
-          child: Text(
-            symbol,
-            style: theme.typography.title.copyWith(
-              color: theme.colors.foreground,
+            padding: EdgeInsets.all(theme.spacing.sm),
+            child: Text(
+              symbol,
+              style: theme.typography.title.copyWith(
+                color: theme.colors.foreground,
+              ),
             ),
-          ),
-          ),
           ),
         ),
       ),
@@ -274,6 +274,10 @@ class _CalendarDay extends StatelessWidget {
             : inVisibleMonth
                 ? theme.colors.foreground
                 : theme.colors.mutedForeground;
+    final dateLabel =
+        '${date.year}-${date.month.toString().padLeft(2, '0')}-'
+        '${date.day.toString().padLeft(2, '0')}';
+
     return Focus(
       canRequestFocus: enabled,
       onKeyEvent: (node, event) {
@@ -290,25 +294,26 @@ class _CalendarDay extends StatelessWidget {
         button: true,
         selected: selected,
         enabled: enabled,
+        label: dateLabel,
         onTap: enabled ? () => onPressed(date) : null,
-        label: '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}',
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled ? () => onPressed(date) : null,
           child: Container(
-          height: 40,
-          margin: const EdgeInsets.all(1),
-          decoration: BoxDecoration(
-            color: selected ? theme.colors.primary : const Color(0x00000000),
-            borderRadius: BorderRadius.circular(theme.radius.md),
-            border: today && !selected
-                ? Border.all(color: theme.colors.primary)
-                : null,
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            '${date.day}',
-            style: theme.typography.label.copyWith(color: foreground),
+            height: 40,
+            margin: const EdgeInsets.all(1),
+            decoration: BoxDecoration(
+              color: selected ? theme.colors.primary : const Color(0x00000000),
+              borderRadius: BorderRadius.circular(theme.radius.md),
+              border: today && !selected
+                  ? Border.all(color: theme.colors.primary)
+                  : null,
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              '${date.day}',
+              style: theme.typography.label.copyWith(color: foreground),
+            ),
           ),
         ),
       ),
