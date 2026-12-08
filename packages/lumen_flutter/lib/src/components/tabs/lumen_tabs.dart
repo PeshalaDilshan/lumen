@@ -67,14 +67,8 @@ class _LumenTabsState extends State<LumenTabs> {
   void didUpdateWidget(covariant LumenTabs oldWidget) {
     super.didUpdateWidget(oldWidget);
     _selectedIndex = _validIndex(_selectedIndex);
-    if (oldWidget.tabs.length != widget.tabs.length) {
-      final previous = _tabFocusNodes;
-      _tabFocusNodes = List.generate(widget.tabs.length, (index) {
-        return index < previous.length ? previous[index] : FocusNode();
-      });
-      for (var index = widget.tabs.length; index < previous.length; index++) {
-        previous[index].dispose();
-      }
+    while (_tabFocusNodes.length < widget.tabs.length) {
+      _tabFocusNodes.add(FocusNode());
     }
   }
 
