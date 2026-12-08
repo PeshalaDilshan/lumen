@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add `LumenContextMenu` with secondary-click, long-press, keyboard activation, and shared menu focus behavior.
+- Add controlled-state `LumenNavigationMenu` layout for horizontal and vertical destination lists.
 - Correct the pagination edge-window calculation and keep numeric page ranges typed as integers.
 - Disable command entries that have no effective selection callback.
 - Add `LumenToast` notification surfaces and `LumenToastRegion` stacking layout with live-region semantics; notification queue and timeout ownership remain with the application.

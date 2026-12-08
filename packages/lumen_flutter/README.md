@@ -71,6 +71,8 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
 - `LumenBreadcrumb` — responsive hierarchy navigation
+- `LumenNavigationMenu` — composable horizontal or vertical navigation destinations
+- `LumenContextMenu` — pointer, touch, and keyboard context actions
 - `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
 - `LumenProgress` — accessible determinate and indeterminate linear progress
@@ -117,7 +119,7 @@ LumenCommand(
 
 ### Navigation
 
-`LumenBreadcrumb` displays a hierarchy of destinations. Each item accepts a widget label and an optional callback; mark the current destination with `current: true`. The trail scrolls horizontally when it cannot fit. `LumenPagination` is controlled by the parent and reports the requested page through `onPageChanged`; it does not fetch data or mutate application state.
+`LumenBreadcrumb` displays a hierarchy of destinations. Each item accepts a widget label and an optional callback; mark the current destination with `current: true`. The trail scrolls horizontally when it cannot fit. `LumenPagination` is controlled by the parent and reports the requested page through `onPageChanged`; it does not fetch data or mutate application state. `LumenNavigationMenu` provides a layout for application destinations without owning routing or selection state. Set `selected: true` on the active item and handle navigation in `onPressed`.
 
 ```dart
 LumenBreadcrumb(
@@ -133,6 +135,38 @@ LumenPagination(
   pageCount: totalPages,
   onPageChanged: (page) => setState(() => currentPage = page),
   showFirstLast: true,
+)
+```
+
+
+
+```dart
+LumenNavigationMenu(
+  items: [
+    LumenNavigationMenuItem(label: const Text('Overview'), selected: true, onPressed: openOverview),
+    LumenNavigationMenuItem(label: const Text('Projects'), onPressed: openProjects),
+    LumenNavigationMenuItem(label: const Text('Settings'), onPressed: openSettings),
+  ],
+)
+```
+
+`LumenContextMenu` opens on secondary click or long press and can also be opened from its keyboard-focusable trigger. It reuses the shared menu surface and focus behavior. The menu is anchored to the trigger (not the exact pointer location); disabled items are excluded from activation and traversal.
+
+```dart
+LumenContextMenu(
+  child: const Text('Right-click or long-press this item'),
+  items: [
+    LumenContextMenuItem(
+      label: const Text('Rename'),
+      leading: const Text('✎'),
+      onSelected: renameItem,
+    ),
+    LumenContextMenuItem(
+      label: const Text('Delete'),
+      destructive: true,
+      onSelected: deleteItem,
+    ),
+  ],
 )
 ```
 
@@ -186,7 +220,7 @@ LumenProgress(
 - `LumenToggleGroup` — layout for related toggle controls
 - `LumenSlider` — keyboard- and screen-reader-accessible range input
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
-- `LumenBreadcrumb`, `LumenPagination`
+- `LumenBreadcrumb`, `LumenPagination`, `LumenNavigationMenu`, `LumenContextMenu`
 
 
 A toggle is a two-state button rather than a switch: use it for toolbar actions and view modes. A toggle group only arranges its children; it does not own selection state or impose a single-/multi-select policy. `LumenSlider` is controlled through `value` and `onChanged`, supports optional discrete `divisions`, arrow-key increments, and Home/End boundaries.

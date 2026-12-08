@@ -446,6 +446,24 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       ],
                                     ),
                                     SizedBox(height: theme.spacing.md),
+                                    LumenNavigationMenu(
+                                      items: [
+                                        LumenNavigationMenuItem(
+                                          label: const Text('Overview'),
+                                          selected: true,
+                                          onPressed: () {},
+                                        ),
+                                        LumenNavigationMenuItem(
+                                          label: const Text('Projects'),
+                                          onPressed: () {},
+                                        ),
+                                        LumenNavigationMenuItem(
+                                          label: const Text('Settings'),
+                                          onPressed: () {},
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
                                     LumenPagination(
                                       page: _page,
                                       pageCount: 24,
@@ -460,6 +478,41 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       style: theme.typography.label.copyWith(
                                         color: colors.mutedForeground,
                                       ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Context menu',
+                                description: 'Secondary-click, long-press, or keyboard-triggered actions.',
+                                child: LumenContextMenu(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: colors.muted,
+                                      borderRadius: BorderRadius.circular(theme.radius.md),
+                                      border: Border.all(color: colors.border),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(theme.spacing.lg),
+                                      child: const Text('Right-click or long-press this surface'),
+                                    ),
+                                  ),
+                                  items: [
+                                    LumenContextMenuItem(
+                                      label: const Text('Rename item'),
+                                      leading: const Text('✎'),
+                                      onSelected: () {},
+                                    ),
+                                    LumenContextMenuItem(
+                                      label: const Text('Duplicate item'),
+                                      leading: const Text('▣'),
+                                      onSelected: () {},
+                                    ),
+                                    LumenContextMenuItem(
+                                      label: const Text('Delete item'),
+                                      destructive: true,
+                                      onSelected: () {},
                                     ),
                                   ],
                                 ),
