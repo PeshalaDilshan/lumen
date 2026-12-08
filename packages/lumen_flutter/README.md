@@ -1,14 +1,17 @@
 # lumen_flutter
 
-A modern Flutter UI library with a fully custom design system. Lumen does not build on Material or Cupertino widgets and has no mandatory runtime dependencies beyond Flutter.
+A modern Flutter UI library with a custom design system. Lumen is built on Flutter's widget and rendering foundations without depending on Material or Cupertino widgets.
 
-> Early development: the public API may change before the first stable release.
+> **Development status:** Early development. Public APIs may change before the first stable release.
 
 ## Installation
 
+The package is being developed in this repository and is not yet presented as a stable pub.dev release. Add it as a local path dependency while developing:
+
 ```yaml
 dependencies:
-  lumen_flutter: ^0.1.0
+  lumen_flutter:
+    path: ../packages/lumen_flutter
 ```
 
 ## Quick start
@@ -32,37 +35,148 @@ class ExampleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LumenTheme(
-      data: LumenThemeData.light(),
-      child: Center(
-        child: LumenButton(
-          onPressed: () {},
-          child: const Text('Get started'),
-        ),
+    return Center(
+      child: LumenButton(
+        onPressed: () {},
+        child: const Text('Get started'),
       ),
     );
   }
 }
 ```
 
-## Built-in styles
+## Design system
 
-Lumen, Slate, Mist, Ember, Sage, Mono, and Aurora are available through `LumenThemeData.fromStyle`. Style and brightness are independent, and you can provide a custom `LumenColorScheme`.
+Seven built-in styles are available: `Lumen`, `Slate`, `Mist`, `Ember`, `Sage`, `Mono`, and `Aurora`. Each style supports light and dark brightness.
 
-## Principles
+```dart
+final theme = LumenThemeData.fromStyle(
+  style: LumenStyle.aurora,
+  brightness: LumenBrightness.dark,
+);
+```
 
-- No Material or Cupertino widget imports in the package.
-- Zero mandatory runtime dependencies.
-- Keyboard and screen-reader accessibility.
-- Reduced-motion support.
-- Custom palettes supported from v1.
+Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to provide a custom `LumenColorScheme`.
+
+## Component catalogue
+
+### Foundations and primitives
+
+- `LumenApp`, `LumenTheme`, `LumenThemeData`
+- `LumenButton` — primary, secondary, outline, ghost and destructive variants
+- `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
+- `LumenAvatar`, `LumenSkeleton`
+
+### Form and selection
+
+- `LumenTextField`, `LumenTextArea`
+- `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`
+- `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
+
+### Overlays
+
+- `LumenDialog.show<T>()`
+- `LumenSheet.show<T>()` with bottom, left and right presentation
+- `LumenPopover`
+- `LumenTooltip`
+
+### Advanced components
+
+#### Tabs
+
+```dart
+LumenTabs(
+  tabs: [
+    LumenTabItem(
+      label: const Text('Overview'),
+      content: const Text('Overview content'),
+    ),
+    LumenTabItem(
+      label: const Text('Activity'),
+      content: const Text('Activity content'),
+    ),
+  ],
+  onChanged: (index) {},
+)
+```
+
+Use `selectedIndex` with `onChanged` for controlled selection, or `initialIndex` for internal state. Disabled tabs are skipped by keyboard navigation.
+
+#### Accordion
+
+```dart
+LumenAccordion(
+  items: [
+    LumenAccordionItem(
+      title: const Text('Section title'),
+      content: const Text('Expanded content'),
+    ),
+  ],
+  allowMultiple: false,
+)
+```
+
+Set `allowMultiple: true` to permit several expanded sections. `expandedIndexes` and `onChanged` provide controlled expansion.
+
+#### Calendar
+
+```dart
+LumenCalendar(
+  selectedDate: selectedDate,
+  minimumDate: DateTime(2025),
+  maximumDate: DateTime(2030),
+  onChanged: (date) => setState(() => selectedDate = date),
+)
+```
+
+The calendar supports date bounds, configurable first weekday, and a custom `isDateEnabled` predicate.
+
+#### Table
+
+```dart
+LumenTable(
+  columns: const [
+    LumenTableColumn(label: Text('Name')),
+    LumenTableColumn(label: Text('Amount'), numeric: true),
+  ],
+  rows: const [
+    [Text('Example'), Text('\$24.00')],
+  ],
+  alternatingRows: true,
+  onRowTap: (index) {},
+)
+```
+
+Each row must provide one cell per column. Columns can use fixed widths and custom alignment.
+
+## Interactive gallery
+
+Run the example application from `packages/lumen_flutter/example` to explore component states, styles, brightness modes, overlays and advanced components.
+
+```sh
+cd packages/lumen_flutter/example
+flutter pub get
+flutter run
+```
 
 ## Development
 
-From this directory:
+From the package directory:
 
 ```sh
 flutter pub get
 flutter analyze
 flutter test
 ```
+
+## Principles
+
+- No Material or Cupertino widget dependencies in core.
+- No mandatory runtime dependencies beyond Flutter.
+- Theme tokens and custom palettes are first-class.
+- Keyboard, focus and screen-reader support are designed into components.
+- Motion respects the theme's reduced-motion setting.
+
+## License
+
+MIT. See [LICENSE](../../LICENSE).

@@ -6,7 +6,18 @@ A modern, customizable Flutter UI library built around a fully custom design sys
 
 ## Package
 
-The Flutter package lives in [`packages/lumen_flutter`](packages/lumen_flutter).
+The Flutter package lives in [`packages/lumen_flutter`](packages/lumen_flutter). See the [package documentation](packages/lumen_flutter/README.md) for installation, usage examples, and the component catalogue.
+
+## Component coverage
+
+- **Foundation:** theme engine, seven visual styles, custom color palettes, typography, spacing, radius, shadows and motion.
+- **Primitives:** Button, Label, Badge, Card, Separator, Avatar and Skeleton.
+- **Forms:** TextField, TextArea, Checkbox, Radio and Switch.
+- **Selection:** Select, Combobox and DropdownMenu.
+- **Overlays:** Dialog, Sheet, Popover and Tooltip.
+- **Advanced:** Tabs, Accordion, Calendar and Table.
+
+An interactive example application is available in [`packages/lumen_flutter/example`](packages/lumen_flutter/example).
 
 ## Design principles
 
@@ -18,7 +29,7 @@ The Flutter package lives in [`packages/lumen_flutter`](packages/lumen_flutter).
 
 ## Development
 
-The package is developed with the Flutter SDK. See the package README for setup and usage as the implementation lands.
+Use the Flutter SDK. Start with the [package README](packages/lumen_flutter/README.md) for setup and the interactive gallery instructions.
 
 ## License
 

@@ -4,58 +4,473 @@ import 'package:lumen_flutter/lumen_flutter.dart';
 void main() {
   runApp(
     LumenApp(
-      theme: LumenThemeData.light(style: LumenStyle.lumen),
-      darkTheme: LumenThemeData.dark(style: LumenStyle.lumen),
-      home: const LumenExampleScreen(),
+      theme: LumenThemeData.light(),
+      darkTheme: LumenThemeData.dark(),
+      home: const LumenGalleryApp(),
     ),
   );
 }
 
-class LumenExampleScreen extends StatelessWidget {
-  const LumenExampleScreen({super.key});
+class LumenGalleryApp extends StatefulWidget {
+  const LumenGalleryApp({super.key});
+
+  @override
+  State<LumenGalleryApp> createState() => _LumenGalleryAppState();
+}
+
+class _LumenGalleryAppState extends State<LumenGalleryApp> {
+  LumenStyle _style = LumenStyle.lumen;
+  bool _dark = false;
+  bool _checked = true;
+  String? _selectedPlan = 'Starter';
+  DateTime? _selectedDate = DateTime.now();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenThemeData.fromStyle(
+      style: _style,
+      brightness: _dark ? LumenBrightness.dark : LumenBrightness.light,
+    );
+
+    return LumenTheme(
+      data: theme,
+      child: Builder(
+        builder: (context) {
+          final colors = theme.colors;
+          return ColoredBox(
+            color: colors.background,
+            child: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1120),
+                  child: Column(
+                    children: [
+                      _GalleryHeader(
+                        style: _style,
+                        dark: _dark,
+                        onStyleChanged: (style) {
+                          if (style != null) setState(() => _style = style);
+                        },
+                        onBrightnessChanged: (value) =>
+                            setState(() => _dark = value),
+                      ),
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: EdgeInsets.all(theme.spacing.xl),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Text(
+                                'Build with clarity.',
+                                style: theme.typography.display.copyWith(
+                                  color: colors.foreground,
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.sm),
+                              Text(
+                                'A component playground for Lumen Flutter. '
+                                'Explore the primitives, form controls, '
+                                'overlays and advanced components.',
+                                style: theme.typography.body.copyWith(
+                                  color: colors.mutedForeground,
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.xl),
+                              _Section(
+                                title: 'Actions and feedback',
+                                description: 'Buttons, badges and content surfaces.',
+                                child: Wrap(
+                                  spacing: theme.spacing.sm,
+                                  runSpacing: theme.spacing.sm,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    LumenButton(
+                                      onPressed: () {},
+                                      child: const Text('Primary action'),
+                                    ),
+                                    LumenButton(
+                                      variant: LumenButtonVariant.secondary,
+                                      onPressed: () {},
+                                      child: const Text('Secondary'),
+                                    ),
+                                    LumenButton(
+                                      variant: LumenButtonVariant.outline,
+                                      onPressed: () {},
+                                      child: const Text('Outline'),
+                                    ),
+                                    LumenButton(
+                                      variant: LumenButtonVariant.ghost,
+                                      onPressed: () {},
+                                      child: const Text('Ghost'),
+                                    ),
+                                    const LumenBadge(
+                                      variant: LumenBadgeVariant.primary,
+                                      child: Text('New'),
+                                    ),
+                                    const LumenBadge(
+                                      variant: LumenBadgeVariant.outline,
+                                      child: Text('Preview'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Form controls',
+                                description: 'Text input, selection and state.',
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    const LumenTextField(
+                                      label: 'Display name',
+                                      placeholder: 'Enter your name',
+                                      helperText: 'This is visible on your profile.',
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
+                                    LumenSelect<String>(
+                                      value: _selectedPlan,
+                                      placeholder: 'Choose a plan',
+                                      options: const [
+                                        LumenSelectOption(
+                                          value: 'Starter',
+                                          label: 'Starter',
+                                        ),
+                                        LumenSelectOption(
+                                          value: 'Pro',
+                                          label: 'Pro',
+                                        ),
+                                        LumenSelectOption(
+                                          value: 'Enterprise',
+                                          label: 'Enterprise',
+                                        ),
+                                      ],
+                                      onChanged: (value) =>
+                                          setState(() => _selectedPlan = value),
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
+                                    LumenCheckbox(
+                                      value: _checked,
+                                      onChanged: (value) =>
+                                          setState(() => _checked = value ?? false),
+                                      label: const Text('Accept the example terms'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Tabs',
+                                description: 'Switch between related views.',
+                                child: LumenTabs(
+                                  tabs: [
+                                    LumenTabItem(
+                                      label: const Text('Overview'),
+                                      content: Text(
+                                        'Overview content stays mounted while '
+                                        'you explore other tabs.',
+                                        style: theme.typography.body.copyWith(
+                                          color: colors.mutedForeground,
+                                        ),
+                                      ),
+                                    ),
+                                    LumenTabItem(
+                                      label: const Text('Activity'),
+                                      content: Text(
+                                        'Recent activity and updates appear here.',
+                                        style: theme.typography.body.copyWith(
+                                          color: colors.mutedForeground,
+                                        ),
+                                      ),
+                                    ),
+                                    LumenTabItem(
+                                      label: const Text('Disabled'),
+                                      content: const Text('Unavailable'),
+                                      enabled: false,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Accordion',
+                                description: 'Progressively disclose supporting information.',
+                                child: LumenAccordion(
+                                  items: const [
+                                    LumenAccordionItem(
+                                      title: Text('What is Lumen?'),
+                                      content: Text(
+                                        'A Flutter UI library with its own design '
+                                        'tokens, theme engine and component APIs.',
+                                      ),
+                                      initiallyExpanded: true,
+                                    ),
+                                    LumenAccordionItem(
+                                      title: Text('Does it require Material?'),
+                                      content: Text(
+                                        'No. Core components are built with Flutter '
+                                        'widgets and lower-level primitives.',
+                                      ),
+                                    ),
+                                    LumenAccordionItem(
+                                      title: Text('Can I customize the style?'),
+                                      content: Text(
+                                        'Yes. Choose one of the built-in styles or '
+                                        'provide a custom color scheme.',
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Calendar',
+                                description: 'Select a date with optional constraints.',
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: LumenCalendar(
+                                    selectedDate: _selectedDate,
+                                    minimumDate: DateTime(2020),
+                                    maximumDate: DateTime(2035),
+                                    onChanged: (date) =>
+                                        setState(() => _selectedDate = date),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Table',
+                                description: 'Structured content with optional row interactions.',
+                                child: LumenTable(
+                                  columns: const [
+                                    LumenTableColumn(label: Text('Component')),
+                                    LumenTableColumn(label: Text('Status')),
+                                    LumenTableColumn(
+                                      label: Text('Version'),
+                                      numeric: true,
+                                      width: 100,
+                                    ),
+                                  ],
+                                  rows: const [
+                                    [
+                                      Text('Tabs'),
+                                      LumenBadge(
+                                        variant: LumenBadgeVariant.primary,
+                                        child: Text('Available'),
+                                      ),
+                                      Text('0.1'),
+                                    ],
+                                    [
+                                      Text('Accordion'),
+                                      LumenBadge(
+                                        variant: LumenBadgeVariant.primary,
+                                        child: Text('Available'),
+                                      ),
+                                      Text('0.1'),
+                                    ],
+                                    [
+                                      Text('Calendar'),
+                                      LumenBadge(
+                                        variant: LumenBadgeVariant.primary,
+                                        child: Text('Available'),
+                                      ),
+                                      Text('0.1'),
+                                    ],
+                                  ],
+                                  alternatingRows: true,
+                                  onRowTap: (index) {},
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Overlays',
+                                description: 'Modal and anchored interaction patterns.',
+                                child: Wrap(
+                                  spacing: theme.spacing.sm,
+                                  runSpacing: theme.spacing.sm,
+                                  children: [
+                                    LumenButton(
+                                      variant: LumenButtonVariant.outline,
+                                      onPressed: () {
+                                        LumenDialog.show<void>(
+                                          context: context,
+                                          builder: (dialogContext) => LumenDialog(
+                                            title: const Text('Confirm action'),
+                                            description: const Text(
+                                              'This dialog is rendered with the Lumen overlay surface.',
+                                            ),
+                                            actions: [
+                                              LumenButton(
+                                                variant: LumenButtonVariant.ghost,
+                                                onPressed: () =>
+                                                    Navigator.of(dialogContext).pop(),
+                                                child: const Text('Cancel'),
+                                              ),
+                                              LumenButton(
+                                                onPressed: () =>
+                                                    Navigator.of(dialogContext).pop(),
+                                                child: const Text('Continue'),
+                                              ),
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                      child: const Text('Open dialog'),
+                                    ),
+                                    LumenButton(
+                                      variant: LumenButtonVariant.outline,
+                                      onPressed: () {
+                                        LumenSheet.show<void>(
+                                          context: context,
+                                          builder: (_) => const LumenSheet(
+                                            title: Text('Quick settings'),
+                                            child: Text(
+                                              'A responsive surface for secondary tasks.',
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      child: const Text('Open sheet'),
+                                    ),
+                                    const LumenTooltip(
+                                      message: 'A short contextual hint',
+                                      child: Text('Hover or focus for tooltip'),
+                                    ),
+                                    LumenPopover(
+                                      trigger: const Text('Open popover'),
+                                      content: Padding(
+                                        padding: EdgeInsets.all(theme.spacing.sm),
+                                        child: const Text('Anchored content panel'),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.xl),
+                              Text(
+                                'Lumen • Early development',
+                                textAlign: TextAlign.center,
+                                style: theme.typography.label.copyWith(
+                                  color: colors.mutedForeground,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _GalleryHeader extends StatelessWidget {
+  const _GalleryHeader({
+    required this.style,
+    required this.dark,
+    required this.onStyleChanged,
+    required this.onBrightnessChanged,
+  });
+
+  final LumenStyle style;
+  final bool dark;
+  final ValueChanged<LumenStyle?> onStyleChanged;
+  final ValueChanged<bool> onBrightnessChanged;
 
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    return ColoredBox(
-      color: theme.colors.background,
-      child: Center(
-        child: Padding(
-          padding: EdgeInsets.all(theme.spacing.xl),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Lumen', style: theme.typography.display),
-              SizedBox(height: theme.spacing.sm),
-              Text(
-                'A clearer foundation for Flutter interfaces.',
-                style: theme.typography.body,
-              ),
-              SizedBox(height: theme.spacing.xl),
-              Wrap(
-                spacing: theme.spacing.sm,
-                runSpacing: theme.spacing.sm,
-                children: [
-                  LumenButton(
-                    onPressed: () {},
-                    child: const Text('Get started'),
-                  ),
-                  LumenButton(
-                    variant: LumenButtonVariant.secondary,
-                    onPressed: () {},
-                    child: const Text('Explore'),
-                  ),
-                  LumenButton(
-                    variant: LumenButtonVariant.outline,
-                    onPressed: () {},
-                    child: const Text('Documentation'),
-                  ),
-                ],
-              ),
-            ],
-          ),
+    return Container(
+      padding: EdgeInsets.all(theme.spacing.md),
+      decoration: BoxDecoration(
+        color: theme.colors.surface,
+        border: Border(
+          bottom: BorderSide(color: theme.colors.border),
         ),
+      ),
+      child: Row(
+        children: [
+          Text(
+            'LUMEN',
+            style: theme.typography.title.copyWith(
+              color: theme.colors.foreground,
+              letterSpacing: 1.5,
+            ),
+          ),
+          const Spacer(),
+          SizedBox(
+            width: 150,
+            child: LumenSelect<LumenStyle>(
+              value: style,
+              options: const [
+                LumenSelectOption(value: LumenStyle.lumen, label: 'Lumen'),
+                LumenSelectOption(value: LumenStyle.slate, label: 'Slate'),
+                LumenSelectOption(value: LumenStyle.mist, label: 'Mist'),
+                LumenSelectOption(value: LumenStyle.ember, label: 'Ember'),
+                LumenSelectOption(value: LumenStyle.sage, label: 'Sage'),
+                LumenSelectOption(value: LumenStyle.mono, label: 'Mono'),
+                LumenSelectOption(value: LumenStyle.aurora, label: 'Aurora'),
+              ],
+              onChanged: onStyleChanged,
+            ),
+          ),
+          SizedBox(width: theme.spacing.sm),
+          LumenButton(
+            variant: LumenButtonVariant.ghost,
+            onPressed: () => onBrightnessChanged(!dark),
+            child: Text(dark ? 'Light' : 'Dark'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({
+    required this.title,
+    required this.description,
+    required this.child,
+  });
+
+  final String title;
+  final String description;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    return Container(
+      padding: EdgeInsets.all(theme.spacing.lg),
+      decoration: BoxDecoration(
+        color: theme.colors.surface,
+        border: Border.all(color: theme.colors.border),
+        borderRadius: BorderRadius.circular(theme.radius.lg),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            title,
+            style: theme.typography.title.copyWith(
+              color: theme.colors.foreground,
+            ),
+          ),
+          SizedBox(height: theme.spacing.xs),
+          Text(
+            description,
+            style: theme.typography.body.copyWith(
+              color: theme.colors.mutedForeground,
+            ),
+          ),
+          SizedBox(height: theme.spacing.lg),
+          child,
+        ],
       ),
     );
   }
