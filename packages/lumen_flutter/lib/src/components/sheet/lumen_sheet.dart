@@ -84,65 +84,70 @@ class LumenSheet extends StatelessWidget {
     return Align(
       alignment: alignment,
       child: SafeArea(
-        child: LumenOverlaySurface(
-          width: isBottom ? double.infinity : width,
-          maxWidth: isBottom ? double.infinity : width,
-          maxHeight: availableHeight *
-              (isBottom
-                  ? maxHeightFactor.clamp(0.1, 1.0).toDouble()
-                  : 1.0),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(
-              side == LumenSheetSide.left ? 0 : theme.radius.lg,
+        child: Semantics(
+          scopesRoute: true,
+          namesRoute: true,
+          explicitChildNodes: true,
+          child: LumenOverlaySurface(
+            width: isBottom ? double.infinity : width,
+            maxWidth: isBottom ? double.infinity : width,
+            maxHeight: availableHeight *
+                (isBottom
+                    ? maxHeightFactor.clamp(0.1, 1.0).toDouble()
+                    : 1.0),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(
+                side == LumenSheetSide.left ? 0 : theme.radius.lg,
+              ),
+              topRight: Radius.circular(
+                side == LumenSheetSide.right ? 0 : theme.radius.lg,
+              ),
+              bottomLeft: Radius.circular(
+                side == LumenSheetSide.right ? theme.radius.lg : 0,
+              ),
+              bottomRight: Radius.circular(
+                side == LumenSheetSide.left ? theme.radius.lg : 0,
+              ),
             ),
-            topRight: Radius.circular(
-              side == LumenSheetSide.right ? 0 : theme.radius.lg,
-            ),
-            bottomLeft: Radius.circular(
-              side == LumenSheetSide.right ? theme.radius.lg : 0,
-            ),
-            bottomRight: Radius.circular(
-              side == LumenSheetSide.left ? theme.radius.lg : 0,
-            ),
-          ),
-          padding: EdgeInsets.all(theme.spacing.lg),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-              if (showDragHandle && isBottom)
-                Center(
-                  child: Container(
-                    width: 36,
-                    height: 4,
-                    margin: EdgeInsets.only(bottom: theme.spacing.md),
-                    decoration: BoxDecoration(
-                      color: theme.colors.mutedForeground.withOpacity(0.4),
-                      borderRadius: BorderRadius.circular(99),
+            padding: EdgeInsets.all(theme.spacing.lg),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (showDragHandle && isBottom)
+                    Center(
+                      child: Container(
+                        width: 36,
+                        height: 4,
+                        margin: EdgeInsets.only(bottom: theme.spacing.md),
+                        decoration: BoxDecoration(
+                          color: theme.colors.mutedForeground.withOpacity(0.4),
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              if (title != null) ...[
-                DefaultTextStyle(
-                  style: theme.typography.title.copyWith(
-                    color: theme.colors.foreground,
-                  ),
-                  child: title!,
-                ),
-                SizedBox(height: theme.spacing.xs),
-              ],
-              if (description != null) ...[
-                DefaultTextStyle(
-                  style: theme.typography.body.copyWith(
-                    color: theme.colors.mutedForeground,
-                  ),
-                  child: description!,
-                ),
-                SizedBox(height: theme.spacing.md),
-              ],
-                child,
-              ],
+                  if (title != null) ...[
+                    DefaultTextStyle(
+                      style: theme.typography.title.copyWith(
+                        color: theme.colors.foreground,
+                      ),
+                      child: title!,
+                    ),
+                    SizedBox(height: theme.spacing.xs),
+                  ],
+                  if (description != null) ...[
+                    DefaultTextStyle(
+                      style: theme.typography.body.copyWith(
+                        color: theme.colors.mutedForeground,
+                      ),
+                      child: description!,
+                    ),
+                    SizedBox(height: theme.spacing.md),
+                ],
+                  child,
+                ],
+              ),
             ),
           ),
         ),

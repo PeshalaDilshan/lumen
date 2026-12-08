@@ -158,7 +158,7 @@ Components should work from narrow mobile widths through desktop layouts.
 
 Dialog, sheet, popover, tooltip, and menu components share visual surface primitives but retain behavior appropriate to their interaction model.
 
-- Modal overlays must have a clear dismissal policy and accessible barrier labeling.
+- Modal overlays must have a clear dismissal policy, accessible barrier labeling, and route-scoped semantics.
 - Dialogs and sheets should handle short viewports and the software keyboard.
 - Anchored overlays should position relative to their trigger, constrain to available space, and respond to viewport changes.
 - Dismissal should restore focus when a meaningful trigger exists.
