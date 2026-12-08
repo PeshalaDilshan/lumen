@@ -66,9 +66,26 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenButton` — primary, secondary, outline, ghost and destructive variants
 - `LumenButtonGroup` — responsive grouping for related actions
 - `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
-- `LumenAvatar`, `LumenSkeleton`
+- `LumenAvatar`, `LumenSkeleton`, `LumenSpinner`
+- `LumenEmpty` — reusable no-results and empty-state composition
+- `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenAlert` — standard and destructive contextual callouts
 - `LumenProgress` — accessible determinate and indeterminate linear progress
+
+### Shared utility components
+
+Use `LumenSpinner` for short-running indeterminate operations, `LumenEmpty` for no-content and no-results states, and `LumenKbd` to document keyboard shortcuts. The spinner respects reduced-motion preferences; keycaps are display-only and do not create keyboard focus stops.
+
+```dart
+LumenEmpty(
+  icon: const Icon(Icons.inbox_outlined),
+  title: const Text('No messages yet'),
+  description: const Text('New conversations will appear here.'),
+  action: LumenButton(onPressed: startMessage, child: const Text('New message')),
+)
+
+Row(children: const [Text('Open search'), LumenKbd(label: '⌘'), LumenKbd(label: 'K')])
+```
 
 ### Feedback and status
 

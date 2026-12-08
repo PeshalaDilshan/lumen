@@ -11,7 +11,7 @@ The Flutter package lives in [`packages/lumen_flutter`](packages/lumen_flutter).
 ## Component coverage
 
 - **Foundation:** theme engine, seven visual styles, custom color palettes, typography, spacing, radius, shadows and motion.
-- **Primitives:** Button, ButtonGroup, Toggle, ToggleGroup, Label, Badge, Card, Separator, Avatar, Skeleton, Alert and Progress.
+- **Primitives:** Button, ButtonGroup, Toggle, ToggleGroup, Label, Badge, Card, Separator, Avatar, Skeleton, Spinner, Empty, Kbd, Alert and Progress.
 - **Forms:** TextField, TextArea, Checkbox, Radio, Switch and Slider.
 - **Selection:** Select, Combobox and DropdownMenu.
 - **Overlays:** Dialog, Sheet, Popover and Tooltip.
