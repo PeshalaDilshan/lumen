@@ -37,7 +37,12 @@ class _LumenCalendarState extends State<LumenCalendar> {
     return DateTime(now.year, now.month, now.day);
   }
 
-  DateTime? get _selected => widget.selectedDate ?? _internalSelected;
+  // Supplying onChanged opts into controlled selection. This keeps null a
+  // meaningful externally controlled value, so callers can clear selection.
+  bool get _isControlled => widget.onChanged != null;
+
+  DateTime? get _selected =>
+      _isControlled ? widget.selectedDate : _internalSelected;
 
   @override
   void initState() {
@@ -50,6 +55,12 @@ class _LumenCalendarState extends State<LumenCalendar> {
   @override
   void didUpdateWidget(covariant LumenCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.onChanged != null && widget.onChanged == null) {
+      // Preserve the last externally selected date when switching to
+      // uncontrolled mode.
+      _internalSelected = oldWidget.selectedDate;
+    }
+
     if (widget.selectedDate != oldWidget.selectedDate &&
         widget.selectedDate != null) {
       final selected = widget.selectedDate!;
@@ -85,12 +96,11 @@ class _LumenCalendarState extends State<LumenCalendar> {
   void _select(DateTime date) {
     if (!_isEnabled(date)) return;
     final selected = _dateOnly(date);
-    if (widget.selectedDate == null) {
-      setState(() => _internalSelected = selected);
+    if (_isControlled) {
+      widget.onChanged!(selected);
     } else {
-      setState(() {});
+      setState(() => _internalSelected = selected);
     }
-    widget.onChanged?.call(selected);
   }
 
   @override

@@ -9,6 +9,7 @@ class LumenMenuAnchor extends StatefulWidget {
     required this.builder,
     required this.menuBuilder,
     this.width,
+    this.enabled = true,
     super.key,
   });
 
@@ -16,6 +17,7 @@ class LumenMenuAnchor extends StatefulWidget {
       builder;
   final Widget Function(BuildContext context, VoidCallback close) menuBuilder;
   final double? width;
+  final bool enabled;
 
   @override
   State<LumenMenuAnchor> createState() => _LumenMenuAnchorState();
@@ -34,6 +36,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   double _menuWidth = 240;
 
   void _toggle() {
+    if (!widget.enabled && !_isOpen) return;
     if (_isOpen) {
       _close();
     } else {
@@ -100,7 +103,8 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
       return KeyEventResult.handled;
     }
 
-    if (!_isOpen &&
+    if (widget.enabled &&
+        !_isOpen &&
         (event.logicalKey == LogicalKeyboardKey.arrowDown ||
             event.logicalKey == LogicalKeyboardKey.enter ||
             event.logicalKey == LogicalKeyboardKey.space)) {
@@ -166,8 +170,10 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
           link: _layerLink,
           child: Semantics(
             button: true,
+            enabled: widget.enabled,
             expanded: _isOpen,
             child: Focus(
+              canRequestFocus: widget.enabled,
               focusNode: _triggerFocusNode,
               child: widget.builder(context, _isOpen, _toggle),
             ),

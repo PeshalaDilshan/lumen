@@ -55,6 +55,7 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
       opacity: widget.enabled ? 1 : 0.55,
       child: LumenMenuAnchor(
         width: widget.width,
+        enabled: widget.enabled,
         builder: (context, isOpen, toggle) => GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: widget.enabled && widget.onChanged != null ? toggle : null,

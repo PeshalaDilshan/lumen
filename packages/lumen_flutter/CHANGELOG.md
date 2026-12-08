@@ -1,6 +1,9 @@
 ## Unreleased
 
 - Add keyboard activation and semantic tap actions to accordion headers, calendar controls, and interactive table rows.
+- Prevent disabled select, combobox, and dropdown-menu triggers from opening through keyboard navigation.
+- Make calendar controlled selection explicit through `onChanged`, allowing callers to clear a selected date.
+- Expose the motion duration override through `LumenThemeData.fromStyle`.
 - Handle runtime replacement of externally supplied text-field controllers and focus nodes without leaking internally owned objects.
 - Document controller and focus-node ownership, calendar selection behaviour, and table overflow guidance.
 

@@ -41,6 +41,7 @@ class LumenDropdownMenu<T> extends StatelessWidget {
     final theme = LumenTheme.of(context);
     return LumenMenuAnchor(
       width: width,
+      enabled: onSelected != null,
       builder: (context, isOpen, toggle) => GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: toggle,

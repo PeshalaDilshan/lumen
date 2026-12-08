@@ -46,6 +46,7 @@ class LumenSelect<T> extends StatelessWidget {
       opacity: enabled ? 1 : 0.55,
       child: LumenMenuAnchor(
         width: width,
+        enabled: enabled,
         builder: (context, isOpen, toggle) => GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled && onChanged != null ? toggle : null,

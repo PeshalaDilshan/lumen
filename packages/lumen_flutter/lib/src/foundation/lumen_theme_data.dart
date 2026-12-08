@@ -78,6 +78,7 @@ class LumenThemeData {
     LumenShadows shadows = const LumenShadows(),
     LumenMotion motion = const LumenMotion(),
     LumenBreakpoints breakpoints = const LumenBreakpoints(),
+    Duration motionDuration = const Duration(milliseconds: 180),
     bool reduceMotion = false,
   }) {
     final base = brightness == LumenBrightness.dark
@@ -94,6 +95,7 @@ class LumenThemeData {
       shadows: shadows,
       motion: motion,
       breakpoints: breakpoints,
+      motionDuration: motionDuration,
       reduceMotion: reduceMotion,
     );
   }
