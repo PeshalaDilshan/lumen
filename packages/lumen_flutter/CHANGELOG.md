@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Add searchable `LumenCommand` palette with grouped actions, keyword filtering, keyboard focus navigation, and caller-owned dismissal.
 - Add controlled `LumenPagination` with compact page windows, optional first/last actions, and semantic current-page state.
 - Add horizontally scrollable `LumenBreadcrumb` navigation with keyboard-operable destinations and current-page semantics.
 - Add reusable `LumenSpinner`, `LumenEmpty`, and `LumenKbd` shared utility components.

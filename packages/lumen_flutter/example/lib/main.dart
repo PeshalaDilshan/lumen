@@ -437,6 +437,49 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
+                                title: 'Command palette',
+                                description: 'Search grouped actions with keyboard navigation.',
+                                child: LumenCommand(
+                                  autofocus: false,
+                                  groups: [
+                                    LumenCommandGroup(
+                                      heading: 'Workspace',
+                                      items: [
+                                        LumenCommandItem(
+                                          label: 'Create project',
+                                          keywords: ['new', 'workspace'],
+                                          shortcut: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: const [
+                                              LumenKbd(label: '⌘'),
+                                              SizedBox(width: 4),
+                                              LumenKbd(label: 'N'),
+                                            ],
+                                          ),
+                                          onSelected: () {},
+                                        ),
+                                        LumenCommandItem(
+                                          label: 'Open settings',
+                                          keywords: ['preferences', 'configuration'],
+                                          onSelected: () {},
+                                        ),
+                                      ],
+                                    ),
+                                    LumenCommandGroup(
+                                      heading: 'Navigation',
+                                      items: [
+                                        LumenCommandItem(
+                                          label: 'Go to components',
+                                          keywords: ['browse', 'library'],
+                                          onSelected: () {},
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
                                 title: 'Overlays',
                                 description: 'Modal and anchored interaction patterns.',
                                 child: Wrap(

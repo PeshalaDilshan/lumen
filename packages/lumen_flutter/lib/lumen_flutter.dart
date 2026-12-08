@@ -11,6 +11,7 @@ export 'src/components/breadcrumb/lumen_breadcrumb.dart';
 export 'src/components/calendar/lumen_calendar.dart';
 export 'src/components/card/lumen_card.dart';
 export 'src/components/checkbox/lumen_checkbox.dart';
+export 'src/components/command/lumen_command.dart';
 export 'src/components/dialog/lumen_dialog.dart';
 export 'src/components/field/lumen_field.dart';
 export 'src/components/input_group/lumen_input_group.dart';

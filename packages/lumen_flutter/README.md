@@ -69,6 +69,7 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenAvatar`, `LumenSkeleton`, `LumenSpinner`
 - `LumenEmpty` — reusable no-results and empty-state composition
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
+- `LumenCommand` — searchable, grouped command palette with keyboard navigation
 - `LumenBreadcrumb` — responsive hierarchy navigation
 - `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
@@ -87,6 +88,30 @@ LumenEmpty(
 )
 
 Row(children: const [Text('Open search'), LumenKbd(label: '⌘'), LumenKbd(label: 'K')])
+```
+
+### Command palette
+
+`LumenCommand` is a searchable command surface that can be embedded inline or placed inside `LumenDialog` for modal presentation. It filters item labels and keywords, preserves group headings, skips disabled actions, and supports arrow-key focus movement. The caller owns route presentation and dismissal; provide `onEscape` when the surrounding surface should close on Escape.
+
+```dart
+LumenCommand(
+  groups: [
+    LumenCommandGroup(
+      heading: 'Workspace',
+      items: [
+        LumenCommandItem(
+          label: 'Create project',
+          keywords: ['new', 'workspace'],
+          shortcut: Row(children: const [LumenKbd(label: '⌘'), LumenKbd(label: 'N')]),
+          onSelected: createProject,
+        ),
+        LumenCommandItem(label: 'Open settings', onSelected: openSettings),
+      ],
+    ),
+  ],
+  onEscape: closeCommandSurface,
+)
 ```
 
 ### Navigation
