@@ -213,12 +213,14 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
             onEnter: (_) => _onContentHover(true),
             onExit: (_) => _onContentHover(false),
             child: Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
               onFocusChange: _onContentFocus,
               child: LumenOverlaySurface(
-              width: _surfaceWidth,
-              maxWidth: MediaQuery.sizeOf(context).width - 16,
-              maxHeight: _surfaceMaxHeight,
-              padding: EdgeInsets.all(theme.spacing.md),
+                width: _surfaceWidth,
+                maxWidth: MediaQuery.sizeOf(context).width - 16,
+                maxHeight: _surfaceMaxHeight,
+                padding: EdgeInsets.all(theme.spacing.md),
                 child: widget.content,
               ),
             ),
