@@ -91,7 +91,7 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
             ? theme.colors.primary
             : theme.colors.foreground;
     return Semantics(
-      button: _interactive,
+      link: true,
       enabled: _interactive,
       selected: selected,
       onTap: _interactive ? widget.item.onPressed : null,

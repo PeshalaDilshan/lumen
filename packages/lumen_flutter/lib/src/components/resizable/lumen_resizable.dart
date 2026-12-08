@@ -84,8 +84,8 @@ class _LumenResizableState extends State<LumenResizable> {
         final available = (totalExtent - widget.handleExtent)
             .clamp(0.0, double.infinity)
             .toDouble();
-        final canResize = available >=
-            widget.minFirstExtent + widget.minSecondExtent;
+        final canResize = available > 0 &&
+            available >= widget.minFirstExtent + widget.minSecondExtent;
         final minRatio = canResize
             ? widget.minFirstExtent / available
             : 0.0;
