@@ -147,6 +147,8 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
       onKeyEvent: _handleKeyEvent,
       child: OverlayPortal(
         controller: _controller,

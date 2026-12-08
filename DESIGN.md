@@ -163,7 +163,7 @@ Dialog, sheet, popover, tooltip, and menu components share visual surface primit
 
 - Modal overlays must have a clear dismissal policy, accessible barrier labeling, and route-scoped semantics.
 - Dialogs and sheets should handle short viewports and the software keyboard.
-- Anchored overlays should position relative to their trigger, constrain to available space, and respond to viewport changes.
+- Anchored overlays should position relative to their trigger, flip when vertical space is limited, align within horizontal viewport bounds, constrain to available space, and respond to viewport changes.
 - Dismissal should restore focus when a meaningful trigger exists.
 - Overlay transitions must use shared motion tokens and honor reduced motion.
 - Avoid implementing separate, subtly incompatible focus and dismissal systems for each overlay.

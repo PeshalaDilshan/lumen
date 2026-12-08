@@ -12,7 +12,7 @@ class LumenPopover extends StatefulWidget {
     this.alignment = Alignment.topLeft,
     this.offset = const Offset(0, 6),
     super.key,
-  });
+  }) : assert(width > 0);
 
   final Widget trigger;
   final Widget content;
@@ -27,8 +27,67 @@ class LumenPopover extends StatefulWidget {
 class _LumenPopoverState extends State<LumenPopover> {
   final OverlayPortalController _portal = OverlayPortalController();
   final LayerLink _link = LayerLink();
+  final GlobalKey _targetKey = GlobalKey();
   final FocusNode _triggerFocus = FocusNode(debugLabel: 'Lumen popover trigger');
   bool _open = false;
+  bool _alignRight = false;
+  bool _openAbove = false;
+  double _surfaceWidth = 260;
+  double _surfaceMaxHeight = 280;
+
+  void _schedulePlacement() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _open) _measurePlacement();
+    });
+  }
+
+  void _measurePlacement() {
+    final renderObject = _targetKey.currentContext?.findRenderObject();
+    if (renderObject is! RenderBox || !renderObject.hasSize) return;
+
+    final media = MediaQuery.of(context);
+    final targetOrigin = renderObject.localToGlobal(Offset.zero);
+    final targetSize = renderObject.size;
+    final safeLeft = media.padding.left + 8;
+    final safeRight = media.size.width - media.padding.right - 8;
+    final safeTop = media.padding.top + 8;
+    final safeBottom = media.size.height -
+        (media.viewInsets.bottom > media.padding.bottom
+            ? media.viewInsets.bottom
+            : media.padding.bottom) -
+        8;
+    final maxWidth = (safeRight - safeLeft)
+        .clamp(1.0, double.infinity)
+        .toDouble();
+    final nextWidth = widget.width.clamp(1.0, maxWidth).toDouble();
+    final nextAlignRight = targetOrigin.dx + nextWidth > safeRight;
+    final spaceBelow = (safeBottom -
+            (targetOrigin.dy + targetSize.height + widget.offset.dy))
+        .clamp(0.0, double.infinity)
+        .toDouble();
+    final spaceAbove =
+        (targetOrigin.dy - safeTop - widget.offset.dy)
+            .clamp(0.0, double.infinity)
+            .toDouble();
+    final nextOpenAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
+    final availableHeight = nextOpenAbove ? spaceAbove : spaceBelow;
+    final nextMaxHeight =
+        (availableHeight * 0.7).clamp(1.0, 420.0).toDouble();
+
+    if (_surfaceWidth == nextWidth &&
+        _alignRight == nextAlignRight &&
+        _openAbove == nextOpenAbove &&
+        _surfaceMaxHeight == nextMaxHeight) {
+      return;
+    }
+
+    setState(() {
+      _surfaceWidth = nextWidth;
+      _alignRight = nextAlignRight;
+      _openAbove = nextOpenAbove;
+      _surfaceMaxHeight = nextMaxHeight;
+    });
+  }
 
   void _toggle() {
     if (_open) {
@@ -36,6 +95,7 @@ class _LumenPopoverState extends State<LumenPopover> {
     } else {
       _portal.show();
       setState(() => _open = true);
+      _schedulePlacement();
     }
   }
 
@@ -69,6 +129,12 @@ class _LumenPopoverState extends State<LumenPopover> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_open) _schedulePlacement();
+  }
+
+  @override
   void dispose() {
     _triggerFocus.dispose();
     super.dispose();
@@ -77,14 +143,19 @@ class _LumenPopoverState extends State<LumenPopover> {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final mediaQuery = MediaQuery.of(context);
-    final availableHeight = (mediaQuery.size.height -
-            mediaQuery.viewInsets.vertical -
-            24)
-        .clamp(0.0, double.infinity)
-        .toDouble();
+    final targetAnchor = Alignment(
+      _alignRight ? 1 : -1,
+      _openAbove ? -1 : 1,
+    );
+    final followerAnchor = _openAbove
+        ? (_alignRight ? Alignment.bottomRight : Alignment.bottomLeft)
+        : (_alignRight ? Alignment.topRight : widget.alignment);
+    final followerOffset = Offset(
+      widget.offset.dx,
+      _openAbove ? -widget.offset.dy : widget.offset.dy,
+    );
+
     return Focus(
-      // Key handling belongs to this ancestor, not a separate traversal stop.
       canRequestFocus: false,
       skipTraversal: true,
       onKeyEvent: _handleKey,
@@ -102,13 +173,13 @@ class _LumenPopoverState extends State<LumenPopover> {
             CompositedTransformFollower(
               link: _link,
               showWhenUnlinked: false,
-              targetAnchor: Alignment.bottomLeft,
-              followerAnchor: widget.alignment,
-              offset: widget.offset,
+              targetAnchor: targetAnchor,
+              followerAnchor: followerAnchor,
+              offset: followerOffset,
               child: LumenOverlaySurface(
-                width: widget.width,
-                maxWidth: MediaQuery.sizeOf(context).width - 24,
-                maxHeight: availableHeight * 0.7,
+                width: _surfaceWidth,
+                maxWidth: MediaQuery.sizeOf(context).width - 16,
+                maxHeight: _surfaceMaxHeight,
                 padding: EdgeInsets.all(theme.spacing.sm),
                 child: widget.content,
               ),
@@ -116,6 +187,7 @@ class _LumenPopoverState extends State<LumenPopover> {
           ],
         ),
         child: CompositedTransformTarget(
+          key: _targetKey,
           link: _link,
           child: Semantics(
             button: true,

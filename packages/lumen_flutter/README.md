@@ -204,7 +204,7 @@ LumenFieldGroup(
 
 - `LumenDialog.show<T>()`
 - `LumenSheet.show<T>()` with bottom, left and right presentation
-- `LumenPopover`
+- `LumenPopover` — anchored panel that flips above its trigger and aligns within viewport bounds
 - `LumenTooltip`
 
 ### Advanced components
