@@ -107,7 +107,8 @@ class _LumenCalendarState extends State<LumenCalendar> {
     ];
 
     return Container(
-      width: 320,
+      width: double.infinity,
+      constraints: const BoxConstraints(maxWidth: 360),
       padding: EdgeInsets.all(theme.spacing.md),
       decoration: BoxDecoration(
         color: theme.colors.surface,
