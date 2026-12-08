@@ -6,7 +6,7 @@ A modern, customizable Flutter UI library built around a fully custom design sys
 
 ## Package
 
-The Flutter package lives in [`packages/lumen_flutter`](packages/lumen_flutter). See the [package documentation](packages/lumen_flutter/README.md) for installation, usage examples, and the component catalogue.
+The Flutter package lives in [`packages/lumen_flutter`](packages/lumen_flutter). See the [package documentation](packages/lumen_flutter/README.md) for installation, usage examples, and the component catalogue. The [design specification](DESIGN.md) describes the visual language, architecture, component conventions, accessibility requirements, and development direction.
 
 ## Component coverage
 

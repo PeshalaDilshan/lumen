@@ -1,0 +1,211 @@
+# Lumen Design System
+
+> Status: living architecture and product-design specification. The package is in early development; public APIs may change before the first stable release.
+
+## 1. Product direction
+
+Lumen is a Flutter UI library and design system for building polished, adaptive applications without requiring Material or Cupertino widgets. It provides a coherent visual language, composable widgets, and a theme foundation that application teams can extend.
+
+The library is intentionally **Flutter-native, package-first, and dependency-light**:
+
+- Use Flutter's widgets, rendering, painting, foundation, and services layers.
+- Do not import or depend on Material or Cupertino in core.
+- Keep mandatory runtime dependencies limited to Flutter.
+- Prefer composable widgets and explicit configuration over hidden global behavior.
+- Treat accessibility, responsive layout, and reduced motion as product requirements, not optional polish.
+
+The package name is `lumen_flutter`; the public Dart import is `package:lumen_flutter/lumen_flutter.dart`.
+
+## 2. Design principles
+
+1. **Consistency over isolated novelty.** Components should share the same semantic colors, spacing rhythm, typography, radii, elevation, motion, and interaction states.
+2. **Customizable by design.** Built-in styles are defaults, not constraints. Applications can supply a complete color scheme and tune the other theme tokens.
+3. **Accessible by default.** Keyboard interaction, visible focus, semantics, sufficient hit targets, readable contrast, and reduced motion must be considered in every interactive component.
+4. **Adaptive, not merely shrinkable.** Components should respond to available constraints, text scaling, keyboard insets, and input modality.
+5. **Composable and predictable.** Prefer standard Flutter composition patterns, clear ownership rules, and controlled/uncontrolled APIs with explicit behavior.
+6. **Small runtime surface.** Avoid mandatory animation, icon, state-management, or utility packages.
+7. **Stable public surface.** Keep internal helpers private to `src/`; export only APIs intended for application developers.
+
+## 3. Visual language
+
+### Built-in styles
+
+Lumen ships seven styles, each available in light and dark brightness:
+
+| Style | Direction |
+| --- | --- |
+| Lumen | Balanced signature identity; clear, contemporary, expressive |
+| Slate | Cool, restrained, professional |
+| Mist | Soft, low-chroma, understated |
+| Ember | Warm, energetic accent |
+| Sage | Natural, calm, muted |
+| Mono | Minimal, neutral, high-contrast |
+| Aurora | Cool, vibrant, modern |
+
+A style selects a coordinated palette. Brightness is independent of style. A custom `LumenColorScheme` can replace the generated palette without requiring a custom component implementation.
+
+### Token layers
+
+Theme values are grouped by responsibility:
+
+- **Primitive tokens:** raw palette values and foundational measurements.
+- **Semantic tokens:** purpose-based colors such as `foreground`, `mutedForeground`, `border`, `accent`, `primary`, `primaryForeground`, `destructive`, and `focus`.
+- **Component decisions:** component-specific dimensions and state treatments derived from semantic tokens and shared foundations.
+
+Shared foundations include:
+
+- `LumenColorScheme` — semantic colors.
+- `LumenTypography` — text styles.
+- `LumenSpacing` — spacing scale.
+- `LumenRadius` — corner radii.
+- `LumenShadows` — elevation treatments.
+- `LumenMotion` — motion curves and reduced-motion resolution.
+- `LumenBreakpoints` — responsive layout thresholds.
+
+Components should consume theme tokens rather than introduce unrelated hard-coded visual values. A component-specific constant is acceptable when it expresses intrinsic geometry (for example, an icon glyph size or a minimum touch target) rather than a competing design token.
+
+### Interaction states
+
+Interactive components should define consistent treatments for:
+
+- Resting
+- Hovered (where a hover-capable pointer exists)
+- Focused (with a clearly visible indicator)
+- Pressed
+- Selected / checked / expanded
+- Disabled
+- Invalid / destructive, where relevant
+
+State must remain distinguishable without relying on color alone. Disabled controls must not activate or enter normal keyboard traversal.
+
+## 4. Theme and application architecture
+
+### Theme ownership
+
+`LumenThemeData` is immutable configuration. `LumenTheme` exposes the nearest theme to descendants. `LumenApp` provides application-level theme selection and integrates the platform's reduced-animation preference.
+
+Use `copyWith` to derive a theme without mutating the original. A custom palette should preserve semantic intent: foregrounds must remain legible against their corresponding surfaces, and focus indicators must remain visible against adjacent content.
+
+### Application entry point
+
+`LumenApp` is built on `WidgetsApp`, not `MaterialApp`. The package should not require an application to adopt a Material theme, navigator, or component implementation to use Lumen widgets.
+
+### Internal layers
+
+The package is organized around two layers:
+
+- `src/foundation/`: theme data, tokens, breakpoints, shared focus behavior, and overlay surface primitives.
+- `src/components/<component>/`: public component implementations grouped by responsibility.
+
+Shared behavior belongs in foundation only when multiple components genuinely need it. Avoid speculative abstractions and avoid coupling unrelated components through broad helper APIs.
+
+## 5. Component API conventions
+
+- Prefix public types with `Lumen`; use generic types where they improve type safety (for example, `LumenSelect<T>`).
+- Use immutable widget configuration and `const` constructors wherever practical.
+- Prefer `Widget` slots for caller-provided content and `WidgetBuilder` where the build context is needed.
+- Use callbacks with clear payloads; avoid hidden side effects.
+- For stateful selection/expansion, support controlled state with a value plus callback and uncontrolled state with an initial value. Document precedence and null semantics explicitly.
+- Never mutate caller-owned controllers, focus nodes, or collections. Dispose only resources created by the component.
+- Disabled state must be enforced in both pointer and keyboard paths.
+- Keep internal layout/focus/overlay helpers out of the public export barrel unless there is a compelling application-level use case.
+- Avoid breaking API churn once a component is documented as stable; before 1.0, record intentional changes in the changelog.
+
+## 6. Accessibility and input
+
+Accessibility is part of component correctness.
+
+### Keyboard and focus
+
+- Every interactive control must be reachable and operable with the keyboard.
+- Provide visible focus feedback that is not clipped by the component's own decoration.
+- Disabled controls must be skipped by traversal and ignore activation.
+- Use conventional key behavior: Enter/Space for activation, arrow keys for related options and tabs, and Escape for dismissible overlays.
+- Modal surfaces must keep focus within the active modal while open and restore focus to the invoking control when dismissed.
+- Do not create redundant nested focus targets or duplicate semantic actions.
+
+### Semantics
+
+- Expose meaningful labels, roles, enabled/selected/checked/expanded state, and actions.
+- Decorative icons and visual-only content should not create noisy announcements.
+- Errors and important asynchronous status changes should be announced appropriately.
+- Do not rely on visual position or color as the only way to communicate state.
+
+### Sizing, contrast, and motion
+
+- Aim for a minimum 44 × 44 logical-pixel interactive target unless the platform or component context requires a documented exception.
+- Support text scaling without clipping or hiding essential controls.
+- Validate semantic foreground/background pairings for all built-in styles in both brightness modes and for custom palettes.
+- Respect the platform reduced-animation preference through `LumenApp`; also allow applications to opt into reduced motion through theme configuration.
+- Reduced motion should remove or minimize nonessential movement, not remove state feedback.
+
+## 7. Responsive behavior
+
+Components should work from narrow mobile widths through desktop layouts.
+
+- Use incoming constraints rather than assuming the device's full screen size.
+- Menus, popovers, dialogs, and sheets must remain inside the visible viewport and account for keyboard insets.
+- Long overlay content must remain scrollable.
+- Horizontal collections such as tabs and tables should provide an intentional overflow strategy (scrolling or caller-controlled layout), never accidental clipping.
+- Form controls must allow labels, helper text, prefixes, and suffixes to wrap or adapt without forcing overflow.
+- Calendar and data-grid layouts must be reviewed at narrow widths and large text scales.
+- Do not use a breakpoint when normal Flutter constraints can solve the layout more robustly.
+
+## 8. Overlays and navigation
+
+Dialog, sheet, popover, tooltip, and menu components share visual surface primitives but retain behavior appropriate to their interaction model.
+
+- Modal overlays must have a clear dismissal policy and accessible barrier labeling.
+- Dialogs and sheets should handle short viewports and the software keyboard.
+- Anchored overlays should position relative to their trigger, constrain to available space, and respond to viewport changes.
+- Dismissal should restore focus when a meaningful trigger exists.
+- Overlay transitions must use shared motion tokens and honor reduced motion.
+- Avoid implementing separate, subtly incompatible focus and dismissal systems for each overlay.
+
+## 9. Current component scope
+
+The current package includes:
+
+- **Foundations:** `LumenApp`, `LumenTheme`, `LumenThemeData`, color scheme, typography, spacing, radius, shadows, motion, and breakpoints.
+- **Primitives:** Button, Label, Badge, Card, Separator, Avatar, Skeleton.
+- **Forms:** TextField, TextArea, Checkbox, Radio, Switch.
+- **Selection:** Select, Combobox, DropdownMenu.
+- **Overlays:** Dialog, Sheet, Popover, Tooltip.
+- **Advanced:** Tabs, Accordion, Calendar, Table.
+
+The example application is the visual and interaction reference for the current component set. Documentation must describe actual behavior and known limitations; do not document planned functionality as shipped.
+
+## 10. Development and release strategy
+
+Development proceeds in deliberate stages:
+
+1. **Foundation stabilization:** theme/token consistency, component visual alignment, accessibility and responsive audits.
+2. **Core component completion:** address gaps found by the audits and stabilize state/ownership conventions.
+3. **Package readiness:** verify metadata, exports, SDK constraints, archive contents, documentation, and supported platforms.
+4. **Public API stabilization:** document migration-sensitive decisions and avoid adding speculative abstractions.
+5. **Tooling exploration:** consider a source-copy CLI only after component APIs and source organization are stable.
+
+The CLI, additional runtime dependencies, and pub.dev publication are not prerequisites for the current component work.
+
+### Maintainer validation checklist
+
+Before a release, manually and automatically validate:
+
+- Keyboard-only navigation and focus restoration.
+- TalkBack and VoiceOver labels, roles, state, and announcements.
+- Large text, narrow layouts, and software-keyboard interactions.
+- Light/dark contrast across all seven styles and custom palettes.
+- Reduced-motion behavior.
+- Supported Flutter platforms and package archive contents.
+- Public examples against the actual exported API.
+
+CI is intentionally paused while the foundation stabilizes. Do not interpret this document or the current implementation as evidence that release validation has been completed.
+
+## 11. Non-goals for the current phase
+
+- Recreating the Material or Cupertino design systems.
+- Requiring a particular state-management solution.
+- Shipping a mandatory animation or icon package.
+- Providing a global singleton theme or hidden global component state.
+- Building a CLI before the source-copy contract and component APIs are stable.
+- Publishing a stable package before accessibility, compatibility, and archive review are complete.
