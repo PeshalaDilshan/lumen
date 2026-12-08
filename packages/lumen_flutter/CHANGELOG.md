@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Keep dialogs, sheets, and popovers within the visible viewport when the on-screen keyboard is open.
+- Correct the lower corner radii for left- and right-edge sheets.
+
 - Refine button focus borders, disabled ghost styling, and motion curves for more consistent interaction feedback.
 - Add subtle hover elevation to interactive cards and align card motion with theme curves.
 - Improve disabled-state contrast for checkbox, switch, and radio controls.

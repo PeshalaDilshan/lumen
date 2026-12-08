@@ -69,6 +69,11 @@ class LumenSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
+    final mediaQuery = MediaQuery.of(context);
+    final availableHeight = (mediaQuery.size.height -
+            mediaQuery.viewInsets.vertical)
+        .clamp(0.0, double.infinity)
+        .toDouble();
     final isBottom = side == LumenSheetSide.bottom;
     final alignment = switch (side) {
       LumenSheetSide.bottom => Alignment.bottomCenter,
@@ -82,7 +87,7 @@ class LumenSheet extends StatelessWidget {
         child: LumenOverlaySurface(
           width: isBottom ? double.infinity : width,
           maxWidth: isBottom ? double.infinity : width,
-          maxHeight: MediaQuery.sizeOf(context).height *
+          maxHeight: availableHeight *
               (isBottom
                   ? maxHeightFactor.clamp(0.1, 1.0).toDouble()
                   : 1.0),
@@ -94,10 +99,10 @@ class LumenSheet extends StatelessWidget {
               side == LumenSheetSide.right ? 0 : theme.radius.lg,
             ),
             bottomLeft: Radius.circular(
-              side == LumenSheetSide.left ? theme.radius.lg : 0,
+              side == LumenSheetSide.right ? theme.radius.lg : 0,
             ),
             bottomRight: Radius.circular(
-              side == LumenSheetSide.right ? theme.radius.lg : 0,
+              side == LumenSheetSide.left ? theme.radius.lg : 0,
             ),
           ),
           padding: EdgeInsets.all(theme.spacing.lg),

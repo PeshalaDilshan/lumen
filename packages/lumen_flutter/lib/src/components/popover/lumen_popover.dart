@@ -75,6 +75,12 @@ class _LumenPopoverState extends State<LumenPopover> {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
+    final mediaQuery = MediaQuery.of(context);
+    final availableHeight = (mediaQuery.size.height -
+            mediaQuery.viewInsets.vertical -
+            24)
+        .clamp(0.0, double.infinity)
+        .toDouble();
     return Focus(
       onKeyEvent: _handleKey,
       child: OverlayPortal(
@@ -97,7 +103,7 @@ class _LumenPopoverState extends State<LumenPopover> {
               child: LumenOverlaySurface(
                 width: widget.width,
                 maxWidth: MediaQuery.sizeOf(context).width - 24,
-                maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+                maxHeight: availableHeight * 0.7,
                 padding: EdgeInsets.all(theme.spacing.sm),
                 child: widget.content,
               ),
