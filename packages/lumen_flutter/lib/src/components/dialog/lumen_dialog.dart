@@ -11,6 +11,7 @@ class LumenDialog extends StatelessWidget {
     this.content,
     this.actions = const [],
     this.width = 440,
+    this.semanticLabel = 'Dialog',
     super.key,
   });
 
@@ -19,6 +20,7 @@ class LumenDialog extends StatelessWidget {
   final Widget? content;
   final List<Widget> actions;
   final double width;
+  final String semanticLabel;
 
   /// Presents a dialog using the nearest Navigator.
   static Future<T?> show<T>({
@@ -75,6 +77,7 @@ class LumenDialog extends StatelessWidget {
       child: Semantics(
         scopesRoute: true,
         namesRoute: true,
+        label: semanticLabel,
         explicitChildNodes: true,
         child: SingleChildScrollView(
           child: Column(

@@ -171,6 +171,10 @@ LumenContextMenu(
 )
 ```
 
+### Modal overlays
+
+`LumenDialog` and `LumenSheet` expose route-scoped semantics with configurable `semanticLabel` values. Supply a concise label that describes the purpose of the modal (for example, `Delete project` or `Account settings`) rather than relying on a generic route name. Both components keep long content scrollable and account for software-keyboard insets.
+
 ### Feedback and status
 
 `LumenToast` provides a compact notification with optional description, leading content, action, and dismissal. `LumenToastRegion` stacks caller-provided toasts in an overlay `Stack`. These are presentation primitives: the application owns the queue, timeout policy, and removal of dismissed entries. Toasts announce through a live region by default; set `liveRegion: false` when the notification should not interrupt assistive technology.
@@ -415,7 +419,7 @@ Interactive rows support pointer, keyboard, and semantic activation, visible foc
 ## Accessibility and input
 
 - Buttons, interactive cards, menu items, breadcrumb destinations, and pagination controls support keyboard focus and activation with visible focus feedback.
-- Dialog and sheet content is placed in a scroll view to remain usable in short viewports. Prefer content that sizes itself naturally; avoid placing vertical `Expanded` or `Flexible` children directly inside their scrollable content.
+- Dialog and sheet content is placed in a scroll view to remain usable in short viewports. Their route semantics expose a configurable label; provide a task-specific `semanticLabel` when presenting either modal. Prefer content that sizes itself naturally; avoid placing vertical `Expanded` or `Flexible` children directly inside their scrollable content.
 - Checkbox, radio, switch, and toggle controls support keyboard activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area. Sliders support arrow-key adjustment, Home/End boundaries, and semantic increase/decrease actions. Radio controls also move focus with arrow keys; keep related radio options together in focus traversal order.
 - Text fields expose their label, helper/error hint, enabled, read-only, and obscured state through semantics. Error messages are announced as live-region updates.
 - Selection menus constrain their width and height to the available viewport, account for the on-screen keyboard, and restore focus to the trigger when dismissed.

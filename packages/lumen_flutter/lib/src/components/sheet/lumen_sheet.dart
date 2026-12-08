@@ -16,6 +16,7 @@ class LumenSheet extends StatelessWidget {
     this.width = 420,
     this.maxHeightFactor = 0.9,
     this.showDragHandle = true,
+    this.semanticLabel = 'Sheet',
     super.key,
   });
 
@@ -26,6 +27,7 @@ class LumenSheet extends StatelessWidget {
   final double width;
   final double maxHeightFactor;
   final bool showDragHandle;
+  final String semanticLabel;
 
   static Future<T?> show<T>({
     required BuildContext context,
@@ -87,6 +89,7 @@ class LumenSheet extends StatelessWidget {
         child: Semantics(
           scopesRoute: true,
           namesRoute: true,
+          label: semanticLabel,
           explicitChildNodes: true,
           child: LumenOverlaySurface(
             width: isBottom ? double.infinity : width,
