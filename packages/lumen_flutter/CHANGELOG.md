@@ -15,4 +15,7 @@
 - Add shared overlay surface styling for menus, dialogs, sheets, popovers, and tooltips.
 - Add LumenDialog and LumenSheet modal presentation APIs.
 - Add anchored LumenPopover and hover/focus/long-press LumenTooltip.
-- Add widget tests for core visual primitives, form controls, and overlays.
+- Add LumenTabs with controlled/uncontrolled selection and keyboard navigation.
+- Add LumenAccordion with single- or multiple-section expansion.
+- Add LumenCalendar with date constraints and custom date availability.
+- Add LumenTable with configurable columns, row interactions, and alternating rows.
