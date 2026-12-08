@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// Column configuration for [LumenTable].
@@ -93,52 +94,48 @@ class _TableRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
+    final row = ColoredBox(
+      color: background,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: onTap == null ? 0 : 44),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            for (var index = 0; index < columns.length; index++)
+              _TableCell(
+                column: columns[index],
+                child: DefaultTextStyle(
+                  style: header
+                      ? theme.typography.label.copyWith(
+                          color: theme.colors.mutedForeground,
+                        )
+                      : theme.typography.body.copyWith(
+                          color: theme.colors.foreground,
+                        ),
+                  child: cells[index],
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
 
-    return Focus(
-      canRequestFocus: onTap != null,
-      onKeyEvent: (node, event) {
-        if (onTap != null &&
-            event is KeyDownEvent &&
-            (event.logicalKey == LogicalKeyboardKey.enter ||
-                event.logicalKey == LogicalKeyboardKey.space)) {
-          onTap();
-          return KeyEventResult.handled;
-        }
-        return KeyEventResult.ignored;
-      },
+    if (onTap == null) return row;
+
+    return LumenControlFocus(
+      enabled: true,
+      onActivate: onTap,
+      borderRadius: 0,
       child: Semantics(
-        button: onTap != null,
-        enabled: onTap != null,
+        button: true,
+        enabled: true,
         onTap: onTap,
         child: MouseRegion(
-          cursor: onTap == null
-              ? SystemMouseCursors.basic
-              : SystemMouseCursors.click,
+          cursor: SystemMouseCursors.click,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onTap,
-            child: ColoredBox(
-              color: background,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  for (var index = 0; index < columns.length; index++)
-                    _TableCell(
-                      column: columns[index],
-                      child: DefaultTextStyle(
-                        style: header
-                            ? theme.typography.label.copyWith(
-                                color: theme.colors.mutedForeground,
-                              )
-                            : theme.typography.body.copyWith(
-                                color: theme.colors.foreground,
-                              ),
-                        child: cells[index],
-                      ),
-                    ),
-                ],
-              ),
-            ),
+            child: row,
           ),
         ),
       ),

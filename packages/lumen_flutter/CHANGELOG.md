@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Add visible focus feedback to tabs and accordion headers, with 44-point minimum accordion hit targets.
+- Add visible focus feedback to tabs, accordion headers, and interactive table rows, with 44-point minimum row and accordion hit targets.
 - Add arrow-key focus movement to radio options and improve text-field screen-reader labels, hints, and live error announcements.
 - Improve calendar date announcements, focus feedback, and 44-point-high date/navigation targets.
 - Constrain anchored menus to available viewport space and account for the on-screen keyboard and viewport changes.
