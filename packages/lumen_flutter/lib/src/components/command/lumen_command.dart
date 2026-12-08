@@ -119,11 +119,6 @@ class _LumenCommandState extends State<LumenCommand> {
       return KeyEventResult.handled;
     }
 
-    if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
-      FocusScope.of(context).previousFocus();
-      return KeyEventResult.handled;
-    }
-
     return KeyEventResult.ignored;
   }
 

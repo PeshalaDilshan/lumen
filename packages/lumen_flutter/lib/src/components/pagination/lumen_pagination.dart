@@ -31,16 +31,16 @@ class LumenPagination extends StatelessWidget {
       return List<int?>.generate(pageCount, (index) => index + 1);
     }
 
-    final window = math.max(1, (maxVisiblePages - 3) ~/ 2);
-    var start = math.max(2, page - window);
-    var end = math.min(pageCount - 1, page + window);
+    final window = math.max(1, (maxVisiblePages - 3) ~/ 2).toInt();
+    var start = math.max(2, page - window).toInt();
+    var end = math.min(pageCount - 1, page + window).toInt();
 
     if (page <= window + 2) {
       start = 2;
-      end = math.min(pageCount - 1, maxVisiblePages - 2);
+      end = math.min(pageCount - 1, maxVisiblePages - 1).toInt();
     } else if (page >= pageCount - window - 1) {
       end = pageCount - 1;
-      start = math.max(2, pageCount - maxVisiblePages + 3);
+      start = math.max(2, pageCount - maxVisiblePages + 2).toInt();
     }
 
     final result = <int?>[1];

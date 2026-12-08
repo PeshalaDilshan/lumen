@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Correct the pagination edge-window calculation and keep numeric page ranges typed as integers.
+- Disable command entries that have no effective selection callback.
 - Add `LumenToast` notification surfaces and `LumenToastRegion` stacking layout with live-region semantics; notification queue and timeout ownership remain with the application.
 - Add searchable `LumenCommand` palette with grouped actions, keyword filtering, keyboard focus navigation, and caller-owned dismissal.
 - Add controlled `LumenPagination` with compact page windows, optional first/last actions, and semantic current-page state.
