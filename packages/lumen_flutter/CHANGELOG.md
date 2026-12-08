@@ -1,5 +1,9 @@
 ## Unreleased
 
+- Improve light and dark primary palette contrast with brightness-aware colors and automatically selected foreground colors.
+- Move keyboard focus with tab arrow, Home, and End navigation while skipping disabled tabs.
+- Make the example gallery header adapt to narrow layouts.
+
 - Add visible focus feedback to tabs, accordion headers, and interactive table rows, with 44-point minimum row and accordion hit targets.
 - Add arrow-key focus movement to radio options and improve text-field screen-reader labels, hints, and live error announcements.
 - Improve calendar date announcements, focus feedback, and 44-point-high date/navigation targets.
