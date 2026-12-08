@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// An item displayed inside a [LumenAccordion].
@@ -121,18 +122,10 @@ class _LumenAccordionTile extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Focus(
-          canRequestFocus: enabled,
-          onKeyEvent: (node, event) {
-            if (enabled &&
-                event is KeyDownEvent &&
-                (event.logicalKey == LogicalKeyboardKey.enter ||
-                    event.logicalKey == LogicalKeyboardKey.space)) {
-              onTap();
-              return KeyEventResult.handled;
-            }
-            return KeyEventResult.ignored;
-          },
+        LumenControlFocus(
+          enabled: enabled,
+          onActivate: onTap,
+          borderRadius: theme.radius.sm,
           child: Semantics(
             button: true,
             expanded: expanded,

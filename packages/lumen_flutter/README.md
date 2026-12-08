@@ -102,7 +102,7 @@ LumenTabs(
 )
 ```
 
-Use `selectedIndex` with `onChanged` for controlled selection, or `initialIndex` for internal state. Disabled tabs are skipped by keyboard navigation.
+Use `selectedIndex` with `onChanged` for controlled selection, or `initialIndex` for internal state. Disabled tabs are skipped by keyboard navigation. Tab headers support visible focus feedback, arrow-key movement, and Home/End navigation.
 
 #### Accordion
 
@@ -118,7 +118,7 @@ LumenAccordion(
 )
 ```
 
-Set `allowMultiple: true` to permit several expanded sections. `expandedIndexes` and `onChanged` provide controlled expansion.
+Set `allowMultiple: true` to permit several expanded sections. `expandedIndexes` and `onChanged` provide controlled expansion. Accordion headers support keyboard activation and visible focus feedback.
 
 #### Calendar
 
@@ -131,7 +131,7 @@ LumenCalendar(
 )
 ```
 
-The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, and keyboard activation for date and month-navigation controls. A non-null `selectedDate` or a supplied `onChanged` opts into controlled selection. To represent an explicitly empty controlled value, set `isControlled: true` with `selectedDate: null`. In uncontrolled mode (no selected date, callback, or explicit controlled flag), the calendar manages its own selection and uses `initialDate` as its starting value.
+The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, keyboard activation, visible focus feedback, and 44-logical-pixel-high date and navigation targets. Date semantics expose a full spoken date and identify today. A non-null `selectedDate` or a supplied `onChanged` opts into controlled selection. To represent an explicitly empty controlled value, set `isControlled: true` with `selectedDate: null`. In uncontrolled mode (no selected date, callback, or explicit controlled flag), the calendar manages its own selection and uses `initialDate` as its starting value.
 
 #### Table
 
@@ -149,12 +149,15 @@ LumenTable(
 )
 ```
 
-Interactive rows support pointer, keyboard, and semantic activation. Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
+Interactive rows support pointer, keyboard, and semantic activation, visible focus feedback, and a minimum 44-logical-pixel height. Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
 
 ## Accessibility and input
 
 - Buttons, interactive cards, and menu items support keyboard focus and activation with visible focus feedback.
-- Checkbox, radio, and switch controls support Space/Enter activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area.
+- Dialog and sheet content is placed in a scroll view to remain usable in short viewports. Prefer content that sizes itself naturally; avoid placing vertical `Expanded` or `Flexible` children directly inside their scrollable content.
+- Checkbox, radio, and switch controls support Space/Enter activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area. Radio controls also move focus with arrow keys; keep related radio options together in focus traversal order.
+- Text fields expose their label, helper/error hint, enabled, read-only, and obscured state through semantics. Error messages are announced as live-region updates.
+- Selection menus constrain their width and height to the available viewport, account for the on-screen keyboard, and restore focus to the trigger when dismissed.
 - Buttons, menu items, and form controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.
 - Calendar, tabs, accordion, and interactive table rows provide keyboard interaction appropriate to each component.
 - Use meaningful labels for icon-only actions and verify contrast when supplying custom color schemes.

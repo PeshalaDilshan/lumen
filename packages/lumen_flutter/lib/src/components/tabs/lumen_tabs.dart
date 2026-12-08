@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// A single tab and its associated page content.
@@ -209,7 +210,10 @@ class _LumenTabButtonState extends State<_LumenTabButton> {
     return Flexible(
       flex: widget.expand ? 1 : 0,
       fit: widget.expand ? FlexFit.tight : FlexFit.loose,
-      child: Focus(
+      child: LumenControlFocus(
+        enabled: enabled,
+        onActivate: widget.onPressed,
+        borderRadius: theme.radius.sm,
         onKeyEvent: (node, event) {
           if (event is KeyDownEvent) return widget.onKey(event.logicalKey);
           return KeyEventResult.ignored;
