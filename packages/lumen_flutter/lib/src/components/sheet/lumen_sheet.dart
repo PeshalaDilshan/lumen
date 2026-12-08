@@ -1,0 +1,140 @@
+import 'package:flutter/widgets.dart';
+
+import '../../foundation/lumen_overlay_surface.dart';
+import '../../foundation/lumen_theme.dart';
+
+/// Edge from which a [LumenSheet] enters the screen.
+enum LumenSheetSide { bottom, left, right }
+
+/// A modal surface for secondary content and mobile-friendly workflows.
+class LumenSheet extends StatelessWidget {
+  const LumenSheet({
+    required this.child,
+    this.title,
+    this.description,
+    this.side = LumenSheetSide.bottom,
+    this.width = 420,
+    this.maxHeightFactor = 0.9,
+    this.showDragHandle = true,
+    super.key,
+  });
+
+  final Widget child;
+  final Widget? title;
+  final Widget? description;
+  final LumenSheetSide side;
+  final double width;
+  final double maxHeightFactor;
+  final bool showDragHandle;
+
+  static Future<T?> show<T>({
+    required BuildContext context,
+    required WidgetBuilder builder,
+    LumenSheetSide side = LumenSheetSide.bottom,
+    bool barrierDismissible = true,
+    String barrierLabel = 'Dismiss sheet',
+    bool useRootNavigator = true,
+  }) {
+    final theme = LumenTheme.of(context);
+    return showGeneralDialog<T>(
+      context: context,
+      useRootNavigator: useRootNavigator,
+      barrierDismissible: barrierDismissible,
+      barrierLabel: barrierLabel,
+      barrierColor: const Color(0x66000000),
+      transitionDuration: theme.effectiveMotionDuration,
+      pageBuilder: (context, animation, secondaryAnimation) {
+        return SafeArea(child: builder(context));
+      },
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final begin = switch (side) {
+          LumenSheetSide.bottom => const Offset(0, 1),
+          LumenSheetSide.left => const Offset(-1, 0),
+          LumenSheetSide.right => const Offset(1, 0),
+        };
+        final curved = CurvedAnimation(
+          parent: animation,
+          curve: Curves.easeOutCubic,
+          reverseCurve: Curves.easeInCubic,
+        );
+        return SlideTransition(
+          position: Tween<Offset>(begin: begin, end: Offset.zero)
+              .animate(curved),
+          child: child,
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    final isBottom = side == LumenSheetSide.bottom;
+    final alignment = switch (side) {
+      LumenSheetSide.bottom => Alignment.bottomCenter,
+      LumenSheetSide.left => Alignment.centerLeft,
+      LumenSheetSide.right => Alignment.centerRight,
+    };
+
+    return Align(
+      alignment: alignment,
+      child: SafeArea(
+        child: LumenOverlaySurface(
+          width: isBottom ? double.infinity : width,
+          maxWidth: isBottom ? double.infinity : width,
+          maxHeight: isBottom
+              ? MediaQuery.sizeOf(context).height * maxHeightFactor
+              : double.infinity,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(theme.radius.lg),
+            topRight: Radius.circular(theme.radius.lg),
+            bottomLeft: Radius.circular(
+              side == LumenSheetSide.left ? 0 : theme.radius.lg,
+            ),
+            bottomRight: Radius.circular(
+              side == LumenSheetSide.right ? 0 : theme.radius.lg,
+            ),
+          ),
+          padding: EdgeInsets.all(theme.spacing.lg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (showDragHandle && isBottom)
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    margin: EdgeInsets.only(bottom: theme.spacing.md),
+                    decoration: BoxDecoration(
+                      color: theme.colors.mutedForeground.withOpacity(0.4),
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                  ),
+                ),
+              if (title != null) ...[
+                DefaultTextStyle(
+                  style: theme.typography.title.copyWith(
+                    color: theme.colors.foreground,
+                  ),
+                  child: title!,
+                ),
+                SizedBox(height: theme.spacing.xs),
+              ],
+              if (description != null) ...[
+                DefaultTextStyle(
+                  style: theme.typography.body.copyWith(
+                    color: theme.colors.mutedForeground,
+                  ),
+                  child: description!,
+                ),
+                SizedBox(height: theme.spacing.md),
+              ],
+              Flexible(child: child),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

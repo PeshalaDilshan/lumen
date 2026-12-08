@@ -1,5 +1,5 @@
 /// Lumen — a customizable Flutter UI library.
-///
+
 /// This package intentionally uses Flutter's widget, rendering, and
 /// foundation layers without depending on Material or Cupertino widgets.
 export 'src/components/avatar/lumen_avatar.dart';
@@ -7,12 +7,21 @@ export 'src/components/badge/lumen_badge.dart';
 export 'src/components/button/lumen_button.dart';
 export 'src/components/card/lumen_card.dart';
 export 'src/components/checkbox/lumen_checkbox.dart';
+export 'src/components/dialog/lumen_dialog.dart';
 export 'src/components/label/lumen_label.dart';
+export 'src/components/popover/lumen_popover.dart';
 export 'src/components/radio/lumen_radio.dart';
 export 'src/components/separator/lumen_separator.dart';
+export 'src/components/sheet/lumen_sheet.dart';
 export 'src/components/skeleton/lumen_skeleton.dart';
 export 'src/components/switch/lumen_switch.dart';
 export 'src/components/text_field/lumen_text_field.dart';
+export 'src/components/tooltip/lumen_tooltip.dart';
+
+export 'src/components/combobox/lumen_combobox.dart';
+export 'src/components/dropdown_menu/lumen_dropdown_menu.dart';
+export 'src/components/select/lumen_select.dart';
+
 export 'src/foundation/lumen_breakpoints.dart';
 export 'src/foundation/lumen_color_scheme.dart';
 export 'src/foundation/lumen_motion.dart';
@@ -22,7 +31,3 @@ export 'src/foundation/lumen_spacing.dart';
 export 'src/foundation/lumen_theme.dart';
 export 'src/foundation/lumen_theme_data.dart';
 export 'src/foundation/lumen_typography.dart';
-
-export 'src/components/combobox/lumen_combobox.dart';
-export 'src/components/dropdown_menu/lumen_dropdown_menu.dart';
-export 'src/components/select/lumen_select.dart';

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_overlay_surface.dart';
 import '../../foundation/lumen_theme.dart';
 
 /// Shared anchored overlay used by Lumen selection controls.
@@ -149,16 +150,10 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
                 node: _menuFocusScopeNode,
                 child: FocusTraversalGroup(
                   policy: OrderedTraversalPolicy(),
-                  child: Container(
+                  child: LumenOverlaySurface(
                     width: _menuWidth,
-                    constraints: const BoxConstraints(maxHeight: 280),
-                    decoration: BoxDecoration(
-                      color: theme.colors.surface,
-                      border: Border.all(color: theme.colors.border),
-                      borderRadius: BorderRadius.circular(theme.radius.md),
-                      boxShadow: theme.shadows.level2,
-                    ),
-                    clipBehavior: Clip.antiAlias,
+                    maxHeight: 280,
+                    borderRadius: BorderRadius.circular(theme.radius.md),
                     child: widget.menuBuilder(context, () => _close()),
                   ),
                 ),

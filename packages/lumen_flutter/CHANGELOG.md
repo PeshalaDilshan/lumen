@@ -12,4 +12,7 @@
 
 - Add reusable Label, Badge, Card, Separator, Avatar, and Skeleton components.
 - Add TextField, TextArea, Checkbox, Radio, and Switch form controls.
-- Add widget tests for core visual primitives and form controls.
+- Add shared overlay surface styling for menus, dialogs, sheets, popovers, and tooltips.
+- Add LumenDialog and LumenSheet modal presentation APIs.
+- Add anchored LumenPopover and hover/focus/long-press LumenTooltip.
+- Add widget tests for core visual primitives, form controls, and overlays.
