@@ -1,5 +1,6 @@
 ## Unreleased
 
+- Increase light-theme muted text contrast against muted surfaces to meet the 4.5:1 normal-text target.
 - Preserve calendar day hit-target width on narrow layouts with horizontal scrolling.
 - Allow non-scrollable tab labels to wrap within their allocated width; document the scrollable option for dense tab bars.
 - Keep the popover keyboard-event observer out of normal focus traversal.

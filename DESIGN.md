@@ -136,7 +136,8 @@ Accessibility is part of component correctness.
 
 - Aim for a minimum 44 × 44 logical-pixel interactive target unless the platform or component context requires a documented exception.
 - Support text scaling without clipping or hiding essential controls.
-- Validate semantic foreground/background pairings for all built-in styles in both brightness modes and for custom palettes.
+- Target WCAG AA contrast: at least 4.5:1 for normal text and 3:1 for large text and meaningful non-text UI indicators.
+- Validate semantic foreground/background pairings for all built-in styles in both brightness modes and for custom palettes; custom palettes remain the application's responsibility to verify.
 - Respect the platform reduced-animation preference through `LumenApp`; also allow applications to opt into reduced motion through theme configuration.
 - Reduced motion should remove or minimize nonessential movement, not remove state feedback.
 

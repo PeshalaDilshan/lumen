@@ -52,7 +52,7 @@ class LumenColorScheme {
     secondary: Color(0xFFF2F2F5),
     secondaryForeground: Color(0xFF27272A),
     muted: Color(0xFFF4F4F5),
-    mutedForeground: Color(0xFF71717A),
+    mutedForeground: Color(0xFF6F6F78),
     accent: Color(0xFFF4F4F5),
     accentForeground: Color(0xFF27272A),
     destructive: Color(0xFFDC2626),
