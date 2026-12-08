@@ -117,6 +117,35 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
+                                title: 'Notifications',
+                                description: 'Accessible toast surfaces and caller-managed stacking.',
+                                child: SizedBox(
+                                  height: 180,
+                                  child: Stack(
+                                    fit: StackFit.expand,
+                                    children: [
+                                      LumenToastRegion(
+                                        toasts: const [
+                                          LumenToast(
+                                            title: Text('Changes saved'),
+                                            description: Text('Your settings are up to date.'),
+                                            leading: Text('✓'),
+                                            liveRegion: false,
+                                          ),
+                                          LumenToast(
+                                            title: Text('Connection interrupted'),
+                                            description: Text('Some changes may not have synced.'),
+                                            variant: LumenToastVariant.destructive,
+                                            liveRegion: false,
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
                                 title: 'Feedback and status',
                                 description: 'Contextual callouts and progress feedback.',
                                 child: Column(

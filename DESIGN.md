@@ -97,7 +97,7 @@ The package is organized around two layers:
 - `src/foundation/`: theme data, tokens, breakpoints, shared focus behavior, and overlay surface primitives.
 - `src/components/<component>/`: public component implementations grouped by responsibility.
 
-`LumenCommand` provides a searchable, grouped action surface with keyboard focus navigation; it intentionally leaves route presentation, global shortcuts, and dismissal ownership to the application. Shared utility components include `LumenSpinner` for reduced-motion-aware activity feedback, `LumenEmpty` for reusable empty-state layout, and `LumenKbd` for keyboard shortcut presentation. These remain independent presentation primitives rather than introducing global loading or navigation state.
+`LumenCommand` provides a searchable, grouped action surface with keyboard focus navigation; it intentionally leaves route presentation, global shortcuts, and dismissal ownership to the application. `LumenToast` and `LumenToastRegion` provide accessible notification presentation and stacking without owning application queue or timeout policy. Shared utility components include `LumenSpinner` for reduced-motion-aware activity feedback, `LumenEmpty` for reusable empty-state layout, and `LumenKbd` for keyboard shortcut presentation. These remain independent presentation primitives rather than introducing global loading or navigation state.
 
 Form and action composition follows the open-code, composable approach used by shadcn/ui: `LumenField` owns label/description/control/error layout while the control owns its input behavior and accessible name. `LumenFieldGroup` provides consistent grouping rhythm. `LumenInputGroup` owns a shared control surface and provides leading, trailing, header and footer slots; embedded controls can disable their own decoration to avoid nested surfaces. `LumenButtonGroup` owns only action layout and group semantics, leaving activation and focus behavior to each button. `LumenToggle` provides a two-state button primitive, while `LumenToggleGroup` remains layout-only and leaves selection policy to the application. `LumenSlider` is a controlled range input with keyboard and semantic adjustment. Keep layout primitives independent from specific input implementations so custom controls can participate without adapters.
 
@@ -176,7 +176,7 @@ Dialog, sheet, popover, tooltip, and menu components share visual surface primit
 The current package includes:
 
 - **Foundations:** `LumenApp`, `LumenTheme`, `LumenThemeData`, color scheme, typography, spacing, radius, shadows, motion, and breakpoints.
-- **Primitives:** Button, ButtonGroup, Toggle, ToggleGroup, Label, Badge, Card, Separator, Avatar, Skeleton, Spinner, Empty, Kbd, Alert, Progress.
+- **Primitives:** Button, ButtonGroup, Toggle, ToggleGroup, Label, Badge, Card, Separator, Avatar, Skeleton, Spinner, Empty, Kbd, Alert, Progress, Toast, ToastRegion.
 - **Forms:** Field, FieldGroup, InputGroup, TextField, TextArea, Checkbox, Radio, Switch, Slider.
 - **Selection:** Select, Combobox, DropdownMenu.
 - **Navigation:** Breadcrumb, Pagination, Command.

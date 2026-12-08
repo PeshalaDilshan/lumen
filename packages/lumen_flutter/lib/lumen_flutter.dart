@@ -30,6 +30,7 @@ export 'src/components/skeleton/lumen_skeleton.dart';
 export 'src/components/switch/lumen_switch.dart';
 export 'src/components/table/lumen_table.dart';
 export 'src/components/tabs/lumen_tabs.dart';
+export 'src/components/toast/lumen_toast.dart';
 export 'src/components/toggle/lumen_toggle.dart';
 export 'src/components/toggle_group/lumen_toggle_group.dart';
 export 'src/components/slider/lumen_slider.dart';

@@ -74,6 +74,7 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
 - `LumenProgress` — accessible determinate and indeterminate linear progress
+- `LumenToast`, `LumenToastRegion` — caller-managed notification surfaces and stacking layout
 
 ### Shared utility components
 
@@ -136,6 +137,26 @@ LumenPagination(
 ```
 
 ### Feedback and status
+
+`LumenToast` provides a compact notification with optional description, leading content, action, and dismissal. `LumenToastRegion` stacks caller-provided toasts in an overlay `Stack`. These are presentation primitives: the application owns the queue, timeout policy, and removal of dismissed entries. Toasts announce through a live region by default; set `liveRegion: false` when the notification should not interrupt assistive technology.
+
+```dart
+Stack(
+  children: [
+    const Positioned.fill(child: YourPageContent()),
+    LumenToastRegion(
+      toasts: [
+        LumenToast(
+          title: const Text('Changes saved'),
+          description: const Text('Your settings are up to date.'),
+          leading: const Text('✓'),
+          onDismiss: dismissToast,
+        ),
+      ],
+    ),
+  ],
+)
+```
 
 `LumenAlert` accepts independent title, description, leading and custom-content slots. Set `liveRegion: true` only when an alert is inserted or updated in response to an event that should be announced. `LumenProgress` accepts a value from `0.0` to `1.0` for determinate work, or `null` when completion is unknown. Determinate progress exposes its percentage through semantics; indeterminate progress does not expose a fabricated percentage.
 
