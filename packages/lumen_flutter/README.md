@@ -68,11 +68,11 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
 - `LumenAvatar`, `LumenSkeleton`
 - `LumenAlert` — standard and destructive contextual callouts
-- `LumenProgress` — accessible determinate linear progress
+- `LumenProgress` — accessible determinate and indeterminate linear progress
 
 ### Feedback and status
 
-`LumenAlert` accepts independent title, description, leading and custom-content slots. Set `liveRegion: true` only when an alert is inserted or updated in response to an event that should be announced. `LumenProgress` is determinate and accepts a value from `0.0` to `1.0`; its semantic value is exposed as a percentage.
+`LumenAlert` accepts independent title, description, leading and custom-content slots. Set `liveRegion: true` only when an alert is inserted or updated in response to an event that should be announced. `LumenProgress` accepts a value from `0.0` to `1.0` for determinate work, or `null` when completion is unknown. Determinate progress exposes its percentage through semantics; indeterminate progress does not expose a fabricated percentage.
 
 ```dart
 LumenAlert(
@@ -84,6 +84,11 @@ LumenProgress(
   value: 0.68,
   semanticLabel: 'Upload progress',
 )
+
+LumenProgress(
+  value: null,
+  semanticLabel: 'Loading account data',
+)
 ```
 
 ### Form and selection
@@ -91,8 +96,42 @@ LumenProgress(
 - `LumenField`, `LumenFieldGroup` — composable field layout with vertical, horizontal and responsive orientations
 - `LumenTextField`, `LumenTextArea`
 - `LumenInputGroup`, `LumenInputGroupAddon` — shared input surface with leading, trailing, header and footer slots
-- `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`
+- `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`, `LumenToggle`
+- `LumenToggleGroup` — layout for related toggle controls
+- `LumenSlider` — keyboard- and screen-reader-accessible range input
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
+
+
+A toggle is a two-state button rather than a switch: use it for toolbar actions and view modes. A toggle group only arranges its children; it does not own selection state or impose a single-/multi-select policy. `LumenSlider` is controlled through `value` and `onChanged`, supports optional discrete `divisions`, arrow-key increments, and Home/End boundaries.
+
+```dart
+LumenToggle(
+  value: isGridView,
+  onChanged: (value) => setState(() => isGridView = value),
+  variant: LumenToggleVariant.outline,
+  child: const Text('Grid view'),
+)
+
+LumenToggleGroup(
+  semanticLabel: 'Text formatting',
+  children: [
+    LumenToggle(value: isBold, onChanged: onBoldChanged,
+      child: const Text('Bold')),
+    LumenToggle(value: isItalic, onChanged: onItalicChanged,
+      child: const Text('Italic')),
+  ],
+)
+
+LumenSlider(
+  value: volume,
+  min: 0,
+  max: 100,
+  divisions: 20,
+  semanticLabel: 'Volume',
+  valueLabelBuilder: (value) => '${value.round()} percent',
+  onChanged: (value) => setState(() => volume = value),
+)
+```
 
 Text fields accept optional external controllers and focus nodes. When either is replaced during the widget's lifetime, Lumen detaches from the previous object and uses the new one. Internally created objects are disposed by the field; externally supplied objects remain owned by the caller.
 
@@ -241,7 +280,7 @@ Interactive rows support pointer, keyboard, and semantic activation, visible foc
 
 - Buttons, interactive cards, and menu items support keyboard focus and activation with visible focus feedback.
 - Dialog and sheet content is placed in a scroll view to remain usable in short viewports. Prefer content that sizes itself naturally; avoid placing vertical `Expanded` or `Flexible` children directly inside their scrollable content.
-- Checkbox, radio, and switch controls support Space/Enter activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area. Radio controls also move focus with arrow keys; keep related radio options together in focus traversal order.
+- Checkbox, radio, switch, and toggle controls support keyboard activation, visible focus feedback, and a minimum 44 × 44 logical-pixel hit area. Sliders support arrow-key adjustment, Home/End boundaries, and semantic increase/decrease actions. Radio controls also move focus with arrow keys; keep related radio options together in focus traversal order.
 - Text fields expose their label, helper/error hint, enabled, read-only, and obscured state through semantics. Error messages are announced as live-region updates.
 - Selection menus constrain their width and height to the available viewport, account for the on-screen keyboard, and restore focus to the trigger when dismissed.
 - Buttons, menu items, and form controls expose enabled and selected state through Flutter semantics; text labels are merged with their control.

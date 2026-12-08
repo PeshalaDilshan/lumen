@@ -1,5 +1,9 @@
 ## Unreleased
 
+- Add accessible `LumenSlider` with discrete steps, keyboard adjustment, and semantic increase/decrease actions.
+- Add composable `LumenToggle` and layout-only `LumenToggleGroup` primitives.
+- Extend `LumenProgress` to support indeterminate activity without exposing a misleading percentage, and respect reduced-motion settings.
+
 - Add composable `LumenAlert` with standard and destructive variants, independent content slots, and opt-in live-region announcements.
 - Add accessible determinate `LumenProgress` with theme-aware track/fill styling and percentage semantics.
 
