@@ -64,6 +64,7 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 
 - `LumenApp`, `LumenTheme`, `LumenThemeData`
 - `LumenButton` — primary, secondary, outline, ghost and destructive variants
+- `LumenButtonGroup` — responsive grouping for related actions
 - `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
 - `LumenAvatar`, `LumenSkeleton`
 
@@ -71,10 +72,42 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 
 - `LumenField`, `LumenFieldGroup` — composable field layout with vertical, horizontal and responsive orientations
 - `LumenTextField`, `LumenTextArea`
+- `LumenInputGroup`, `LumenInputGroupAddon` — shared input surface with leading, trailing, header and footer slots
 - `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
 
 Text fields accept optional external controllers and focus nodes. When either is replaced during the widget's lifetime, Lumen detaches from the previous object and uses the new one. Internally created objects are disposed by the field; externally supplied objects remain owned by the caller.
+
+### Input and action composition
+
+`LumenInputGroup` owns a shared border and focus treatment around one primary control. Use `showDecoration: false` on the embedded `LumenTextField` or `LumenTextArea` to avoid nested borders. Addons are independent widgets, so they can contain text, icons or custom actions.
+
+```dart
+LumenInputGroup(
+  leading: const LumenInputGroupAddon(child: Text('https://')),
+  trailing: const LumenInputGroupAddon(child: Text('.com')),
+  child: const LumenTextField(
+    label: 'Website address',
+    showLabel: false,
+    showDecoration: false,
+    placeholder: 'example',
+  ),
+)
+
+LumenButtonGroup(
+  semanticLabel: 'Document actions',
+  children: [
+    LumenButton(onPressed: () {}, child: const Text('Save')),
+    LumenButton(
+      variant: LumenButtonVariant.outline,
+      onPressed: () {},
+      child: const Text('Preview'),
+    ),
+  ],
+)
+```
+
+Horizontal button groups wrap when space is constrained. Use `LumenButtonGroupOrientation.vertical` for stacked actions. The group controls layout only; each button retains its own focus, semantics and activation behavior. Disabling an input group's visual state does not disable its child; disable the child control through its own API as well.
 
 ### Form composition
 

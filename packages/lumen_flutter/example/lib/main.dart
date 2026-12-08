@@ -159,6 +159,55 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
+                                title: 'Input groups',
+                                description: 'Shared input surfaces with composable addons.',
+                                child: LumenInputGroup(
+                                  leading: const LumenInputGroupAddon(
+                                    child: Text('https://'),
+                                  ),
+                                  trailing: const LumenInputGroupAddon(
+                                    child: Text('.com'),
+                                  ),
+                                  header: Text(
+                                    'Website',
+                                    style: theme.typography.label.copyWith(
+                                      color: theme.colors.mutedForeground,
+                                    ),
+                                  ),
+                                  child: const LumenTextField(
+                                    label: 'Website address',
+                                    showLabel: false,
+                                    showDecoration: false,
+                                    placeholder: 'example',
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
+                                title: 'Button groups',
+                                description: 'Related actions with responsive wrapping.',
+                                child: LumenButtonGroup(
+                                  semanticLabel: 'Document actions',
+                                  children: [
+                                    LumenButton(
+                                      onPressed: () {},
+                                      child: const Text('Save'),
+                                    ),
+                                    LumenButton(
+                                      variant: LumenButtonVariant.outline,
+                                      onPressed: () {},
+                                      child: const Text('Preview'),
+                                    ),
+                                    LumenButton(
+                                      variant: LumenButtonVariant.ghost,
+                                      onPressed: () {},
+                                      child: const Text('Share'),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
                                 title: 'Field composition',
                                 description: 'Composable labels, descriptions and validation.',
                                 child: LumenFieldGroup(

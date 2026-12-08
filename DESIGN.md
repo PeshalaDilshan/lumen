@@ -97,7 +97,7 @@ The package is organized around two layers:
 - `src/foundation/`: theme data, tokens, breakpoints, shared focus behavior, and overlay surface primitives.
 - `src/components/<component>/`: public component implementations grouped by responsibility.
 
-Form composition follows the open-code, composable approach used by shadcn/ui: `LumenField` owns label/description/control/error layout while the control owns its input behavior and accessible name. `LumenFieldGroup` provides consistent grouping rhythm. Keep layout primitives independent from specific input implementations so custom controls can participate without adapters.
+Form and action composition follows the open-code, composable approach used by shadcn/ui: `LumenField` owns label/description/control/error layout while the control owns its input behavior and accessible name. `LumenFieldGroup` provides consistent grouping rhythm. `LumenInputGroup` owns a shared control surface and provides leading, trailing, header and footer slots; embedded controls can disable their own decoration to avoid nested surfaces. `LumenButtonGroup` owns only action layout and group semantics, leaving activation and focus behavior to each button. Keep layout primitives independent from specific input implementations so custom controls can participate without adapters.
 
 Shared behavior belongs in foundation only when multiple components genuinely need it. Avoid speculative abstractions and avoid coupling unrelated components through broad helper APIs.
 

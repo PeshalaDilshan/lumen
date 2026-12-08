@@ -1,5 +1,9 @@
 ## Unreleased
 
+- Add composable `LumenInputGroup` and `LumenInputGroupAddon` with shared focus styling and leading, trailing, header, and footer slots.
+- Add responsive `LumenButtonGroup` with horizontal wrapping, vertical orientation, and optional group semantics label.
+- Allow text fields and text areas to disable their own surface decoration when embedded in a shared input group.
+
 - Add composable `LumenField` and `LumenFieldGroup` layouts with vertical, horizontal, and constraint-responsive orientations, supporting descriptions, required markers, and live validation messages.
 
 - Expose sheet surfaces as modal routes in the accessibility semantics tree.

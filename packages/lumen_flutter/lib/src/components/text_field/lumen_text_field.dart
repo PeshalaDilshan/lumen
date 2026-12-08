@@ -10,6 +10,7 @@ class LumenTextField extends StatefulWidget {
     this.focusNode,
     this.label,
     this.showLabel = true,
+    this.showDecoration = true,
     this.placeholder,
     this.helperText,
     this.errorText,
@@ -32,6 +33,10 @@ class LumenTextField extends StatefulWidget {
   final FocusNode? focusNode;
   final String? label;
   final bool showLabel;
+
+  /// Whether the field draws its own background, border and internal padding.
+  /// Disable this when the field is embedded in [LumenInputGroup].
+  final bool showDecoration;
   final String? placeholder;
   final String? helperText;
   final String? errorText;
@@ -138,18 +143,22 @@ class _LumenTextFieldState extends State<LumenTextField> {
         AnimatedContainer(
           duration: theme.effectiveMotionDuration,
           curve: theme.motion.standard,
-          padding: EdgeInsets.symmetric(
-            horizontal: theme.spacing.md,
-            vertical: theme.spacing.sm,
-          ),
-          decoration: BoxDecoration(
-            color: widget.enabled ? colors.surface : colors.muted,
-            borderRadius: BorderRadius.circular(theme.radius.md),
-            border: Border.all(
-              color: borderColor,
-              width: _focused ? 1.5 : 1,
-            ),
-          ),
+          padding: widget.showDecoration
+              ? EdgeInsets.symmetric(
+                  horizontal: theme.spacing.md,
+                  vertical: theme.spacing.sm,
+                )
+              : EdgeInsets.zero,
+          decoration: widget.showDecoration
+              ? BoxDecoration(
+                  color: widget.enabled ? colors.surface : colors.muted,
+                  borderRadius: BorderRadius.circular(theme.radius.md),
+                  border: Border.all(
+                    color: borderColor,
+                    width: _focused ? 1.5 : 1,
+                  ),
+                )
+              : null,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -238,6 +247,7 @@ class LumenTextArea extends StatelessWidget {
     this.focusNode,
     this.label,
     this.showLabel = true,
+    this.showDecoration = true,
     this.placeholder,
     this.helperText,
     this.errorText,
@@ -252,6 +262,10 @@ class LumenTextArea extends StatelessWidget {
   final FocusNode? focusNode;
   final String? label;
   final bool showLabel;
+
+  /// Whether the field draws its own background, border and internal padding.
+  /// Disable this when the field is embedded in [LumenInputGroup].
+  final bool showDecoration;
   final String? placeholder;
   final String? helperText;
   final String? errorText;
@@ -267,6 +281,7 @@ class LumenTextArea extends StatelessWidget {
       focusNode: focusNode,
       label: label,
       showLabel: showLabel,
+      showDecoration: showDecoration,
       placeholder: placeholder,
       helperText: helperText,
       errorText: errorText,
