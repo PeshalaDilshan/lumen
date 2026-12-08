@@ -181,4 +181,4 @@ flutter test
 
 ## License
 
-MIT. See [LICENSE](../../LICENSE).
+MIT. See [LICENSE](LICENSE). The package includes its own license file so the published archive carries the license alongside the package sources.

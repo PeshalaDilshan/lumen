@@ -101,10 +101,11 @@ class LumenSheet extends StatelessWidget {
             ),
           ),
           padding: EdgeInsets.all(theme.spacing.lg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
               if (showDragHandle && isBottom)
                 Center(
                   child: Container(
@@ -135,8 +136,9 @@ class LumenSheet extends StatelessWidget {
                 ),
                 SizedBox(height: theme.spacing.md),
               ],
-              Flexible(child: child),
-            ],
+                child,
+              ],
+            ),
           ),
         ),
       ),

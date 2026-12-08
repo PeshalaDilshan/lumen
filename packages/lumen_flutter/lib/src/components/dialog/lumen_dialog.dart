@@ -62,6 +62,7 @@ class LumenDialog extends StatelessWidget {
     return LumenOverlaySurface(
       width: width,
       maxWidth: width,
+      maxHeight: MediaQuery.sizeOf(context).height - 32,
       padding: EdgeInsets.all(theme.spacing.lg),
       borderRadius: BorderRadius.circular(theme.radius.lg),
       elevation: 2,
@@ -69,10 +70,11 @@ class LumenDialog extends StatelessWidget {
         scopesRoute: true,
         namesRoute: true,
         explicitChildNodes: true,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
             if (title != null) ...[
               DefaultTextStyle(
                 style: theme.typography.title.copyWith(
@@ -101,7 +103,8 @@ class LumenDialog extends StatelessWidget {
                 children: actions,
               ),
             ],
-          ],
+            ],
+          ),
         ),
       ),
     );

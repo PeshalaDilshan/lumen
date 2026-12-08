@@ -4,6 +4,9 @@
 - Prevent disabled select, combobox, and dropdown-menu triggers from opening through keyboard navigation.
 - Make calendar controlled selection explicit through `onChanged`, allowing callers to clear a selected date.
 - Expose the motion duration override through `LumenThemeData.fromStyle`.
+- Make the third shadow elevation token available to shared overlay surfaces.
+- Keep long sheet and dialog content scrollable within viewport height constraints.
+- Include the MIT license inside the publishable package directory.
 - Handle runtime replacement of externally supplied text-field controllers and focus nodes without leaking internally owned objects.
 - Document controller and focus-node ownership, calendar selection behaviour, and table overflow guidance.
 

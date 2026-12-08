@@ -30,7 +30,8 @@ class LumenOverlaySurface extends StatelessWidget {
     final shadows = switch (elevation) {
       0 => const <BoxShadow>[],
       1 => theme.shadows.level1,
-      _ => theme.shadows.level2,
+      2 => theme.shadows.level2,
+      _ => theme.shadows.level3,
     };
 
     return Container(
