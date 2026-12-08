@@ -38,6 +38,10 @@ class _LumenCardState extends State<LumenCard> {
       LumenCardElevation.medium => theme.shadows.level2,
     };
     final interactive = widget.onTap != null;
+    final activeShadows = _hovered && interactive &&
+            widget.elevation == LumenCardElevation.none
+        ? theme.shadows.level1
+        : shadows;
     return Semantics(
       button: interactive,
       enabled: interactive,
@@ -49,14 +53,18 @@ class _LumenCardState extends State<LumenCard> {
           cursor: interactive
               ? SystemMouseCursors.click
               : SystemMouseCursors.basic,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
+          onEnter: (_) {
+            if (interactive) setState(() => _hovered = true);
+          },
+          onExit: (_) {
+            if (_hovered) setState(() => _hovered = false);
+          },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onTap,
             child: AnimatedContainer(
               duration: theme.effectiveMotionDuration,
-              curve: Curves.easeOut,
+              curve: theme.motion.standard,
               constraints: BoxConstraints(minHeight: interactive ? 44 : 0),
               padding: widget.padding ?? EdgeInsets.all(theme.spacing.lg),
               decoration: BoxDecoration(
@@ -67,7 +75,7 @@ class _LumenCardState extends State<LumenCard> {
                 border: widget.showBorder
                     ? Border.all(color: theme.colors.border)
                     : null,
-                boxShadow: shadows,
+                boxShadow: activeShadows,
               ),
               child: widget.child,
             ),

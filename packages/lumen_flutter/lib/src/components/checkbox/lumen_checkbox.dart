@@ -41,8 +41,12 @@ class LumenCheckbox extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final selected = value == true;
-    final color = selected ? theme.colors.primary : theme.colors.surface;
-    final border = selected ? theme.colors.primary : theme.colors.input;
+    final color = selected
+        ? (_active ? theme.colors.primary : theme.colors.mutedForeground)
+        : theme.colors.surface;
+    final border = selected
+        ? (_active ? theme.colors.primary : theme.colors.mutedForeground)
+        : (_active ? theme.colors.input : theme.colors.border);
 
     return MergeSemantics(
       child: Semantics(
@@ -75,7 +79,7 @@ class LumenCheckbox extends StatelessWidget {
                       child: selected
                           ? CustomPaint(
                               painter: _CheckboxMarkPainter(
-                                theme.colors.primaryForeground,
+                                theme.colors.surface,
                               ),
                             )
                           : value == null && tristate

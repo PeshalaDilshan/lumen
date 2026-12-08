@@ -75,8 +75,12 @@ class LumenRadio<T> extends StatelessWidget {
                         shape: BoxShape.circle,
                         border: Border.all(
                           color: selected
-                              ? theme.colors.primary
-                              : theme.colors.input,
+                              ? (_active
+                                  ? theme.colors.primary
+                                  : theme.colors.mutedForeground)
+                              : (_active
+                                  ? theme.colors.input
+                                  : theme.colors.border),
                           width: selected ? 5 : 1.5,
                         ),
                       ),

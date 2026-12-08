@@ -1,5 +1,9 @@
 ## Unreleased
 
+- Refine button focus borders, disabled ghost styling, and motion curves for more consistent interaction feedback.
+- Add subtle hover elevation to interactive cards and align card motion with theme curves.
+- Improve disabled-state contrast for checkbox, switch, and radio controls.
+
 - Improve light and dark primary palette contrast with brightness-aware colors and automatically selected foreground colors.
 - Move keyboard focus with tab arrow, Home, and End navigation while skipping disabled tabs.
 - Make the example gallery header adapt to narrow layouts.

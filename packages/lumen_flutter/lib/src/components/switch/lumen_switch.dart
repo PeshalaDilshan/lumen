@@ -51,9 +51,11 @@ class LumenSwitch extends StatelessWidget {
                       height: 22,
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        color: value
-                            ? theme.colors.primary
-                            : theme.colors.input,
+                        color: !_active
+                            ? theme.colors.muted
+                            : value
+                                ? theme.colors.primary
+                                : theme.colors.input,
                         borderRadius:
                             BorderRadius.circular(theme.radius.full),
                       ),
@@ -67,7 +69,9 @@ class LumenSwitch extends StatelessWidget {
                           width: 18,
                           height: 18,
                           decoration: BoxDecoration(
-                            color: theme.colors.surface,
+                            color: _active
+                                ? theme.colors.surface
+                                : theme.colors.mutedForeground,
                             shape: BoxShape.circle,
                           ),
                         ),

@@ -52,7 +52,9 @@ class _LumenButtonState extends State<LumenButton> {
     final disabled = !_enabled;
 
     final background = disabled
-        ? colors.muted
+        ? widget.variant == LumenButtonVariant.ghost
+            ? const Color(0x00000000)
+            : colors.muted
         : _pressed
             ? _interactionColor(palette.background, theme.isDark, 0.14)
             : _hovered
@@ -60,10 +62,10 @@ class _LumenButtonState extends State<LumenButton> {
                 : palette.background;
     final foreground =
         disabled ? colors.mutedForeground : palette.foreground;
-    final borderColor = widget.variant == LumenButtonVariant.outline
-        ? colors.border
-        : _focused
-            ? colors.focus
+    final borderColor = _focused
+        ? colors.focus
+        : widget.variant == LumenButtonVariant.outline
+            ? colors.border
             : background;
 
     final padding = switch (widget.size) {
@@ -112,7 +114,7 @@ class _LumenButtonState extends State<LumenButton> {
                 : SystemMouseCursors.basic,
             child: AnimatedContainer(
               duration: theme.effectiveMotionDuration,
-              curve: Curves.easeOut,
+              curve: theme.motion.standard,
               width: widget.fullWidth ? double.infinity : null,
               constraints: const BoxConstraints(minHeight: 44),
               padding: padding,
