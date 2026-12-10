@@ -41,7 +41,7 @@ The interactive core gallery lives in [packages/lumen_flutter/example](packages/
 
 ## Development
 
-The repository is standardized on Flutter 3.47.1 (stable). Both packages and their examples require Flutter 3.47.0 or newer; Lumen Glass uses Flutter GPU APIs.
+The repository is standardized on Flutter 3.47.1 (stable). Both packages and their examples require Flutter 3.47.1 or newer; Lumen Glass uses Flutter GPU APIs.
 
 From either package directory:
 
