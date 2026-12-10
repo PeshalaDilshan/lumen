@@ -72,10 +72,17 @@ void main() {
   });
 
   group('LumenGlassRenderer', () {
-    test('does not claim refraction before shader load completes', () {
+    test('advertises refraction when the configured material enables it', () {
       const renderer = LumenGlassRenderer();
       expect(
         renderer.capabilities.supports(LumenRenderingFeature.refraction),
+        isTrue,
+      );
+      const fallbackRenderer = LumenGlassRenderer(
+        refraction: LumenGlassRefraction(strength: 0),
+      );
+      expect(
+        fallbackRenderer.capabilities.supports(LumenRenderingFeature.refraction),
         isFalse,
       );
     });
@@ -88,7 +95,7 @@ void main() {
       );
     });
 
-    test('exposes advanced compositing only for non-default blend modes', () {
+    test('does not claim arbitrary backdrop blend modes yet', () {
       const renderer = LumenGlassRenderer(
         compositing: LumenGlassCompositing(
           backdropBlendMode: BlendMode.screen,
@@ -98,7 +105,7 @@ void main() {
         renderer.capabilities.supports(
           LumenRenderingFeature.advancedCompositing,
         ),
-        isTrue,
+        isFalse,
       );
     });
 
