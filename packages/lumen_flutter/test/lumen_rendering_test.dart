@@ -126,6 +126,45 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
+    testWidgets('provides bounded surface dimensions to renderers',
+        (tester) async {
+      final renderer = _SurfaceSizeRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: const SizedBox(
+            width: 120,
+            height: 60,
+            child: LumenSurface(
+              material: LumenMaterialDefinition(
+                type: LumenMaterialType.glass,
+              ),
+              child: Text('Sized surface'),
+            ),
+          ),
+        ),
+      );
+
+      expect(renderer.surfaceSize, const Size(120, 60));
+    });
+
+    test('theme copyWith can clear its optional renderer and material', () {
+      const renderer = _TestGlassRenderer();
+      final theme = LumenThemeData.light(
+        surfaceRenderer: renderer,
+        surfaceMaterial: const LumenMaterialDefinition(),
+      );
+
+      final updated = theme.copyWith(
+        clearSurfaceRenderer: true,
+        clearSurfaceMaterial: true,
+      );
+
+      expect(updated.surfaceRenderer, isNull);
+      expect(updated.surfaceMaterial, isNull);
+    });
+
     testWidgets('non-interactive cards omit pointer and focus machinery',
         (tester) async {
       await tester.pumpWidget(
@@ -358,6 +397,35 @@ class _TestGlassRenderer implements LumenSurfaceRenderer {
       color: const Color(0x22000000),
       child: child,
     );
+  }
+}
+
+class _SurfaceSizeRenderer implements LumenSurfaceRenderer {
+  Size? surfaceSize;
+
+  @override
+  String get id => 'surface_size_test';
+
+  @override
+  LumenRenderingCapabilities get capabilities =>
+      LumenRenderingCapabilities();
+
+  @override
+  bool canRender(
+    LumenMaterialDefinition material,
+    LumenRenderingContext context,
+  ) =>
+      material.type == LumenMaterialType.glass;
+
+  @override
+  Widget buildSurface({
+    required BuildContext context,
+    required LumenMaterialDefinition material,
+    required LumenRenderingContext renderingContext,
+    required Widget child,
+  }) {
+    surfaceSize = renderingContext.surfaceSize;
+    return child;
   }
 }
 
