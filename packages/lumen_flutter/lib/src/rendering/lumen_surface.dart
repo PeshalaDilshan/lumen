@@ -40,7 +40,8 @@ class LumenSurface extends StatelessWidget {
         isDark: themeData.isDark,
         textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
         devicePixelRatio: media?.devicePixelRatio ?? 1,
-        reduceMotion: themeData.reduceMotion || (media?.disableAnimations ?? false),
+        reduceMotion:
+            themeData.reduceMotion || (media?.disableAnimations ?? false),
       ),
       material: material,
       child: child,
