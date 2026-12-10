@@ -103,7 +103,7 @@ class _LumenMenubarState extends State<LumenMenubar> {
     for (var attempt = 0; attempt < widget.menus.length; attempt++) {
       index = (index + direction + widget.menus.length) %
           widget.menus.length;
-      if (widget.menus[index].enabled) return index;
+      if (widget.menus[index].canOpen) return index;
     }
     return from;
   }
@@ -388,7 +388,7 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
           onExit: (_) => setState(() => _hovered = false),
           child: Focus(
             focusNode: widget.focusNode,
-            canRequestFocus: widget.menu.enabled,
+            canRequestFocus: widget.menu.canOpen,
             onKeyEvent: (node, event) => widget.onKeyEvent(event),
             onFocusChange: (value) => setState(() => _focused = value),
             child: Semantics(
@@ -433,10 +433,13 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
     return Padding(
       padding: widget.itemPadding ??
           EdgeInsets.all(theme.spacing.xs),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
+      child: FocusTraversalGroup(
+        policy: OrderedTraversalPolicy(),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
           for (var index = 0; index < widget.menu.items.length; index++)
             LumenMenuItem(
               index: index,
@@ -448,7 +451,9 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
               },
               child: _buildItemContent(theme, widget.menu.items[index]),
             ),
-        ],
+            ],
+          ),
+        ),
       ),
     );
   }
