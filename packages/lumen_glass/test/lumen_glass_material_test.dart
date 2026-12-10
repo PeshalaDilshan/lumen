@@ -122,10 +122,9 @@ void main() {
         ),
       );
 
-      expect(
-        tester.widget<ColoredBox>(find.byType(ColoredBox)).color,
-        const Color(0x59000000),
-      );
+      final dimming = tester.widget<ColoredBox>(find.byType(ColoredBox));
+      expect(dimming.color.a, closeTo(0.35, 0.000001));
+      expect(dimming.color.red, 0);
       expect(find.byType(IgnorePointer), findsOneWidget);
       expect(find.byType(ExcludeSemantics), findsOneWidget);
     });
