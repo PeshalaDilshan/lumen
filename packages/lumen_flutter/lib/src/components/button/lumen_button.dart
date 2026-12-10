@@ -51,24 +51,35 @@ class _LumenButtonState extends State<LumenButton> {
   bool get _enabled => widget.onPressed != null && !widget.isLoading;
 
   @override
+  void didUpdateWidget(covariant LumenButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_enabled) {
+      _hovered = false;
+      _focused = false;
+      _pressed = false;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final colors = theme.colors;
     final palette = _buttonPalette(colors);
-    final disabled = !_enabled;
-
-    final background = disabled
+    final enabled = _enabled;
+    final hovered = enabled && _hovered;
+    final focused = enabled && _focused;
+    final pressed = enabled && _pressed;
+    final background = !enabled
         ? widget.variant == LumenButtonVariant.ghost
             ? const Color(0x00000000)
             : colors.muted
-        : _pressed
+        : pressed
             ? _interactionColor(palette.background, theme.isDark, 0.14)
-            : _hovered
+            : hovered
                 ? _interactionColor(palette.background, theme.isDark, 0.08)
                 : palette.background;
-    final foreground =
-        disabled ? colors.mutedForeground : palette.foreground;
-    final borderColor = _focused
+    final foreground = enabled ? palette.foreground : colors.mutedForeground;
+    final borderColor = focused
         ? colors.focus
         : widget.variant == LumenButtonVariant.outline
             ? colors.border
@@ -100,7 +111,7 @@ class _LumenButtonState extends State<LumenButton> {
               borderRadius: BorderRadius.circular(theme.radius.md),
               border: Border.all(
                 color: borderColor,
-                width: _focused ? 1.5 : 1,
+                width: focused ? 1.5 : 1,
               ),
             )
           : const BoxDecoration(),
@@ -138,23 +149,37 @@ class _LumenButtonState extends State<LumenButton> {
           color: background,
           borderRadius: material.borderRadius ??
               BorderRadius.circular(theme.radius.md),
-          border: _focused
+          border: focused
               ? Border.all(color: colors.focus, width: 1.5)
-              : material.border ??
-                  Border.all(color: borderColor),
+              : material.border ?? Border.all(color: borderColor),
         ),
         child: surface,
       );
     }
 
+    if (!enabled) {
+      return Semantics(
+        button: true,
+        enabled: false,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.basic,
+          child: surface,
+        ),
+      );
+    }
+
     return Semantics(
       button: true,
-      enabled: _enabled,
+      enabled: true,
       child: FocusableActionDetector(
-        enabled: _enabled,
+        enabled: true,
         autofocus: widget.autofocus,
-        onShowFocusHighlight: (value) => setState(() => _focused = value),
-        onShowHoverHighlight: (value) => setState(() => _hovered = value),
+        onShowFocusHighlight: (value) {
+          if (_focused != value) setState(() => _focused = value);
+        },
+        onShowHoverHighlight: (value) {
+          if (_hovered != value) setState(() => _hovered = value);
+        },
         shortcuts: const <ShortcutActivator, Intent>{
           SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
           SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
@@ -162,21 +187,19 @@ class _LumenButtonState extends State<LumenButton> {
         actions: <Type, Action<Intent>>{
           ActivateIntent: CallbackAction<ActivateIntent>(
             onInvoke: (intent) {
-              if (_enabled) widget.onPressed?.call();
+              widget.onPressed?.call();
               return null;
             },
           ),
         },
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
-          onTap: _enabled ? widget.onPressed : null,
-          onTapDown: _enabled ? (_) => setState(() => _pressed = true) : null,
-          onTapUp: _enabled ? (_) => setState(() => _pressed = false) : null,
+          onTap: widget.onPressed,
+          onTapDown: (_) => setState(() => _pressed = true),
+          onTapUp: (_) => setState(() => _pressed = false),
           onTapCancel: () => setState(() => _pressed = false),
           child: MouseRegion(
-            cursor: _enabled
-                ? SystemMouseCursors.click
-                : SystemMouseCursors.basic,
+            cursor: SystemMouseCursors.click,
             child: surface,
           ),
         ),

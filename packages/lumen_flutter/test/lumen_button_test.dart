@@ -43,6 +43,27 @@ void main() {
     expect(pressed, isTrue);
   });
 
+  testWidgets('disabled buttons omit focus and gesture handlers',
+      (tester) async {
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(),
+        child: const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: LumenButton(
+              onPressed: null,
+              child: Text('Unavailable'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(FocusableActionDetector), findsNothing);
+    expect(find.byType(GestureDetector), findsNothing);
+  });
+
   testWidgets('exposes disabled button semantics', (tester) async {
     final semantics = tester.ensureSemantics();
     await tester.pumpWidget(
