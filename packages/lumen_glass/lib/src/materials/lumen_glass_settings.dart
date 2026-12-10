@@ -75,6 +75,9 @@ final class LumenGlassSettings {
   /// Tint profile amount from clear to tinted.
   final double? tintAmount;
 
+  /// Clears every explicit optical override and restores variant defaults.
+  ///
+  /// When true, this takes precedence over the individual override arguments.
   LumenGlassSettings copyWith({
     LumenGlassVariant? variant,
     double? refractionHeight,
@@ -88,31 +91,33 @@ final class LumenGlassSettings {
     double? contourDirectionality,
     double? bevelShadowStrength,
     double? tintAmount,
-    bool clearRefractionHeight = false,
-    bool clearRefractionAmount = false,
-    bool clearRefractionFitsShape = false,
-    bool clearBackdropShrink = false,
-    bool clearBlurSigma = false,
-    bool clearDispersion = false,
-    bool clearHighlight = false,
-    bool clearContourStrength = false,
-    bool clearContourDirectionality = false,
-    bool clearBevelShadowStrength = false,
-    bool clearTintAmount = false,
+    bool clearOpticalOverrides = false,
   }) {
     return LumenGlassSettings(
       variant: variant ?? this.variant,
-      refractionHeight: clearRefractionHeight ? null : refractionHeight ?? this.refractionHeight,
-      refractionAmount: clearRefractionAmount ? null : refractionAmount ?? this.refractionAmount,
-      refractionFitsShape: clearRefractionFitsShape ? null : refractionFitsShape ?? this.refractionFitsShape,
-      backdropShrink: clearBackdropShrink ? null : backdropShrink ?? this.backdropShrink,
-      blurSigma: clearBlurSigma ? null : blurSigma ?? this.blurSigma,
-      dispersion: clearDispersion ? null : dispersion ?? this.dispersion,
-      highlight: clearHighlight ? null : highlight ?? this.highlight,
-      contourStrength: clearContourStrength ? null : contourStrength ?? this.contourStrength,
-      contourDirectionality: clearContourDirectionality ? null : contourDirectionality ?? this.contourDirectionality,
-      bevelShadowStrength: clearBevelShadowStrength ? null : bevelShadowStrength ?? this.bevelShadowStrength,
-      tintAmount: clearTintAmount ? null : tintAmount ?? this.tintAmount,
+      refractionHeight: clearOpticalOverrides
+          ? null
+          : refractionHeight ?? this.refractionHeight,
+      refractionAmount: clearOpticalOverrides
+          ? null
+          : refractionAmount ?? this.refractionAmount,
+      refractionFitsShape: clearOpticalOverrides
+          ? null
+          : refractionFitsShape ?? this.refractionFitsShape,
+      backdropShrink: clearOpticalOverrides ? null : backdropShrink ?? this.backdropShrink,
+      blurSigma: clearOpticalOverrides ? null : blurSigma ?? this.blurSigma,
+      dispersion: clearOpticalOverrides ? null : dispersion ?? this.dispersion,
+      highlight: clearOpticalOverrides ? null : highlight ?? this.highlight,
+      contourStrength: clearOpticalOverrides
+          ? null
+          : contourStrength ?? this.contourStrength,
+      contourDirectionality: clearOpticalOverrides
+          ? null
+          : contourDirectionality ?? this.contourDirectionality,
+      bevelShadowStrength: clearOpticalOverrides
+          ? null
+          : bevelShadowStrength ?? this.bevelShadowStrength,
+      tintAmount: clearOpticalOverrides ? null : tintAmount ?? this.tintAmount,
     );
   }
 
