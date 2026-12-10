@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import '../materials/lumen_material_definition.dart';
+import '../rendering/lumen_surface.dart';
 import 'lumen_theme.dart';
 
 /// Shared visual surface for floating and modal Lumen overlays.
@@ -12,6 +14,7 @@ class LumenOverlaySurface extends StatelessWidget {
     this.maxHeight,
     this.borderRadius,
     this.elevation = 2,
+    this.material,
     super.key,
   });
 
@@ -23,10 +26,14 @@ class LumenOverlaySurface extends StatelessWidget {
   final BorderRadiusGeometry? borderRadius;
   final int elevation;
 
+  /// Optional material used by the shared overlay surface.
+  final LumenMaterialDefinition? material;
+
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final radius = borderRadius ?? BorderRadius.circular(theme.radius.lg);
+    final resolvedRadius = radius.resolve(Directionality.of(context));
     final shadows = switch (elevation) {
       0 => const <BoxShadow>[],
       1 => theme.shadows.level1,
@@ -34,21 +41,45 @@ class LumenOverlaySurface extends StatelessWidget {
       _ => theme.shadows.level3,
     };
 
-    return Container(
+    final content = Container(
       width: width,
       padding: padding,
       constraints: BoxConstraints(
         maxWidth: maxWidth ?? double.infinity,
         maxHeight: maxHeight ?? double.infinity,
       ),
-      decoration: BoxDecoration(
-        color: theme.colors.surface,
-        border: Border.all(color: theme.colors.border),
-        borderRadius: radius,
-        boxShadow: shadows,
-      ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: Clip.none,
       child: child,
+    );
+
+    if (material == null) {
+      return Container(
+        width: width,
+        padding: padding,
+        constraints: BoxConstraints(
+          maxWidth: maxWidth ?? double.infinity,
+          maxHeight: maxHeight ?? double.infinity,
+        ),
+        decoration: BoxDecoration(
+          color: theme.colors.surface,
+          border: Border.all(color: theme.colors.border),
+          borderRadius: radius,
+          boxShadow: shadows,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: child,
+      );
+    }
+
+    return LumenSurface(
+      material: material!.copyWith(
+        color: material!.color ?? theme.colors.surface,
+        borderRadius: material!.borderRadius ?? resolvedRadius,
+        border: material!.border ??
+            Border.all(color: theme.colors.border),
+        shadows: material!.shadows.isEmpty ? shadows : material!.shadows,
+      ),
+      child: content,
     );
   }
 }

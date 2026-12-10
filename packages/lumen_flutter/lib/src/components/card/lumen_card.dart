@@ -2,6 +2,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../materials/lumen_material_definition.dart';
+import '../../rendering/lumen_surface.dart';
 
 /// A themed content surface with optional interaction.
 class LumenCard extends StatefulWidget {
@@ -11,6 +13,7 @@ class LumenCard extends StatefulWidget {
     this.onTap,
     this.showBorder = true,
     this.elevation = LumenCardElevation.none,
+    this.material,
     super.key,
   });
 
@@ -19,6 +22,10 @@ class LumenCard extends StatefulWidget {
   final VoidCallback? onTap;
   final bool showBorder;
   final LumenCardElevation elevation;
+
+  /// Optional rendering material. Supply a glass material while using an
+  /// extension renderer to give this existing card a glass appearance.
+  final LumenMaterialDefinition? material;
 
   @override
   State<LumenCard> createState() => _LumenCardState();
@@ -42,6 +49,47 @@ class _LumenCardState extends State<LumenCard> {
             widget.elevation == LumenCardElevation.none
         ? theme.shadows.level1
         : shadows;
+    final material = widget.material;
+    final background = _hovered && interactive
+        ? theme.colors.accent
+        : theme.colors.surface;
+
+    Widget surface = AnimatedContainer(
+      duration: theme.effectiveMotionDuration,
+      curve: theme.motion.standard,
+      constraints: BoxConstraints(minHeight: interactive ? 44 : 0),
+      padding: widget.padding ?? EdgeInsets.all(theme.spacing.lg),
+      decoration: material == null
+          ? BoxDecoration(
+              color: background,
+              borderRadius: BorderRadius.circular(theme.radius.lg),
+              border: widget.showBorder
+                  ? Border.all(color: theme.colors.border)
+                  : null,
+              boxShadow: activeShadows,
+            )
+          : const BoxDecoration(),
+      child: widget.child,
+    );
+
+    if (material != null) {
+      surface = LumenSurface(
+        material: material.copyWith(
+          color: material.color ?? background,
+          borderRadius: material.borderRadius ??
+              BorderRadius.circular(theme.radius.lg),
+          border: material.border ??
+              (widget.showBorder
+                  ? Border.all(color: theme.colors.border)
+                  : null),
+          shadows: material.shadows.isEmpty
+              ? activeShadows
+              : material.shadows,
+        ),
+        child: surface,
+      );
+    }
+
     return Semantics(
       button: interactive,
       enabled: interactive,
@@ -62,23 +110,7 @@ class _LumenCardState extends State<LumenCard> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: widget.onTap,
-            child: AnimatedContainer(
-              duration: theme.effectiveMotionDuration,
-              curve: theme.motion.standard,
-              constraints: BoxConstraints(minHeight: interactive ? 44 : 0),
-              padding: widget.padding ?? EdgeInsets.all(theme.spacing.lg),
-              decoration: BoxDecoration(
-                color: _hovered && interactive
-                    ? theme.colors.accent
-                    : theme.colors.surface,
-                borderRadius: BorderRadius.circular(theme.radius.lg),
-                border: widget.showBorder
-                    ? Border.all(color: theme.colors.border)
-                    : null,
-                boxShadow: activeShadows,
-              ),
-              child: widget.child,
-            ),
+            child: surface,
           ),
         ),
       ),

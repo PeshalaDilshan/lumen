@@ -3,20 +3,19 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
-/// Initial Flutter-native Liquid Glass renderer.
+import 'lighting/lumen_glass_lighting.dart';
+
+/// Flutter-native Liquid Glass surface renderer.
 ///
-/// This first implementation establishes the extension contract and a
-/// conservative backdrop-blur/tint treatment. Shader-based refraction,
-/// lighting and advanced compositing will be added in subsequent phases.
+/// The initial engine uses backdrop filtering, tint, edge highlights and
+/// depth shadows. Shader-driven refraction and environment lighting are not
+/// advertised until their GPU pipeline is implemented and validated.
 class LumenGlassRenderer implements LumenSurfaceRenderer {
   const LumenGlassRenderer({
-    this.defaultBlurSigma = 18,
-    this.defaultTintOpacity = 0.16,
-  })  : assert(defaultBlurSigma >= 0),
-        assert(defaultTintOpacity >= 0 && defaultTintOpacity <= 1);
+    this.lighting = const LumenGlassLighting(),
+  });
 
-  final double defaultBlurSigma;
-  final double defaultTintOpacity;
+  final LumenGlassLighting lighting;
 
   @override
   String get id => 'lumen_glass';
@@ -25,6 +24,7 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
   LumenRenderingCapabilities get capabilities => LumenRenderingCapabilities(
         features: const {
           LumenRenderingFeature.backdropBlur,
+          LumenRenderingFeature.lighting,
         },
       );
 
@@ -44,26 +44,24 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     required Widget child,
   }) {
     final radius = material.borderRadius ?? BorderRadius.zero;
-    final requestedBlur = material.blurSigma ?? defaultBlurSigma;
-    final blur = renderingContext.reduceMotion ? 0.0 : requestedBlur;
+    final blur = renderingContext.reduceMotion
+        ? 0.0
+        : material.blurSigma ?? 18;
     final tint = material.color ??
         (renderingContext.isDark
             ? const Color(0xFF20232B)
             : const Color(0xFFF7F8FC));
-    final opacity = material.opacity * defaultTintOpacity;
+    final border = material.border ?? lighting.createHighlightBorder();
+    final shadows = material.shadows.isEmpty
+        ? lighting.createShadows()
+        : material.shadows;
 
     Widget surface = DecoratedBox(
       decoration: BoxDecoration(
-        color: tint.withOpacity(opacity),
+        color: tint.withOpacity(material.opacity),
         borderRadius: radius,
-        border: material.border ??
-            Border.all(
-              color: (renderingContext.isDark
-                      ? const Color(0xFFFFFFFF)
-                      : const Color(0xFF20232B))
-                  .withOpacity(renderingContext.isDark ? 0.18 : 0.10),
-            ),
-        boxShadow: material.shadows,
+        border: border,
+        boxShadow: shadows,
       ),
       child: child,
     );

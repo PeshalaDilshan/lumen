@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_theme.dart';
+import '../../materials/lumen_material_definition.dart';
+import '../../rendering/lumen_surface.dart';
 
 /// A destination in a [LumenNavigationMenu].
 class LumenNavigationMenuItem {
@@ -29,6 +31,7 @@ class LumenNavigationMenu extends StatelessWidget {
     this.axis = Axis.horizontal,
     this.semanticLabel = 'Navigation',
     this.itemPadding,
+    this.material,
     super.key,
   });
 
@@ -37,6 +40,9 @@ class LumenNavigationMenu extends StatelessWidget {
   final String semanticLabel;
   final EdgeInsetsGeometry? itemPadding;
 
+  /// Optional material for the navigation menu's shared background.
+  final LumenMaterialDefinition? material;
+
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
@@ -44,22 +50,36 @@ class LumenNavigationMenu extends StatelessWidget {
     for (final item in items) {
       children.add(_NavigationMenuEntry(
         item: item,
-        padding: itemPadding ?? EdgeInsets.symmetric(
-          horizontal: theme.spacing.md,
-          vertical: theme.spacing.sm,
-        ),
+        padding: itemPadding ??
+            EdgeInsets.symmetric(
+              horizontal: theme.spacing.md,
+              vertical: theme.spacing.sm,
+            ),
       ));
+    }
+    Widget navigation = Flex(
+      direction: axis,
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: children,
+    );
+    if (material != null) {
+      navigation = LumenSurface(
+        material: material!.copyWith(
+          borderRadius: material!.borderRadius ??
+              BorderRadius.circular(theme.radius.lg),
+          color: material!.color ?? theme.colors.surface,
+          border: material!.border ??
+              Border.all(color: theme.colors.border),
+        ),
+        child: navigation,
+      );
     }
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: semanticLabel,
-      child: Flex(
-        direction: axis,
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: children,
-      ),
+      child: navigation,
     );
   }
 }
@@ -78,7 +98,8 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
   bool _focused = false;
   bool _hovered = false;
 
-  bool get _interactive => widget.item.enabled && widget.item.onPressed != null;
+  bool get _interactive =>
+      widget.item.enabled && widget.item.onPressed != null;
 
   @override
   Widget build(BuildContext context) {
@@ -120,25 +141,36 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
             behavior: HitTestBehavior.opaque,
             onTap: _interactive ? widget.item.onPressed : null,
             child: MouseRegion(
-              cursor: _interactive ? SystemMouseCursors.click : SystemMouseCursors.basic,
+              cursor: _interactive
+                  ? SystemMouseCursors.click
+                  : SystemMouseCursors.basic,
               child: AnimatedContainer(
                 duration: theme.effectiveMotionDuration,
                 padding: widget.padding,
                 constraints: const BoxConstraints(minHeight: 44),
                 decoration: BoxDecoration(
-                  color: highlighted ? theme.colors.accent : const Color(0x00000000),
+                  color: highlighted
+                      ? theme.colors.accent
+                      : const Color(0x00000000),
                   borderRadius: BorderRadius.circular(theme.radius.md),
-                  border: _focused ? Border.all(color: theme.colors.focus, width: 1.5) : null,
+                  border: _focused
+                      ? Border.all(color: theme.colors.focus, width: 1.5)
+                      : null,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (widget.item.leading != null) ...[
-                      IconTheme(data: IconThemeData(color: foreground), child: widget.item.leading!),
+                      IconTheme(
+                        data: IconThemeData(color: foreground),
+                        child: widget.item.leading!,
+                      ),
                       SizedBox(width: theme.spacing.sm),
                     ],
                     DefaultTextStyle(
-                      style: theme.typography.label.copyWith(color: foreground),
+                      style: theme.typography.label.copyWith(
+                        color: foreground,
+                      ),
                       child: widget.item.label,
                     ),
                     if (widget.item.trailing != null) ...[

@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_overlay_surface.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../materials/lumen_material_definition.dart';
 
 /// Edge from which a [LumenSheet] enters the screen.
 enum LumenSheetSide { bottom, left, right }
@@ -17,6 +18,7 @@ class LumenSheet extends StatelessWidget {
     this.maxHeightFactor = 0.9,
     this.showDragHandle = true,
     this.semanticLabel = 'Sheet',
+    this.material,
     super.key,
   });
 
@@ -28,6 +30,9 @@ class LumenSheet extends StatelessWidget {
   final double maxHeightFactor;
   final bool showDragHandle;
   final String semanticLabel;
+
+  /// Optional rendering material for the sheet surface.
+  final LumenMaterialDefinition? material;
 
   static Future<T?> show<T>({
     required BuildContext context,
@@ -113,6 +118,7 @@ class LumenSheet extends StatelessWidget {
               ),
             ),
             padding: EdgeInsets.all(theme.spacing.lg),
+            material: material,
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -125,7 +131,8 @@ class LumenSheet extends StatelessWidget {
                         height: 4,
                         margin: EdgeInsets.only(bottom: theme.spacing.md),
                         decoration: BoxDecoration(
-                          color: theme.colors.mutedForeground.withOpacity(0.4),
+                          color:
+                              theme.colors.mutedForeground.withOpacity(0.4),
                           borderRadius: BorderRadius.circular(99),
                         ),
                       ),
@@ -147,7 +154,7 @@ class LumenSheet extends StatelessWidget {
                       child: description!,
                     ),
                     SizedBox(height: theme.spacing.md),
-                ],
+                  ],
                   child,
                 ],
               ),

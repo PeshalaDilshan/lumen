@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_overlay_surface.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../materials/lumen_material_definition.dart';
 
 /// A themed modal dialog with an optional title, description, and actions.
 class LumenDialog extends StatelessWidget {
@@ -12,6 +13,7 @@ class LumenDialog extends StatelessWidget {
     this.actions = const [],
     this.width = 440,
     this.semanticLabel = 'Dialog',
+    this.material,
     super.key,
   });
 
@@ -21,6 +23,9 @@ class LumenDialog extends StatelessWidget {
   final List<Widget> actions;
   final double width;
   final String semanticLabel;
+
+  /// Optional rendering material for the dialog surface.
+  final LumenMaterialDefinition? material;
 
   /// Presents a dialog using the nearest Navigator.
   static Future<T?> show<T>({
@@ -74,6 +79,7 @@ class LumenDialog extends StatelessWidget {
       padding: EdgeInsets.all(theme.spacing.lg),
       borderRadius: BorderRadius.circular(theme.radius.lg),
       elevation: 2,
+      material: material,
       child: Semantics(
         scopesRoute: true,
         namesRoute: true,
@@ -84,34 +90,34 @@ class LumenDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-            if (title != null) ...[
-              DefaultTextStyle(
-                style: theme.typography.title.copyWith(
-                  color: theme.colors.foreground,
+              if (title != null) ...[
+                DefaultTextStyle(
+                  style: theme.typography.title.copyWith(
+                    color: theme.colors.foreground,
+                  ),
+                  child: title!,
                 ),
-                child: title!,
-              ),
-              SizedBox(height: theme.spacing.xs),
-            ],
-            if (description != null) ...[
-              DefaultTextStyle(
-                style: theme.typography.body.copyWith(
-                  color: theme.colors.mutedForeground,
+                SizedBox(height: theme.spacing.xs),
+              ],
+              if (description != null) ...[
+                DefaultTextStyle(
+                  style: theme.typography.body.copyWith(
+                    color: theme.colors.mutedForeground,
+                  ),
+                  child: description!,
                 ),
-                child: description!,
-              ),
-              SizedBox(height: theme.spacing.md),
-            ],
-            if (content != null) content!,
-            if (actions.isNotEmpty) ...[
-              SizedBox(height: theme.spacing.lg),
-              Wrap(
-                alignment: WrapAlignment.end,
-                spacing: theme.spacing.sm,
-                runSpacing: theme.spacing.sm,
-                children: actions,
-              ),
-            ],
+                SizedBox(height: theme.spacing.md),
+              ],
+              if (content != null) content!,
+              if (actions.isNotEmpty) ...[
+                SizedBox(height: theme.spacing.lg),
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: theme.spacing.sm,
+                  runSpacing: theme.spacing.sm,
+                  children: actions,
+                ),
+              ],
             ],
           ),
         ),
