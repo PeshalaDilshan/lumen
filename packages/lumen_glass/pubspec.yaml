@@ -1,0 +1,26 @@
+name: lumen_glass
+description: Optional Liquid Glass rendering extension for the Lumen Flutter UI library.
+version: 0.1.0
+homepage: https://github.com/PeshalaDilshan/lumen
+repository: https://github.com/PeshalaDilshan/lumen
+issue_tracker: https://github.com/PeshalaDilshan/lumen/issues
+topics:
+  - ui
+  - rendering
+  - glass
+  - shaders
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  lumen_flutter:
+    path: ../lumen_flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
