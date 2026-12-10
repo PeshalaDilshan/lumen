@@ -81,6 +81,11 @@ The upstream widget types are selectively exported for advanced composition.
 The Lumen-prefixed layer, blend-group, capture, and visibility widgets provide
 stable integration points for Lumen applications.
 
+The adapter currently maps material blur, tint, refraction strength and
+dispersion, edge intensity, and exterior shadows into the upstream renderer.
+Custom light-direction vectors and arbitrary backdrop blend modes are not
+wired through yet, and the renderer does not advertise those as capabilities.
+
 ## Startup precache
 
 ```dart
