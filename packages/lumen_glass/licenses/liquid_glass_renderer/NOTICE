@@ -4,8 +4,8 @@ liquid_glass_renderer in flutter_liquid_glass.
 Original project: https://github.com/whynotmake-it/flutter_liquid_glass
 Original package: packages/liquid_glass_renderer
 Original license: Apache License 2.0
-Original upstream revision used as the development reference: main branch as
-retrieved on 2026-12-10.
+Original upstream revision used as the development reference: commit 9292da98aa1b07953cab098b725a988546f22414 (retrieved on
+2026-12-10).
 
 The engine source and shaders have been copied into the Lumen Glass package,
 their internal package imports renamed to the Lumen package namespace, and
