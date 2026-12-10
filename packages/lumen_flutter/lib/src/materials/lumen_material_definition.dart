@@ -64,6 +64,9 @@ class LumenMaterialDefinition {
   /// Core preserves this value but never interprets or imports its type.
   final LumenMaterialExtensionData? extensionData;
 
+  /// Creates a copy while preserving unspecified values.
+  ///
+  /// Use the clear flags to remove nullable values and restore their defaults.
   LumenMaterialDefinition copyWith({
     LumenMaterialType? type,
     Color? color,
@@ -75,15 +78,10 @@ class LumenMaterialDefinition {
     List<BoxShadow>? shadows,
     bool? clipContent,
     LumenMaterialExtensionData? extensionData,
-    /// Clears [color] instead of retaining the current value.
     bool clearColor = false,
-    /// Clears [blurSigma] and restores renderer defaults.
     bool clearBlurSigma = false,
-    /// Clears [borderRadius].
     bool clearBorderRadius = false,
-    /// Clears [border].
     bool clearBorder = false,
-    /// Clears extension metadata.
     bool clearExtensionData = false,
   }) {
     return LumenMaterialDefinition(
