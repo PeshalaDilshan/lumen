@@ -137,6 +137,16 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   }
 
   @override
+  void didUpdateWidget(covariant LumenMenuAnchor oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.enabled && !widget.enabled && _isOpen) {
+      _controller.hide();
+      _isOpen = false;
+      _menuFocusScopeNode.unfocus();
+    }
+  }
+
+  @override
   void dispose() {
     _triggerFocusNode.dispose();
     _menuFocusScopeNode.dispose();
