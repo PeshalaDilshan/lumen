@@ -4,6 +4,10 @@ All notable changes to `lumen_glass` are documented here.
 
 ## 0.1.0
 
+- Add `LumenGlassContrast`, an opaque content plate that selects inherited text and icon colors meeting the 4.5:1 WCAG AA target.
+- Add contrast regression tests for custom light, dark, and mid-tone surface colors.
+- Document why translucent glass alone cannot guarantee contrast over arbitrary moving content.
+
 - Added typed material-extension metadata so core component material resolution
   preserves extension configuration without depending on rendering packages.
 - Added Lumen-owned Regular and Clear glass variants mapped to fitted,
