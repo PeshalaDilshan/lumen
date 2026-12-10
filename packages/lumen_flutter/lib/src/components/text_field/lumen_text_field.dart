@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -371,13 +372,24 @@ class _LumenTextSelectionControls extends TextSelectionControls
     VoidCallback? onTap,
   ]) {
     final color = LumenTheme.of(context).colors.primary;
-    return SizedBox.square(
-      dimension: 18,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          shape: BoxShape.circle,
-        ),
+    return SizedBox(
+      width: 18,
+      height: 24,
+      child: Stack(
+        alignment: Alignment.topCenter,
+        children: [
+          Container(width: 2, height: 16, color: color),
+          Positioned(
+            bottom: 0,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: color,
+                shape: BoxShape.circle,
+              ),
+              child: const SizedBox.square(dimension: 8),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -388,11 +400,11 @@ class _LumenTextSelectionControls extends TextSelectionControls
     double textLineHeight,
   ) =>
       switch (type) {
-        TextSelectionHandleType.left => const Offset(0, 0),
-        TextSelectionHandleType.right => const Offset(18, 0),
+        TextSelectionHandleType.left => const Offset(18, 0),
+        TextSelectionHandleType.right => Offset.zero,
         TextSelectionHandleType.collapsed => const Offset(9, 0),
       };
 
   @override
-  Size getHandleSize(double textLineHeight) => const Size(18, 18);
+  Size getHandleSize(double textLineHeight) => const Size(18, 24);
 }
