@@ -1,143 +1,65 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
 
-import 'lumen_glass_appearance.dart';
-
-/// Renderer-independent optical settings for a Lumen Glass layer.
+/// Optical and rendering settings shared by a Lumen Glass layer.
 ///
-/// Null optical values inherit the selected variant's fitted defaults. This
-/// keeps Regular and Clear profiles internally coherent while still allowing
-/// applications to override individual parameters.
+/// A null [blurSigma] keeps the engine's device-aware default blur behavior.
+/// Set an explicit value only when the design needs a fixed blur radius.
 @immutable
 final class LumenGlassSettings {
   const LumenGlassSettings({
-    this.variant = LumenGlassVariant.regular,
-    this.refractionHeight,
-    this.refractionAmount,
-    this.refractionFitsShape,
-    this.backdropShrink,
+    this.refractionHeight = 20,
+    this.refractionAmount = 60,
+    this.refractionFitsShape = true,
+    this.backdropShrink = 0,
     this.blurSigma,
-    this.dispersion,
-    this.highlight,
-    this.contourStrength,
-    this.contourDirectionality,
-    this.bevelShadowStrength,
-    this.tintAmount,
-  })  : assert(refractionHeight == null || refractionHeight >= 0),
-        assert(refractionAmount == null || refractionAmount >= 0),
-        assert(backdropShrink == null ||
-            (backdropShrink >= 0 && backdropShrink <= 0.75)),
+    this.dispersion = 0,
+    this.highlight = 0.6,
+    this.contourStrength = 0.43,
+    this.contourDirectionality = 0.77,
+    this.bevelShadowStrength = 0.036,
+    this.tintAmount = 0,
+  })  : assert(refractionHeight >= 0),
+        assert(refractionAmount >= 0),
+        assert(backdropShrink >= 0 && backdropShrink <= 0.75),
         assert(blurSigma == null || blurSigma >= 0),
-        assert(highlight == null || (highlight >= 0 && highlight <= 1)),
-        assert(contourStrength == null ||
-            (contourStrength >= 0 && contourStrength <= 1)),
-        assert(contourDirectionality == null ||
-            (contourDirectionality >= 0 && contourDirectionality <= 1)),
-        assert(bevelShadowStrength == null ||
-            (bevelShadowStrength >= 0 && bevelShadowStrength <= 1)),
-        assert(tintAmount == null || (tintAmount >= 0 && tintAmount <= 1));
-
-  /// Apple-inspired Regular or Clear optical profile.
-  ///
-  /// Every glass shape inside one `LumenGlassLayer` must use the same variant.
-  final LumenGlassVariant variant;
+        assert(highlight >= 0 && highlight <= 1),
+        assert(contourStrength >= 0 && contourStrength <= 1),
+        assert(contourDirectionality >= 0 && contourDirectionality <= 1),
+        assert(bevelShadowStrength >= 0 && bevelShadowStrength <= 1),
+        assert(tintAmount >= 0 && tintAmount <= 1);
 
   /// Width of the refracting bevel in logical pixels.
-  final double? refractionHeight;
+  final double refractionHeight;
 
   /// Maximum backdrop displacement at the glass edge, in logical pixels.
   /// Zero disables geometric refraction.
-  final double? refractionAmount;
+  final double refractionAmount;
 
-  /// Whether the lens scales to fit small shapes.
-  final bool? refractionFitsShape;
+  /// Shrinks the lens to fit small shapes.
+  final bool refractionFitsShape;
 
   /// Scales the captured backdrop around the layer's center.
-  final double? backdropShrink;
+  final double backdropShrink;
 
-  /// Backdrop blur sigma in logical pixels. Null uses the adaptive profile.
+  /// Backdrop blur sigma in logical pixels. Null selects the adaptive default.
   final double? blurSigma;
 
-  /// RGB channel dispersion at the refracting edge. Zero is less expensive.
-  final double? dispersion;
+  /// RGB dispersion at the refracting edge. Zero is less expensive to render.
+  final double dispersion;
 
-  /// Strength of the geometry-aware glint.
-  final double? highlight;
+  /// Strength of the glass glint.
+  final double highlight;
 
   /// Strength of the dark edge contour.
-  final double? contourStrength;
+  final double contourStrength;
 
   /// Concentrates the contour where the glint fades.
-  final double? contourDirectionality;
+  final double contourDirectionality;
 
   /// Strength of the inner bevel shadow.
-  final double? bevelShadowStrength;
+  final double bevelShadowStrength;
 
-  /// Tint profile amount from clear to tinted.
-  final double? tintAmount;
-
-  LumenGlassSettings copyWith({
-    LumenGlassVariant? variant,
-    double? refractionHeight,
-    double? refractionAmount,
-    bool? refractionFitsShape,
-    double? backdropShrink,
-    double? blurSigma,
-    double? dispersion,
-    double? highlight,
-    double? contourStrength,
-    double? contourDirectionality,
-    double? bevelShadowStrength,
-    double? tintAmount,
-  }) {
-    return LumenGlassSettings(
-      variant: variant ?? this.variant,
-      refractionHeight: refractionHeight ?? this.refractionHeight,
-      refractionAmount: refractionAmount ?? this.refractionAmount,
-      refractionFitsShape:
-          refractionFitsShape ?? this.refractionFitsShape,
-      backdropShrink: backdropShrink ?? this.backdropShrink,
-      blurSigma: blurSigma ?? this.blurSigma,
-      dispersion: dispersion ?? this.dispersion,
-      highlight: highlight ?? this.highlight,
-      contourStrength: contourStrength ?? this.contourStrength,
-      contourDirectionality:
-          contourDirectionality ?? this.contourDirectionality,
-      bevelShadowStrength:
-          bevelShadowStrength ?? this.bevelShadowStrength,
-      tintAmount: tintAmount ?? this.tintAmount,
-    );
-  }
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LumenGlassSettings &&
-          variant == other.variant &&
-          refractionHeight == other.refractionHeight &&
-          refractionAmount == other.refractionAmount &&
-          refractionFitsShape == other.refractionFitsShape &&
-          backdropShrink == other.backdropShrink &&
-          blurSigma == other.blurSigma &&
-          dispersion == other.dispersion &&
-          highlight == other.highlight &&
-          contourStrength == other.contourStrength &&
-          contourDirectionality == other.contourDirectionality &&
-          bevelShadowStrength == other.bevelShadowStrength &&
-          tintAmount == other.tintAmount;
-
-  @override
-  int get hashCode => Object.hash(
-        variant,
-        refractionHeight,
-        refractionAmount,
-        refractionFitsShape,
-        backdropShrink,
-        blurSigma,
-        dispersion,
-        highlight,
-        contourStrength,
-        contourDirectionality,
-        bevelShadowStrength,
-        tintAmount,
-      );
+  /// Neutral tint intensity, from clear to tinted.
+  final double tintAmount;
 }

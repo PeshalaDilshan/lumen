@@ -1,6 +1,6 @@
 # Lumen Glass Engine Architecture
 
-> Status: Active architecture contract. The ownership rules are implemented; runtime profiling and final release qualification remain open.
+> Status: Phase 1 architecture contract. This document defines the boundaries that subsequent refactoring must enforce. It is not a claim that every boundary has already been implemented.
 
 ## 1. Ownership
 
@@ -38,7 +38,7 @@ The vendored engine is an implementation detail. Upstream package names, types, 
 
 The following contracts are owned by `lumen_flutter` and are the stable integration boundary for rendering extensions:
 
-- `LumenMaterialDefinition`: renderer-neutral intent for a component surface, including optional typed `LumenMaterialExtensionData` that core preserves without interpreting.
+- `LumenMaterialDefinition`: renderer-neutral intent for a component surface.
 - `LumenSurfaceRenderer`: implementation that can render a material and build its surface.
 - `LumenRenderingCapabilities`: declared feature support.
 - `LumenRenderingContext`: runtime environment supplied for a render.
@@ -79,7 +79,7 @@ Application developers should configure glass using Lumen-owned names and types.
 
 Advanced capabilities may be exposed when they represent stable user-facing concepts. Internal render objects, shader programs, geometry links, pass objects, cache keys, and platform implementation classes remain private.
 
-The migration is staged. Lumen-owned settings, appearance, material metadata and composition wrappers are now the application-facing API. Vendored engine types remain behind the adapter.
+The migration is intentionally staged. Existing vendor-derived exports and wrapper signatures are transitional until equivalent Lumen-owned APIs are implemented. Do not remove them in an isolated cleanup commit before migrating call sites, examples, tests, and documentation.
 
 ## 6. Material resolution and fallback
 
@@ -90,7 +90,7 @@ Material resolution remains in core:
 3. If a renderer is configured and accepts the material in the current context, it renders the surface.
 4. Otherwise, core paints the renderer-neutral material fallback.
 
-Glass-specific presets convert into `LumenMaterialDefinition` and attach `LumenGlassMaterialData`. Core preserves this typed extension payload through component overrides and does not depend on glass-specific parameters.
+Glass-specific presets convert into `LumenMaterialDefinition`. They must not require the core theme to understand glass-specific parameters.
 
 Fallback behavior must be intentional and documented. A fallback may preserve tint, blur, clipping, borders and shadows where supported, but it must never claim to provide GPU geometry refraction or dispersion when those capabilities are unavailable.
 
@@ -106,27 +106,18 @@ Capabilities are a declaration of supported rendering features, not a guarantee 
 
 A capability should only be advertised when the implementation can actually provide it in the active environment. If support varies by device or backend, the capability result must reflect that environment.
 
-## 8. Apple-inspired appearance policy
+## 8. Migration sequence
 
-Lumen Glass implements an Apple-inspired visual language, not Apple's proprietary platform implementation. Its two public variants map to the vendored engine's fitted optical models:
-
-- **Regular** resolves its color model from the active Lumen theme brightness and is the general-purpose profile for navigation, controls and floating chrome.
-- **Clear** uses a stable clear color model and is reserved for media-rich contexts where the host provides a deliberate dimming treatment and sufficient foreground contrast.
-
-Never combine both variants in one shared layer. Avoid glass in the content layer and avoid independent overlapping glass surfaces. Use one layer for sibling controls sharing the same content plane. See the package README for examples and platform caveats.
-
-## 9. Migration sequence
-
-1. **Architecture contract — complete:** ownership, dependency direction and subsystem responsibilities are documented.
-2. **Engine boundary — complete:** direct engine integration is isolated behind the private adapter.
-3. **Lumen-owned material API — implemented:** Regular/Clear settings, appearances, typed material metadata and composition wrappers are in place.
-4. **Optical adaptation — foundation in place:** the adapter maps Lumen variants to the engine's fitted Regular/Clear color and optical models. Further visual tuning requires reference capture comparisons.
-5. **Capability and fallback correctness — implemented, validation pending:** capability reporting checks initialized GPU geometry resources; fallback behavior remains available when the GPU path is unavailable.
-6. **Release qualification — pending:** run format, analysis, tests, platform builds, visual/performance profiling, web fallback checks and package dry-run before publication.
+1. **Architecture contract (this phase):** document ownership, dependency direction, core contracts, subsystem responsibilities and public API policy.
+2. **Engine boundary:** place all direct vendor-engine imports behind one private Lumen adapter.
+3. **Lumen-owned API:** introduce Lumen settings, appearance, shape and composition types; migrate wrappers, examples and tests.
+4. **Subsystem adaptation:** progressively replace vendor assumptions in geometry, optics, lighting and compositing with Lumen-owned models.
+5. **Capability and fallback correctness:** verify actual backend support and ensure the non-GPU path remains reliable.
+6. **Stabilization:** tests, profiling, documentation, examples and license review before public API stabilization.
 
 Each step should preserve working behavior unless a deliberate behavior change is documented. Avoid combining large engine rewrites with API migrations.
 
-## 10. Non-goals
+## 9. Non-goals
 
 - Making `lumen_flutter` depend on glass or GPU-specific packages.
 - Requiring Material or Cupertino widgets.
@@ -135,7 +126,7 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - Claiming cross-platform feature parity where the underlying rendering backends differ.
 - Adding abstractions for hypothetical future renderers without a present use case.
 
-## 11. Implementation and release acceptance criteria
+## 10. Phase 1 acceptance criteria
 
 - [x] Ownership and dependency direction are explicit.
 - [x] Existing core rendering contracts are identified as the integration boundary.
@@ -143,12 +134,6 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Transitional vendor-facing API exposure is explicitly recorded rather than silently treated as final.
 - [x] Direct vendor imports are isolated behind a private adapter.
 - [x] Public wrappers no longer require vendor types.
-- [x] Runtime capability reporting reflects initialized Flutter GPU geometry resources rather than shader-filter availability alone.
-- [x] Regular and Clear variants map to separate fitted engine settings and color models.
-- [x] High-contrast and explicit reduced-transparency adaptations are available.
-- [ ] Full source-tree Dart formatting has been normalized; CI checks the example formatter while package analysis and tests are enforced.
-- [ ] Native iOS and Android visual/performance profiling is complete.
-- [x] Web fallback release build, static analysis and full package tests pass on Flutter 3.47.1.
-- [x] Both package publication archives pass `dart pub publish --dry-run`; the glass dry-run reports only the expected local monorepo dependency-override hint.
+- [ ] Runtime capability reporting reflects actual backend support.
 
-The remaining unchecked items are publication gates, not documentation tasks. Native visual/performance profiling still requires supported iOS and Android devices. The glass package should be published only after `lumen_flutter` is available at the dependency version declared by its pubspec; the current monorepo path override is development-only and excluded from the archive. Until native validation is complete, this package is a validated release candidate, not production-certified across platforms.
+The remaining unchecked capability item is implementation work for a later phase. The adapter boundary and Lumen-owned wrapper configuration are now implemented.

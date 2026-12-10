@@ -1,22 +1,15 @@
 import 'package:flutter/widgets.dart';
-import 'package:lumen_flutter/lumen_flutter.dart';
 
 import '../engine/lumen_glass_engine_adapter.dart';
-import '../materials/lumen_glass_accessibility.dart';
 import '../materials/lumen_glass_appearance.dart';
 import '../materials/lumen_glass_settings.dart';
-import 'lumen_glass_render_scope.dart';
 
 /// Shared rendering scope for sibling Lumen Glass surfaces.
-///
-/// A layer must use one optical variant. Put Regular and Clear surfaces in
-/// separate layers; sibling shapes then share one backdrop capture and profile.
 class LumenGlassLayer extends StatelessWidget {
   const LumenGlassLayer({
     required this.child,
     this.settings = const LumenGlassSettings(),
     this.appearance,
-    this.accessibility = const LumenGlassAccessibility(),
     this.forceFallback = false,
     this.useBackdropGroup = false,
     super.key,
@@ -25,7 +18,6 @@ class LumenGlassLayer extends StatelessWidget {
   final Widget child;
   final LumenGlassSettings settings;
   final LumenGlassAppearance? appearance;
-  final LumenGlassAccessibility accessibility;
 
   /// Forces the lightweight fallback renderer, useful for previews and tests.
   final bool forceFallback;
@@ -34,41 +26,13 @@ class LumenGlassLayer extends StatelessWidget {
   final bool useBackdropGroup;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = LumenTheme.maybeOf(context);
-    final brightness = appearance?.brightness ??
-        (theme == null
-            ? MediaQuery.maybeOf(context)?.platformBrightness ??
-                Brightness.light
-            : theme.isDark
-                ? Brightness.dark
-                : Brightness.light);
-    final highContrast = MediaQuery.maybeOf(context)?.highContrast ?? false;
-    final resolvedSettings = accessibility.resolve(
-      settings,
-      highContrast: highContrast,
-    );
-    final resolvedAppearance = (appearance ??
-            LumenGlassAppearance(variant: resolvedSettings.variant))
-        .copyWith(
-      variant: resolvedSettings.variant,
-      brightness: brightness,
-    );
-
-    return LumenGlassRenderScope(
-      settings: resolvedSettings,
-      requestedVariant: settings.variant,
-      brightness: brightness,
-      child: LumenGlassEngineAdapter.buildLayer(
-        settings: resolvedSettings,
-        appearance: resolvedAppearance,
-        brightness: brightness,
+  Widget build(BuildContext context) => LumenGlassEngineAdapter.buildLayer(
+        settings: settings,
+        appearance: appearance,
         forceFallback: forceFallback,
         useBackdropGroup: useBackdropGroup,
         child: child,
-      ),
-    );
-  }
+      );
 }
 
 /// Merges nearby glass silhouettes into one continuous surface.

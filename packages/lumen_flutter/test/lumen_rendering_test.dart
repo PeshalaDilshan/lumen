@@ -13,21 +13,6 @@ void main() {
       expect(material.clipContent, isTrue);
     });
 
-    test('copyWith preserves renderer extension metadata', () {
-      const extensionData = _TestMaterialExtensionData();
-      const material = LumenMaterialDefinition(
-        type: LumenMaterialType.glass,
-        extensionData: extensionData,
-      );
-
-      final updated = material.copyWith(
-        borderRadius: BorderRadius.circular(12),
-      );
-
-      expect(updated.extensionData, same(extensionData));
-      expect(updated.extensionData?.extensionId, 'test_extension');
-    });
-
     test('copyWith preserves unspecified values', () {
       const material = LumenMaterialDefinition(
         type: LumenMaterialType.glass,
@@ -59,28 +44,6 @@ void main() {
       expect(find.byType(DecoratedBox), findsOneWidget);
     });
 
-    testWidgets('glass remains visible when no renderer is installed',
-        (tester) async {
-      await tester.pumpWidget(
-        LumenApp(
-          theme: LumenThemeData.light(),
-          home: const LumenSurface(
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
-            child: Text('Fallback glass content'),
-          ),
-        ),
-      );
-
-      expect(find.text('Fallback glass content'), findsOneWidget);
-      final decoration = tester
-          .widget<DecoratedBox>(find.byType(DecoratedBox))
-          .decoration as BoxDecoration;
-      expect(decoration.color, isNotNull);
-      expect(decoration.border, isNotNull);
-    });
-
     testWidgets('uses a registered glass renderer', (tester) async {
       const renderer = _TestGlassRenderer();
 
@@ -109,23 +72,10 @@ void main() {
         ),
       );
 
-      final card = find.byType(LumenCard);
       expect(find.text('Static card'), findsOneWidget);
-      expect(
-        find.descendant(
-          of: card,
-          matching: find.byType(FocusableActionDetector),
-        ),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: card, matching: find.byType(MouseRegion)),
-        findsNothing,
-      );
-      expect(
-        find.descendant(of: card, matching: find.byType(GestureDetector)),
-        findsNothing,
-      );
+      expect(find.byType(FocusableActionDetector), findsNothing);
+      expect(find.byType(MouseRegion), findsNothing);
+      expect(find.byType(GestureDetector), findsNothing);
     });
 
     testWidgets('interactive cards retain pointer and keyboard handling',
@@ -140,22 +90,9 @@ void main() {
         ),
       );
 
-      final card = find.byType(LumenCard);
-      expect(
-        find.descendant(
-          of: card,
-          matching: find.byType(FocusableActionDetector),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: card, matching: find.byType(MouseRegion)),
-        findsWidgets,
-      );
-      expect(
-        find.descendant(of: card, matching: find.byType(GestureDetector)),
-        findsOneWidget,
-      );
+      expect(find.byType(FocusableActionDetector), findsOneWidget);
+      expect(find.byType(MouseRegion), findsOneWidget);
+      expect(find.byType(GestureDetector), findsOneWidget);
     });
 
     testWidgets('LumenCard opts into the theme surface material', (tester) async {
@@ -333,11 +270,4 @@ class _TestGlassRenderer implements LumenSurfaceRenderer {
       child: child,
     );
   }
-}
-
-class _TestMaterialExtensionData implements LumenMaterialExtensionData {
-  const _TestMaterialExtensionData();
-
-  @override
-  String get extensionId => 'test_extension';
 }

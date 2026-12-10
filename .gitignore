@@ -3,9 +3,6 @@
 .packages
 .pub/
 build/
-!packages/lumen_glass/build/
-!packages/lumen_glass/build/shaderbundles/
-!packages/lumen_glass/build/shaderbundles/.gitkeep
 .flutter-plugins
 .flutter-plugins-dependencies
 coverage/

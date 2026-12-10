@@ -32,8 +32,8 @@ abstract final class LumenGlassEngineAdapter {
     required bool clipContent,
   }) {
     return engine.LiquidGlass.auto(
-      shape: engine.LiquidRoundedRectangle(
-        borderRadius: borderRadius.topLeft.x,
+      shape: engine.LiquidRoundedSuperellipse(
+        borderRadius: _uniformCornerRadius(borderRadius),
       ),
       settings: _toEngineSettings(settings, brightness),
       appearance: _toEngineAppearance(appearance, brightness),
@@ -85,6 +85,28 @@ abstract final class LumenGlassEngineAdapter {
   }
 
   static Future<void> precache() => engine.LiquidGlass.precache();
+
+  /// The GPU geometry model uses Apple's continuous uniform superellipse.
+  /// Fail loudly in debug when callers request a shape the renderer cannot
+  /// represent instead of silently dropping three corner radii.
+  static double _uniformCornerRadius(BorderRadius radius) {
+    final values = <double>[
+      radius.topLeft.x,
+      radius.topLeft.y,
+      radius.topRight.x,
+      radius.topRight.y,
+      radius.bottomLeft.x,
+      radius.bottomLeft.y,
+      radius.bottomRight.x,
+      radius.bottomRight.y,
+    ];
+    assert(
+      values.every((value) => (value - values.first).abs() < 0.001),
+      'Lumen Glass currently supports uniform circular corner radii. '
+      'Use BorderRadius.circular(...) for continuous superellipse geometry.',
+    );
+    return values.first;
+  }
 
   static engine.LiquidGlassSettings _toEngineSettings(
     LumenGlassSettings settings,

@@ -57,6 +57,7 @@ class LumenTable extends StatelessWidget {
     this.showFirstLastPageButtons = false,
     super.key,
   })  : assert(columns.length > 0),
+        assert(rows.every((row) => row.length == columns.length)),
         assert(sortColumnIndex == null ||
             (sortColumnIndex >= 0 && sortColumnIndex < columns.length)),
         assert((selectedRows == null) == (onSelectionChanged == null)),
@@ -130,10 +131,6 @@ class LumenTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    assert(
-      rows.every((row) => row.length == columns.length),
-      'Every row must contain one cell for each column.',
-    );
     final theme = LumenTheme.of(context);
     final visibleIndexes = _visibleRowIndexes;
     final selected = selectedRows ?? const <int>{};

@@ -97,6 +97,54 @@ void main() {
       expect(appearance.brightness, Brightness.dark);
       expect(appearance.tint, const Color(0x44FFFFFF));
       expect(appearance.visibility, 0.65);
+      expect(
+        appearance,
+        const LumenGlassAppearance(
+          variant: LumenGlassVariant.regular,
+          brightness: Brightness.dark,
+          tint: Color(0x44FFFFFF),
+          visibility: 0.65,
+        ),
+      );
+    });
+  });
+
+  group('LumenGlassDimming', () {
+    testWidgets('defaults to a 35 percent black veil and ignores input',
+        (tester) async {
+      await tester.pumpWidget(
+        const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [LumenGlassDimming()],
+          ),
+        ),
+      );
+
+      expect(
+        tester.widget<ColoredBox>(find.byType(ColoredBox)).color,
+        const Color(0x59000000),
+      );
+      expect(find.byType(IgnorePointer), findsOneWidget);
+      expect(find.byType(ExcludeSemantics), findsOneWidget);
+    });
+
+    testWidgets('supports custom dimming strength', (tester) async {
+      await tester.pumpWidget(
+        const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [LumenGlassDimming(opacity: 0.2)],
+          ),
+        ),
+      );
+
+      expect(
+        tester.widget<ColoredBox>(find.byType(ColoredBox)).color,
+        const Color(0x33000000),
+      );
     });
   });
 

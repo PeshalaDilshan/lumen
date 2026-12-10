@@ -324,7 +324,7 @@ class _ClipEntry {
 class NativeClipLayer extends ContainerLayer {
   Object? _geometry;
   Object? get geometry => _geometry;
-  set geometry(Object? value) {
+  set geometry(Object value) {
     if (value is! Path && _geometry == value) return;
     _geometry = value;
     markNeedsAddToScene();

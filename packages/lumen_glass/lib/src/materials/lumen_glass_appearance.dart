@@ -47,4 +47,16 @@ final class LumenGlassAppearance {
       visibility: visibility ?? this.visibility,
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LumenGlassAppearance &&
+          variant == other.variant &&
+          brightness == other.brightness &&
+          tint == other.tint &&
+          visibility == other.visibility;
+
+  @override
+  int get hashCode => Object.hash(variant, brightness, tint, visibility);
 }

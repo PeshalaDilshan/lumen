@@ -1,25 +1,24 @@
 import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
+import 'compositing/lumen_glass_compositing.dart';
 import 'engine/lumen_glass_engine_adapter.dart';
-import 'layers/lumen_glass_render_scope.dart';
-import 'materials/lumen_glass_accessibility.dart';
+import 'lighting/lumen_glass_lighting.dart';
 import 'materials/lumen_glass_appearance.dart';
-import 'materials/lumen_glass_material.dart';
 import 'materials/lumen_glass_settings.dart';
+import 'refraction/lumen_glass_refraction.dart';
 
 /// Lumen surface renderer backed by the optional Lumen Glass engine.
 class LumenGlassRenderer implements LumenSurfaceRenderer {
   const LumenGlassRenderer({
-    this.settings = const LumenGlassSettings(),
-    this.accessibility = const LumenGlassAccessibility(),
+    this.lighting = const LumenGlassLighting(),
+    this.refraction = const LumenGlassRefraction(),
+    this.compositing = const LumenGlassCompositing(),
   });
 
-  /// Base optical profile used when a surface is not inside a shared layer.
-  final LumenGlassSettings settings;
-
-  /// Accessibility adaptations applied to standalone glass surfaces.
-  final LumenGlassAccessibility accessibility;
+  final LumenGlassLighting lighting;
+  final LumenGlassRefraction refraction;
+  final LumenGlassCompositing compositing;
 
   @override
   String get id => 'lumen_glass';
@@ -29,17 +28,11 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     final features = <LumenRenderingFeature>{
       LumenRenderingFeature.backdropBlur,
       LumenRenderingFeature.lighting,
+      LumenRenderingFeature.shaders,
     };
-
-    // Full geometric refraction is only reported after the Flutter GPU
-    // geometry bundle has actually initialized on a supported backend.
-    if (settings.refractionAmount != 0 &&
-        LumenGlassEngineAdapter.supportsNativeRefraction) {
-      features
-        ..add(LumenRenderingFeature.shaders)
-        ..add(LumenRenderingFeature.refraction);
+    if (refraction.isEnabled) {
+      features.add(LumenRenderingFeature.refraction);
     }
-
     return LumenRenderingCapabilities(features: features);
   }
 
@@ -56,43 +49,20 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     required LumenRenderingContext renderingContext,
     required Widget child,
   }) {
-    final materialData = material.extensionData;
-    final requestedVariant = materialData is LumenGlassMaterialData
-        ? materialData.variant
-        : settings.variant;
-    final layerScope = LumenGlassRenderScope.maybeOf(context);
-
-    assert(
-      layerScope == null ||
-          layerScope.requestedVariant == requestedVariant,
-      'A LumenGlassLayer uses one glass variant. Keep Regular and Clear '
-      'surfaces in separate layers.',
-    );
-
-    final effectiveSettings = layerScope?.settings ??
-        accessibility.resolve(
-          settings.copyWith(
-            variant: requestedVariant,
-            blurSigma: material.blurSigma ?? settings.blurSigma,
-          ),
-          highContrast: renderingContext.highContrast,
-        );
-    final brightness = layerScope?.brightness ?? renderingContext.brightness;
     final radius = material.borderRadius ?? BorderRadius.zero;
-    final appearance = LumenGlassAppearance(
-      variant: effectiveSettings.variant,
-      brightness: brightness,
-      tint: material.color == null
-          ? const Color(0x00FFFFFF)
-          : material.color!.withValues(alpha: material.opacity),
-    );
+    final tint = material.color ??
+        (renderingContext.isDark
+            ? const Color(0xFF20232B)
+            : const Color(0xFFF7F8FC));
+    final shadows =
+        material.shadows.isEmpty ? lighting.createShadows() : material.shadows;
 
     Widget content = child;
-    if (material.border != null) {
+    if (material.border != null || lighting.highlightOpacity > 0) {
       content = DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: radius,
-          border: material.border,
+          border: material.border ?? lighting.createHighlightBorder(),
         ),
         child: content,
       );
@@ -100,10 +70,22 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
 
     return LumenGlassEngineAdapter.buildSurface(
       borderRadius: radius,
-      settings: effectiveSettings,
-      appearance: appearance,
-      brightness: brightness,
-      shadows: material.shadows,
+      settings: LumenGlassSettings(
+        blurSigma: material.blurSigma ?? 18,
+        refractionHeight: 20 + (refraction.opticalDepth * 20),
+        refractionAmount: refraction.isEnabled
+            ? 60 * (refraction.strength / 0.018)
+            : 0,
+        dispersion: refraction.chromaticAberration * 1000,
+        highlight: lighting.highlightOpacity,
+        contourStrength: lighting.highlightOpacity,
+        contourDirectionality: 0.77,
+        bevelShadowStrength: lighting.shadowOpacity,
+      ),
+      appearance: LumenGlassAppearance(
+        tint: tint.withOpacity(material.opacity),
+      ),
+      shadows: shadows,
       clipContent: material.clipContent,
       child: content,
     );

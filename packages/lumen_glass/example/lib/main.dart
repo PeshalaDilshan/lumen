@@ -136,12 +136,7 @@ class LumenGlassShowcase extends StatelessWidget {
                         ),
                       ),
                     ),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
-                        color: const Color(0x55000000),
-                      ),
-                    ),
+                    const LumenGlassDimming(),
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(

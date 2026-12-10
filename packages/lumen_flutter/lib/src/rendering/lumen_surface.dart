@@ -41,24 +41,6 @@ class LumenSurface extends StatelessWidget {
       }
     }
 
-    // A glass material must remain legible when its optional renderer is
-    // absent. Use a stable, mostly opaque core surface rather than silently
-    // rendering a transparent box.
-    final isGlass = material.type == LumenMaterialType.glass;
-    final fallbackColor = material.color ??
-        (isGlass
-            ? theme?.colors.surface ?? const Color(0xFFF7F8FC)
-            : null);
-    final fallbackOpacity = isGlass && material.opacity < 0.72
-        ? 0.94
-        : material.opacity;
-    final fallbackBorder = material.border ??
-        (isGlass
-            ? Border.all(
-                color: theme?.colors.border ?? const Color(0x44909090),
-              )
-            : null);
-
     Widget content = child;
     if (material.clipContent && material.borderRadius != null) {
       content = ClipRRect(
@@ -69,11 +51,11 @@ class LumenSurface extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: fallbackColor == null
+        color: material.color == null
             ? null
-            : fallbackColor.withOpacity(fallbackOpacity),
+            : material.color!.withOpacity(material.opacity),
         borderRadius: material.borderRadius,
-        border: fallbackBorder,
+        border: material.border,
         boxShadow: material.shadows,
       ),
       child: content,
