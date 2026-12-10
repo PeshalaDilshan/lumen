@@ -82,6 +82,22 @@ void main() {
       expect(settings.blurSigma, 4);
       expect(settings.refractionAmount, 0);
     });
+
+    test('can restore variant defaults after applying optical overrides', () {
+      const settings = LumenGlassSettings(
+        variant: LumenGlassVariant.clear,
+        blurSigma: 4,
+        refractionAmount: 0,
+        tintAmount: 0.5,
+      );
+
+      final updated = settings.copyWith(clearOpticalOverrides: true);
+
+      expect(updated.variant, LumenGlassVariant.clear);
+      expect(updated.blurSigma, isNull);
+      expect(updated.refractionAmount, isNull);
+      expect(updated.tintAmount, isNull);
+    });
   });
 
   group('LumenGlassAppearance', () {
@@ -106,6 +122,8 @@ void main() {
           visibility: 0.65,
         ),
       );
+
+      expect(appearance.copyWith(clearBrightness: true).brightness, isNull);
     });
   });
 
