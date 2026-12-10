@@ -584,7 +584,7 @@ flutter test
 
 ## Package requirements and validation
 
-The package declares Dart `>=3.4.0 <4.0.0` and Flutter `>=3.22.0`. It has no mandatory runtime dependencies beyond Flutter. The repository workflow uses Flutter 3.47.1 for automated package validation.
+The package declares Dart `>=3.4.0 <4.0.0` and Flutter `>=3.47.0`. It has no mandatory runtime dependencies beyond Flutter. CI validates it with Flutter 3.47.1 on the stable channel.
 
 ## Publishing
 
