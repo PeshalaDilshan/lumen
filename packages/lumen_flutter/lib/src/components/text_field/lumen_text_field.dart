@@ -141,87 +141,93 @@ class _LumenTextFieldState extends State<LumenTextField> {
           ),
           SizedBox(height: theme.spacing.xs),
         ],
-        AnimatedContainer(
-          duration: theme.effectiveMotionDuration,
-          curve: theme.motion.standard,
-          padding: widget.showDecoration
-              ? EdgeInsets.symmetric(
-                  horizontal: theme.spacing.md,
-                  vertical: theme.spacing.sm,
-                )
-              : EdgeInsets.zero,
-          decoration: widget.showDecoration
-              ? BoxDecoration(
-                  color: widget.enabled ? colors.surface : colors.muted,
-                  borderRadius: BorderRadius.circular(theme.radius.md),
-                  border: Border.all(
-                    color: borderColor,
-                    width: _focused ? 1.5 : 1,
-                  ),
-                )
+        Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: widget.enabled
+              ? (_) => _focusNode.requestFocus()
               : null,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              if (widget.prefix != null) ...[
-                widget.prefix!,
-                SizedBox(width: theme.spacing.sm),
-              ],
-              Expanded(
-                child: Stack(
-                  alignment: AlignmentDirectional.centerStart,
-                  children: [
-                    Semantics(
-                      label: widget.label,
-                      hint: semanticHint,
-                      enabled: widget.enabled,
-                      readOnly: widget.readOnly,
-                      obscured: widget.obscureText,
-                      child: EditableText(
-                        controller: _controller,
-                        focusNode: _focusNode,
-                        style: theme.typography.body.copyWith(
-                          color: widget.enabled
-                              ? colors.foreground
-                              : colors.mutedForeground,
-                        ),
-                        cursorColor: colors.focus,
-                        backgroundCursorColor: colors.mutedForeground,
-                        selectionColor: colors.focus.withOpacity(0.25),
-                        keyboardType: widget.keyboardType,
-                        textInputAction: widget.textInputAction,
-                        obscureText: widget.obscureText,
-                        readOnly: widget.readOnly || !widget.enabled,
-                        autofocus: widget.autofocus,
-                        minLines: widget.minLines,
-                        maxLines: widget.maxLines,
-                        onChanged: widget.onChanged,
-                        onSubmitted: widget.onSubmitted,
-                        enableInteractiveSelection: widget.enabled,
-                        textCapitalization: TextCapitalization.none,
-                      ),
+          child: AnimatedContainer(
+            duration: theme.effectiveMotionDuration,
+            curve: theme.motion.standard,
+            padding: widget.showDecoration
+                ? EdgeInsets.symmetric(
+                    horizontal: theme.spacing.md,
+                    vertical: theme.spacing.sm,
+                  )
+                : EdgeInsets.zero,
+            decoration: widget.showDecoration
+                ? BoxDecoration(
+                    color: widget.enabled ? colors.surface : colors.muted,
+                    borderRadius: BorderRadius.circular(theme.radius.md),
+                    border: Border.all(
+                      color: borderColor,
+                      width: _focused ? 1.5 : 1,
                     ),
-                    if (widget.placeholder != null)
-                      ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: _controller,
-                        builder: (context, value, child) => value.text.isEmpty
-                            ? IgnorePointer(child: child)
-                            : const SizedBox.shrink(),
-                        child: Text(
-                          widget.placeholder!,
+                  )
+                : null,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (widget.prefix != null) ...[
+                  widget.prefix!,
+                  SizedBox(width: theme.spacing.sm),
+                ],
+                Expanded(
+                  child: Stack(
+                    alignment: AlignmentDirectional.centerStart,
+                    children: [
+                      Semantics(
+                        label: widget.label,
+                        hint: semanticHint,
+                        enabled: widget.enabled,
+                        readOnly: widget.readOnly,
+                        obscured: widget.obscureText,
+                        child: EditableText(
+                          controller: _controller,
+                          focusNode: _focusNode,
                           style: theme.typography.body.copyWith(
-                            color: colors.mutedForeground,
+                            color: widget.enabled
+                                ? colors.foreground
+                                : colors.mutedForeground,
+                          ),
+                          cursorColor: colors.focus,
+                          backgroundCursorColor: colors.mutedForeground,
+                          selectionColor: colors.focus.withOpacity(0.25),
+                          keyboardType: widget.keyboardType,
+                          textInputAction: widget.textInputAction,
+                          obscureText: widget.obscureText,
+                          readOnly: widget.readOnly || !widget.enabled,
+                          autofocus: widget.autofocus,
+                          minLines: widget.minLines,
+                          maxLines: widget.maxLines,
+                          onChanged: widget.onChanged,
+                          onSubmitted: widget.onSubmitted,
+                          enableInteractiveSelection: widget.enabled,
+                          textCapitalization: TextCapitalization.none,
+                        ),
+                      ),
+                      if (widget.placeholder != null)
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _controller,
+                          builder: (context, value, child) => value.text.isEmpty
+                              ? IgnorePointer(child: child)
+                              : const SizedBox.shrink(),
+                          child: Text(
+                            widget.placeholder!,
+                            style: theme.typography.body.copyWith(
+                              color: colors.mutedForeground,
+                            ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              if (widget.suffix != null) ...[
-                SizedBox(width: theme.spacing.sm),
-                widget.suffix!,
+                if (widget.suffix != null) ...[
+                  SizedBox(width: theme.spacing.sm),
+                  widget.suffix!,
+                ],
               ],
-            ],
+            ),
           ),
         ),
         if (semanticHint != null) ...[
