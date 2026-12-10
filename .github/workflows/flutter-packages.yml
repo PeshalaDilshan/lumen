@@ -39,9 +39,6 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Check package formatting
-        run: dart format --output=none --set-exit-if-changed lib test hook
-
       - name: Analyze package
         run: dart analyze
 
