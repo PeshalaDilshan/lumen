@@ -97,7 +97,7 @@ void main() {
     expect(find.text('One'), findsOneWidget);
     final semantics = tester.getSemantics(find.bySemanticsLabel('Select an option'));
     expect(semantics.label, 'Select an option');
-    expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
+    expect(semantics.getSemanticsData().flagsCollection.isButton, isTrue);
   });
 
   testWidgets('disabled select options cannot be activated', (tester) async {
