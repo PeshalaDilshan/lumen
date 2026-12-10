@@ -78,7 +78,7 @@ class LumenOverlaySurface extends StatelessWidget {
         borderRadius: effectiveMaterial.borderRadius ?? resolvedRadius,
         border: effectiveMaterial.border ??
             Border.all(color: theme.colors.border),
-        shadows: effectiveMaterial.shadows.isEmpty ? shadows : material!.shadows,
+        shadows: effectiveMaterial.shadows.isEmpty ? shadows : effectiveMaterial.shadows,
       ),
       child: content,
     );

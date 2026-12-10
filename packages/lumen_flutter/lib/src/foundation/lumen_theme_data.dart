@@ -80,12 +80,14 @@ class LumenThemeData {
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
     LumenSurfaceRenderer? surfaceRenderer,
+    LumenMaterialDefinition? surfaceMaterial,
   }) {
     return LumenThemeData.fromStyle(
       style: style,
       brightness: LumenBrightness.dark,
       colors: colors,
       surfaceRenderer: surfaceRenderer,
+      surfaceMaterial: surfaceMaterial,
     );
   }
 
