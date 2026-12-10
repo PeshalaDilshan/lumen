@@ -149,6 +149,7 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Clear-glass dimming helper follows Apple's bright-background guidance.
 - [x] GPU surfaces use continuous superellipse geometry for uniform corner radii.
 - [x] Vendored engine remains the single glass rendering pipeline; unused parallel shader utilities were removed.
+- [x] Touch-responsive stretch is opt-in and respects Lumen/platform reduced-motion settings.
 - [ ] Full source-tree Dart formatting has been normalized; CI checks the example formatter while package analysis and tests are enforced.
 - [ ] Native iOS and Android visual/performance profiling is complete.
 - [x] Web fallback release build, static analysis and full package tests pass on Flutter 3.47.1.

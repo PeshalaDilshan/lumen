@@ -60,6 +60,20 @@ abstract final class LumenGlassEngineAdapter {
     );
   }
 
+  static Widget buildInteraction({
+    required Widget child,
+    required double interactionScale,
+    required double stretch,
+    required double resistance,
+  }) {
+    return engine.LiquidStretch(
+      interactionScale: interactionScale,
+      stretch: stretch,
+      resistance: resistance,
+      child: child,
+    );
+  }
+
   static Widget buildBlendGroup({
     required Widget child,
     required double blend,

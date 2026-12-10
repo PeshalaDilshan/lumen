@@ -94,10 +94,12 @@ class LumenGlassShowcase extends StatelessWidget {
                 ),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: LumenButton(
-                    onPressed: () {},
-                    material: LumenGlassMaterial.tinted.toDefinition(),
-                    child: const Text('Primary action'),
+                  child: LumenGlassInteraction(
+                    child: LumenButton(
+                      onPressed: () {},
+                      material: LumenGlassMaterial.tinted.toDefinition(),
+                      child: const Text('Primary action'),
+                    ),
                   ),
                 ),
               ),

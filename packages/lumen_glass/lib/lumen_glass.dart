@@ -2,6 +2,7 @@
 library;
 
 export 'src/layers/lumen_glass_dimming.dart';
+export 'src/layers/lumen_glass_interaction.dart';
 export 'src/layers/lumen_glass_layer.dart';
 export 'src/materials/lumen_glass_accessibility.dart';
 export 'src/materials/lumen_glass_appearance.dart';

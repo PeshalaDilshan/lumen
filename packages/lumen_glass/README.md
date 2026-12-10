@@ -28,6 +28,8 @@ and [Materials guidance](https://developer.apple.com/design/human-interface-guid
 - Avoid stacking separate glass surfaces. Use a shared layer for sibling
   controls that occupy the same visual plane.
 - Apply tint selectively to primary actions rather than tinting every control.
+- Use restrained touch-responsive motion only on interactive glass controls;
+  static glass should not track pointer movement.
 
 These are design recommendations, not platform-specific behavior guarantees.
 The exact result varies with the rendering backend and device.
@@ -65,7 +67,9 @@ LumenGlassLayer(
 ```
 
 Use `LumenGlassMaterial.tinted` sparingly for a primary action that needs
-emphasis. Use `LumenGlassMaterial.frosted` for a more diffused Regular surface.
+emphasis. Use `LumenGlassMaterial.frosted` for a more diffused Regular surface. Wrap
+interactive glass controls in `LumenGlassInteraction` for subtle touch-driven
+stretch; it automatically disables when reduced motion is requested.
 Custom materials can set tint, blur, radius, border, clipping and shadows.
 The GPU geometry model uses continuous superellipse corners; use uniform
 circular radii such as `BorderRadius.circular(24)` for predictable geometry.
