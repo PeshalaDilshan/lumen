@@ -343,6 +343,18 @@ If changing workflow boundaries or triggers, update this file and repository doc
 
 ## 14. Git and change management
 
+### Commit discipline
+
+- Do not create a commit for every small edit, file change, or intermediate step. Accumulate related work and commit it as one coherent, reviewable unit.
+- Prefer fewer, meaningful commits that represent completed logical milestones (for example, one component or feature with its implementation, tests, and documentation) over a long sequence of tiny commits.
+- Keep each commit focused on one logical concern. Do not combine unrelated features, fixes, refactors, or formatting churn merely to reduce the commit count.
+- Do not create oversized "everything" commits. A commit should be large enough to capture a complete meaningful change, but small enough that its intent, behavior, and risk can be reviewed.
+- Before committing, review the staged diff, ensure the change is internally consistent, and include relevant tests and documentation in the same commit when they belong to that change.
+- Use clear conventional commit messages that describe the logical outcome, not the individual editing steps.
+- Create commits at natural checkpoints, such as when a feature is complete and validated, a bug fix is verified, or a distinct phase is ready for review. Do not commit temporary, broken, or half-finished states just to save progress; preserve unfinished work in the working tree unless the user explicitly requests checkpoint commits.
+- Never rewrite or squash published history unless explicitly requested.
+
+
 - `beta` is the sole development branch. All development work, fixes, refactors, experiments, and routine updates must be made directly on `beta`.
 - Do not create new branches for development, and do not create feature, fix, chore, or release branches. Do not switch to or continue work on another development branch; return to `beta` before making changes.
 - Keep `main` as the stable branch. Do not commit directly to `main` unless explicitly instructed.
