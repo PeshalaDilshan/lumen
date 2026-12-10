@@ -26,6 +26,10 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
   DateTime? _selectedDate = DateTime.now();
   int _page = 3;
   double _splitRatio = 0.32;
+  int? _tableSortColumn;
+  bool _tableSortAscending = true;
+  Set<int> _selectedTableRows = <int>{};
+  int _tablePage = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -385,12 +389,13 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 description: 'Structured content with optional row interactions.',
                                 child: LumenTable(
                                   columns: const [
-                                    LumenTableColumn(label: Text('Component')),
-                                    LumenTableColumn(label: Text('Status')),
+                                    LumenTableColumn(label: Text('Component'), sortable: true),
+                                    LumenTableColumn(label: Text('Status'), sortable: true),
                                     LumenTableColumn(
                                       label: Text('Version'),
                                       numeric: true,
                                       width: 100,
+                                      sortable: true,
                                     ),
                                   ],
                                   rows: const [
@@ -418,11 +423,33 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       ),
                                       Text('0.1'),
                                     ],
+                                    [
+                                      Text('Menubar'),
+                                      LumenBadge(
+                                        variant: LumenBadgeVariant.primary,
+                                        child: Text('Available'),
+                                      ),
+                                      Text('0.1'),
+                                    ],
                                   ],
+                                  sortColumnIndex: _tableSortColumn,
+                                  sortAscending: _tableSortAscending,
+                                  onSort: (sort) {
+                                    setState(() {
+                                      _tableSortColumn = sort.columnIndex;
+                                      _tableSortAscending = sort.ascending;
+                                    });
+                                  },
+                                  selectedRows: _selectedTableRows,
+                                  onSelectionChanged: (value) =>
+                                      setState(() => _selectedTableRows = value),
+                                  page: _tablePage,
+                                  rowsPerPage: 3,
+                                  onPageChanged: (value) =>
+                                      setState(() => _tablePage = value),
                                   alternatingRows: true,
                                   onRowTap: (index) {},
                                 ),
-                              ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
                                 title: 'Resizable panels',

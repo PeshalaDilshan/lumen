@@ -482,18 +482,32 @@ The calendar supports date bounds, configurable first weekday, a custom `isDateE
 ```dart
 LumenTable(
   columns: const [
-    LumenTableColumn(label: Text('Name')),
-    LumenTableColumn(label: Text('Amount'), numeric: true),
+    LumenTableColumn(label: Text('Name'), sortable: true),
+    LumenTableColumn(
+      label: Text('Amount'),
+      numeric: true,
+      sortable: true,
+    ),
   ],
-  rows: const [
-    [Text('Example'), Text('\$24.00')],
-  ],
-  alternatingRows: true,
-  onRowTap: (index) {},
+  rows: rows,
+  sortColumnIndex: sortColumnIndex,
+  sortAscending: sortAscending,
+  onSort: (sort) {
+    setState(() {
+      sortColumnIndex = sort.columnIndex;
+      sortAscending = sort.ascending;
+      // Reorder your source data using your own data model.
+    });
+  },
+  selectedRows: selectedRows,
+  onSelectionChanged: (value) => setState(() => selectedRows = value),
+  page: page,
+  rowsPerPage: 10,
+  onPageChanged: (value) => setState(() => page = value),
 )
 ```
 
-Interactive rows support pointer, keyboard, and semantic activation, visible focus feedback, and a minimum 44-logical-pixel height. Each row must provide one cell per column. Columns can use fixed widths and custom alignment. Place the table inside a horizontally scrollable parent when its combined column widths may exceed the available viewport.
+Sorting is controlled: mark sortable columns and handle `onSort` by reordering your source data, then update the sort indicator state. Selection is also controlled and uses indexes from the complete `rows` list, even when pagination is active. Pagination slices the supplied rows locally and reports page changes; it does not fetch data. Interactive rows retain keyboard activation and visible focus. Each row must provide one cell per column. Fixed-width and flexible columns are supported; the table scrolls horizontally when its minimum content width exceeds its constraints.
 
 ## Accessibility and input
 

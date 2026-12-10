@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Extend `LumenTable` with controlled sorting, row selection, select-page behavior, responsive horizontal overflow, and local pagination.
+
 - Add `LumenScrollArea` with themed scrollbars, vertical and horizontal finite-content scrolling, and configurable thumb visibility.
 
 - Add `LumenMenubar` with top-level menu switching, keyboard navigation, focus restoration, and composable command items.
