@@ -134,9 +134,10 @@ a legible translucent/frosted treatment but does not claim geometric refraction
 or dispersion. `LumenGlassRenderer.capabilities` reports full refraction only
 after the geometry bundle is ready.
 
-Flutter 3.47 or newer is required. Verify the native GPU path on supported
-iOS and Android devices, and verify fallback behavior on web and devices where
-Flutter GPU is unavailable. See Flutter's
+Flutter 3.47 or newer is required. The package analysis, tests, archive dry-run
+and web fallback example build are exercised in CI on Flutter 3.47.1. Verify the
+native GPU path on supported iOS and Android devices, and verify fallback
+behavior on devices where Flutter GPU is unavailable. See Flutter's
 [Impeller documentation](https://docs.flutter.dev/perf/impeller) for backend
 availability and platform differences.
 

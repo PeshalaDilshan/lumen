@@ -46,7 +46,6 @@ jobs:
         run: flutter test
 
       - name: Validate publish archive
-        if: matrix.package == 'lumen_glass'
         run: dart pub publish --dry-run
 
   validate-glass-example:

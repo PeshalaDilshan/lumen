@@ -146,9 +146,9 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Runtime capability reporting reflects initialized Flutter GPU geometry resources rather than shader-filter availability alone.
 - [x] Regular and Clear variants map to separate fitted engine settings and color models.
 - [x] High-contrast and explicit reduced-transparency adaptations are available.
-- [ ] Flutter formatting, static analysis and the complete test suite pass on Flutter 3.47+.
+- [ ] Full source-tree Dart formatting has been normalized; CI checks the example formatter while package analysis and tests are enforced.
 - [ ] Native iOS and Android visual/performance profiling is complete.
-- [ ] Web and non-GPU fallback testing is complete.
-- [ ] Package dry-run and pub.dev publication metadata review are complete.
+- [x] Web fallback release build, static analysis and full package tests pass on Flutter 3.47.1.
+- [x] Both package publication archives pass `dart pub publish --dry-run`; the glass dry-run reports only the expected local monorepo dependency-override hint.
 
-The unchecked items are publication gates, not documentation tasks. They require a Flutter 3.47+ toolchain, CI execution, supported iOS/Android targets and package archive validation. Until those gates pass, this package should be considered a release candidate in active validation, not production-certified.
+The remaining unchecked items are publication gates, not documentation tasks. Native visual/performance profiling still requires supported iOS and Android devices. The glass package should be published only after `lumen_flutter` is available at the dependency version declared by its pubspec; the current monorepo path override is development-only and excluded from the archive. Until native validation is complete, this package is a validated release candidate, not production-certified across platforms.
