@@ -33,6 +33,10 @@ class LumenRenderingContext {
   final double devicePixelRatio;
   final bool reduceMotion;
   final bool highContrast;
+
+  /// Measured size when both parent constraint axes are bounded.
+  ///
+  /// Unbounded surfaces receive null and should size themselves from layout.
   final Size? surfaceSize;
 
   bool get isDark => brightness == Brightness.dark;
