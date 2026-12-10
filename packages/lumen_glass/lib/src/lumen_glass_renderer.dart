@@ -29,9 +29,8 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
       LumenRenderingFeature.shaders,
     };
     if (refraction.isEnabled) features.add(LumenRenderingFeature.refraction);
-    if (compositing.backdropBlendMode != BlendMode.srcOver) {
-      features.add(LumenRenderingFeature.advancedCompositing);
-    }
+    // The upstream geometry renderer currently owns its blend pipeline and
+    // does not expose arbitrary BackdropFilter blend-mode overrides.
     return LumenRenderingCapabilities(features: features);
   }
 
