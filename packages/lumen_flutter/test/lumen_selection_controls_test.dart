@@ -4,12 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
 void main() {
-  Widget themed(Widget child) => LumenTheme(
-        data: LumenThemeData.light(),
-        child: Directionality(
-          textDirection: TextDirection.ltr,
-          child: Center(child: child),
-        ),
+  Widget themed(Widget child) => LumenApp(
+        theme: LumenThemeData.light(),
+        home: Center(child: child),
       );
 
   const options = [
