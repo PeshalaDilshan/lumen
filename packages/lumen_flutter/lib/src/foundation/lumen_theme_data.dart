@@ -126,6 +126,7 @@ class LumenThemeData {
     );
   }
 
+  /// Creates a theme copy. Set a clear flag to remove optional surface config.
   LumenThemeData copyWith({
     LumenStyle? style,
     LumenBrightness? brightness,
@@ -140,9 +141,7 @@ class LumenThemeData {
     bool? reduceMotion,
     LumenSurfaceRenderer? surfaceRenderer,
     LumenMaterialDefinition? surfaceMaterial,
-    /// Removes the configured optional surface renderer.
     bool clearSurfaceRenderer = false,
-    /// Removes the theme's default component surface material.
     bool clearSurfaceMaterial = false,
   }) {
     return LumenThemeData(
