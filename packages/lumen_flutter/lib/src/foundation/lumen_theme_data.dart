@@ -57,22 +57,26 @@ class LumenThemeData {
   factory LumenThemeData.light({
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     return LumenThemeData.fromStyle(
       style: style,
       brightness: LumenBrightness.light,
       colors: colors,
+      surfaceRenderer: surfaceRenderer,
     );
   }
 
   factory LumenThemeData.dark({
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     return LumenThemeData.fromStyle(
       style: style,
       brightness: LumenBrightness.dark,
       colors: colors,
+      surfaceRenderer: surfaceRenderer,
     );
   }
 
@@ -80,6 +84,7 @@ class LumenThemeData {
     required LumenStyle style,
     required LumenBrightness brightness,
     LumenColorScheme? colors,
+    LumenSurfaceRenderer? surfaceRenderer,
     LumenSpacing spacing = const LumenSpacing(),
     LumenRadius radius = const LumenRadius(),
     LumenShadows shadows = const LumenShadows(),
@@ -102,6 +107,7 @@ class LumenThemeData {
       motion: motion,
       breakpoints: breakpoints,
       reduceMotion: reduceMotion,
+      surfaceRenderer: surfaceRenderer,
     );
   }
 
