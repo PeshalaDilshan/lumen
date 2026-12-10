@@ -65,10 +65,6 @@ jobs:
             echo "No Dart files changed for ${{ matrix.package }}."
           fi
 
-      - name: Check shader build hook formatting
-        if: matrix.package == 'lumen_glass'
-        run: dart format --output=none --set-exit-if-changed hook
-
       - name: Analyze package
         run: flutter analyze
 
