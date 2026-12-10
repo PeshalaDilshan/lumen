@@ -217,6 +217,7 @@ void main() {
             child: LumenSurface(
               material: LumenMaterialDefinition(
                 type: LumenMaterialType.glass,
+                elevation: 2,
               ),
               child: Text('Sized surface'),
             ),
