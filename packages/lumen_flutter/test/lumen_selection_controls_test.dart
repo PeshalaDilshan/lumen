@@ -85,6 +85,9 @@ void main() {
 
   testWidgets('select opens with keyboard and exposes its label',
       (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    addTearDown(semanticsHandle.dispose);
+
     await tester.pumpWidget(themed(
       LumenSelect<String>(options: options, onChanged: (_) {}),
     ));
