@@ -208,6 +208,9 @@ class _LumenTextFieldState extends State<LumenTextField> {
                         onChanged: widget.onChanged,
                         onSubmitted: widget.onSubmitted,
                         enableInteractiveSelection: widget.enabled,
+                        selectionControls: widget.selectionControls ??
+                            _LumenTextSelectionControls(),
+                        contextMenuBuilder: _buildTextSelectionToolbar,
                         textCapitalization: TextCapitalization.none,
                       ),
                     ),
@@ -362,7 +365,7 @@ String? _textSelectionLabel(ContextMenuButtonItem item) =>
 
 class _LumenTextSelectionControls extends TextSelectionControls
     with TextSelectionHandleControls {
-  const _LumenTextSelectionControls();
+  _LumenTextSelectionControls();
 
   @override
   Widget buildHandle(
