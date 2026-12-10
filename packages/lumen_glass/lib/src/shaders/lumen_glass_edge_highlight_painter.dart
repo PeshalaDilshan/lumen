@@ -16,7 +16,7 @@ class LumenGlassEdgeHighlightPainter extends CustomPainter {
   final double edgeWidth;
 
   @override
-  void paint(Canvas canvas, Size size) {
+  void paint(ui.Canvas canvas, ui.Size size) {
     if (size.isEmpty || intensity == 0) return;
 
     final shader = program.fragmentShader();
@@ -30,8 +30,8 @@ class LumenGlassEdgeHighlightPainter extends CustomPainter {
         ..setFloat(3, edgeWidth);
 
       canvas.drawRect(
-        Offset.zero & size,
-        Paint()..shader = shader,
+        ui.Offset.zero & size,
+        ui.Paint()..shader = shader,
       );
     } finally {
       shader.dispose();
