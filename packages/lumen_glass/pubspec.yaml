@@ -17,5 +17,4 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  lumen_flutter:
-    path: ../lumen_flutter
+  lumen_flutter: ^0.1.0

@@ -1,0 +1,5 @@
+# Local monorepo override. The published package depends on the version
+# constraint in pubspec.yaml; this file keeps development on the sibling source.
+dependency_overrides:
+  lumen_flutter:
+    path: ../lumen_flutter
