@@ -202,8 +202,9 @@ Do not claim full accessibility compliance based only on widget tests or static 
 Current repository validation uses Flutter **3.47.1** on the stable channel.
 
 Package constraints are authoritative:
-- `lumen_flutter`: Dart `>=3.4.0 <4.0.0`, Flutter `>=3.22.0`.
+- `lumen_flutter`: Dart `>=3.4.0 <4.0.0`, Flutter `>=3.47.0`.
 - `lumen_glass`: Dart `>=3.12.0 <4.0.0`, Flutter `>=3.47.0`.
+- Both package examples require Flutter `>=3.47.0`.
 
 Do not raise an SDK constraint casually. Before using a newer API, verify the minimum declared SDK supports it. If a change genuinely requires a higher minimum, update the relevant pubspec, documentation, examples, and CI version coherently, and explain the compatibility impact.
 
@@ -328,7 +329,7 @@ Keep CI as small and targeted as possible without weakening required validation.
 - Preserve core validation independently from optional Glass validation.
 - Preserve Android/iOS native compilation and web fallback checks while those targets remain supported validation requirements.
 - Keep permissions least-privilege.
-- Pin tool versions consistently with the repository's chosen Flutter validation version.
+- Pin tool versions to Flutter `3.47.1` consistently across all workflows.
 - Do not add matrix dimensions, services, caches, or actions without measurable value.
 - Check workflow syntax and GitHub Actions expression semantics carefully, especially job outputs, path filters, and skipped-job dependencies.
 - Never make a workflow green by suppressing failures or removing meaningful checks.
