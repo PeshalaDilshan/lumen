@@ -161,6 +161,23 @@ CI builds do not replace this physical-device validation.
   content. Prefer Regular or reduced-transparency mode for text-heavy surfaces,
   and validate actual foreground/background pairs on representative media.
 
+For text or icons that must remain readable over arbitrary moving media,
+place them inside `LumenGlassContrast`. It uses an opaque Lumen surface and
+selects an inherited foreground color with at least 4.5:1 contrast:
+
+```dart
+LumenGlassContrast(
+  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+  borderRadius: BorderRadius.circular(12),
+  child: const Text('Readable over any background'),
+)
+```
+
+The contrast guarantee applies to inherited text and icon colors. Descendant
+widgets that set explicit foreground colors remain responsible for their own
+contrast. This solid backing is intentional: translucent glass alone cannot
+guarantee text contrast over arbitrary content.
+
 ## Performance and platform behavior
 
 - Put sibling controls sharing one content plane in a single
