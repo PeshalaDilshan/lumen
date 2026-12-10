@@ -55,9 +55,12 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
         material.shadows.isEmpty ? lighting.createShadows() : material.shadows;
 
     Widget content = child;
-    if (material.border != null) {
+    if (material.border != null || lighting.highlightOpacity > 0) {
       content = DecoratedBox(
-        decoration: BoxDecoration(borderRadius: radius, border: material.border),
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          border: material.border ?? lighting.createHighlightBorder(),
+        ),
         child: content,
       );
     }
