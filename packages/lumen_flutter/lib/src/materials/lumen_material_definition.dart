@@ -20,6 +20,8 @@ enum LumenMaterialType {
   solid,
 
   /// A surface that allows background content to remain partially visible.
+  ///
+  /// Use an opacity below 1; [LumenSurface] also applies [blurSigma] when set.
   translucent,
 
   /// A surface intended for a specialized glass renderer.
