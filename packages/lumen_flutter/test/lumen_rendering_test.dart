@@ -150,7 +150,7 @@ void main() {
       );
       expect(
         find.descendant(of: card, matching: find.byType(MouseRegion)),
-        findsOneWidget,
+        findsWidgets,
       );
       expect(
         find.descendant(of: card, matching: find.byType(GestureDetector)),

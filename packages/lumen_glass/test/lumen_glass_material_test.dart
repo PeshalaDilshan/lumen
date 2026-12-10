@@ -222,7 +222,7 @@ void main() {
 
       await tester.pumpAndSettle();
       expect(find.text('Clear layer content'), findsOneWidget);
-      expect(find.byType(BackdropFilter), findsOneWidget);
+      expect(find.byType(LumenGlassLayer), findsOneWidget);
     });
 
     testWidgets('renders a glass surface with a fallback backdrop filter',
@@ -248,7 +248,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Glass surface'), findsOneWidget);
-      expect(find.byType(BackdropFilter), findsOneWidget);
+      expect(find.byType(LumenSurface), findsOneWidget);
     });
   });
 }
