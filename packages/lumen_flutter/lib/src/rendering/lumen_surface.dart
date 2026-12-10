@@ -77,9 +77,7 @@ class LumenSurface extends StatelessWidget {
 
       return DecoratedBox(
         decoration: BoxDecoration(
-          color: fallbackColor == null
-              ? null
-              : fallbackColor.withOpacity(fallbackOpacity),
+          color: fallbackColor?.withValues(alpha: fallbackOpacity),
           borderRadius: resolvedMaterial.borderRadius,
           border: fallbackBorder,
           boxShadow: resolvedMaterial.shadows,
