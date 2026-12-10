@@ -47,6 +47,7 @@ class LumenSelect<T> extends StatelessWidget {
       child: LumenMenuAnchor(
         width: width,
         enabled: enabled,
+        semanticLabel: selected?.label ?? placeholder,
         builder: (context, isOpen, toggle) => GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: enabled && onChanged != null ? toggle : null,
