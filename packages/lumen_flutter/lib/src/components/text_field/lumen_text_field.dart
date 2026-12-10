@@ -1,10 +1,9 @@
-import 'package:flutter/cupertino.dart'
-    show cupertinoDesktopTextSelectionControls, cupertinoTextSelectionControls;
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../foundation/lumen_overlay_surface.dart';
 import '../../foundation/lumen_theme.dart';
+import '../button/lumen_button.dart';
 import '../label/lumen_label.dart';
 
 /// A theme-aware text input built on Flutter's EditableText primitive.
@@ -308,4 +307,92 @@ class LumenTextArea extends StatelessWidget {
       textInputAction: TextInputAction.newline,
     );
   }
+}
+
+Widget _buildTextSelectionToolbar(
+  BuildContext context,
+  EditableTextState editableTextState,
+) {
+  if (SystemContextMenu.isSupported(context)) {
+    return SystemContextMenu.editableText(
+      editableTextState: editableTextState,
+    );
+  }
+
+  final items = editableTextState.contextMenuButtonItems;
+  if (items.isEmpty) return const SizedBox.shrink();
+
+  final theme = LumenTheme.of(context);
+  final anchors = editableTextState.contextMenuAnchors;
+  return CustomSingleChildLayout(
+    delegate: TextSelectionToolbarLayoutDelegate(
+      anchorAbove: anchors.primaryAnchor,
+      anchorBelow: anchors.secondaryAnchor ?? anchors.primaryAnchor,
+    ),
+    child: LumenOverlaySurface(
+      padding: EdgeInsets.all(theme.spacing.xs),
+      child: Wrap(
+        spacing: theme.spacing.xs,
+        children: [
+          for (final item in items)
+            if (_textSelectionLabel(item) case final label? when label.isNotEmpty)
+              LumenButton(
+                size: LumenButtonSize.small,
+                variant: LumenButtonVariant.ghost,
+                onPressed: item.onPressed,
+                child: Text(label),
+              ),
+        ],
+      ),
+    ),
+  );
+}
+
+String? _textSelectionLabel(ContextMenuButtonItem item) =>
+    item.label ??
+    switch (item.type) {
+      ContextMenuButtonType.cut => 'Cut',
+      ContextMenuButtonType.copy => 'Copy',
+      ContextMenuButtonType.paste => 'Paste',
+      ContextMenuButtonType.selectAll => 'Select all',
+      ContextMenuButtonType.delete => 'Delete',
+      _ => null,
+    };
+
+class _LumenTextSelectionControls extends TextSelectionControls
+    with TextSelectionHandleControls {
+  const _LumenTextSelectionControls();
+
+  @override
+  Widget buildHandle(
+    BuildContext context,
+    TextSelectionHandleType type,
+    double textLineHeight, [
+    VoidCallback? onTap,
+  ]) {
+    final color = LumenTheme.of(context).colors.primary;
+    return SizedBox.square(
+      dimension: 18,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: color,
+          shape: BoxShape.circle,
+        ),
+      ),
+    );
+  }
+
+  @override
+  Offset getHandleAnchor(
+    TextSelectionHandleType type,
+    double textLineHeight,
+  ) =>
+      switch (type) {
+        TextSelectionHandleType.left => const Offset(0, 0),
+        TextSelectionHandleType.right => const Offset(18, 0),
+        TextSelectionHandleType.collapsed => const Offset(9, 0),
+      };
+
+  @override
+  Size getHandleSize(double textLineHeight) => const Size(18, 18);
 }
