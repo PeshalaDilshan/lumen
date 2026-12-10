@@ -63,20 +63,17 @@ class LumenGlassCapture extends StatelessWidget {
 /// Animates glass materialization while retaining the subtree's layout.
 class LumenGlassVisibility extends StatelessWidget {
   const LumenGlassVisibility({
-    required this.visible,
+    required this.visibility,
     required this.child,
-    this.duration = const Duration(milliseconds: 220),
     super.key,
-  });
+  }) : assert(visibility >= 0 && visibility <= 1);
 
-  final bool visible;
+  final double visibility;
   final Widget child;
-  final Duration duration;
 
   @override
   Widget build(BuildContext context) => liquid.LiquidGlassVisibility(
-        visible: visible,
-        duration: duration,
+        visibility: visibility,
         child: child,
       );
 }
