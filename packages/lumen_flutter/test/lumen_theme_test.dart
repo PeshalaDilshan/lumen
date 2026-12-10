@@ -31,5 +31,15 @@ void main() {
       final theme = LumenThemeData.light().copyWith(reduceMotion: true);
       expect(theme.effectiveMotionDuration, Duration.zero);
     });
+
+    test('copyWith can remove optional surface configuration', () {
+      final theme = LumenThemeData.light(
+        surfaceMaterial: const LumenMaterialDefinition(),
+      );
+
+      final updated = theme.copyWith(clearSurfaceMaterial: true);
+
+      expect(updated.surfaceMaterial, isNull);
+    });
   });
 }
