@@ -127,6 +127,33 @@ void main() {
       expect(decoration.border, isNotNull);
     });
 
+    testWidgets('translucent material uses theme tint and backdrop blur',
+        (tester) async {
+      final theme = LumenThemeData.light();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: theme,
+          home: const LumenSurface(
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.translucent,
+              opacity: 0.5,
+              blurSigma: 12,
+              borderRadius: BorderRadius.all(Radius.circular(8)),
+            ),
+            child: Text('Translucent content'),
+          ),
+        ),
+      );
+
+      expect(find.byType(BackdropFilter), findsOneWidget);
+      final decoration = tester
+          .widget<DecoratedBox>(find.byType(DecoratedBox))
+          .decoration as BoxDecoration;
+      expect(decoration.color?.opacity, 0.5);
+      expect(decoration.color?.red, theme.colors.surface.red);
+    });
+
     testWidgets('uses a registered glass renderer', (tester) async {
       const renderer = _TestGlassRenderer();
 
