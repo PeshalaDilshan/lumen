@@ -151,7 +151,8 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   }
 
 
-  Widget _triggerContent(BuildContext context, LumenThemeData theme) {
+  Widget _triggerContent(BuildContext context) {
+    final theme = LumenTheme.of(context);
     final trigger = Focus(
       canRequestFocus: widget.enabled,
       focusNode: _triggerFocusNode,
@@ -245,7 +246,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
             onTap: widget.semanticLabel != null && widget.enabled
                 ? _toggle
                 : null,
-            child: _triggerContent(context, theme),
+            child: _triggerContent(context),
           ),
         ),
       ),
