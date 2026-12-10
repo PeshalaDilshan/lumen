@@ -88,23 +88,31 @@ final class LumenGlassSettings {
     double? contourDirectionality,
     double? bevelShadowStrength,
     double? tintAmount,
+    bool clearRefractionHeight = false,
+    bool clearRefractionAmount = false,
+    bool clearRefractionFitsShape = false,
+    bool clearBackdropShrink = false,
+    bool clearBlurSigma = false,
+    bool clearDispersion = false,
+    bool clearHighlight = false,
+    bool clearContourStrength = false,
+    bool clearContourDirectionality = false,
+    bool clearBevelShadowStrength = false,
+    bool clearTintAmount = false,
   }) {
     return LumenGlassSettings(
       variant: variant ?? this.variant,
-      refractionHeight: refractionHeight ?? this.refractionHeight,
-      refractionAmount: refractionAmount ?? this.refractionAmount,
-      refractionFitsShape:
-          refractionFitsShape ?? this.refractionFitsShape,
-      backdropShrink: backdropShrink ?? this.backdropShrink,
-      blurSigma: blurSigma ?? this.blurSigma,
-      dispersion: dispersion ?? this.dispersion,
-      highlight: highlight ?? this.highlight,
-      contourStrength: contourStrength ?? this.contourStrength,
-      contourDirectionality:
-          contourDirectionality ?? this.contourDirectionality,
-      bevelShadowStrength:
-          bevelShadowStrength ?? this.bevelShadowStrength,
-      tintAmount: tintAmount ?? this.tintAmount,
+      refractionHeight: clearRefractionHeight ? null : refractionHeight ?? this.refractionHeight,
+      refractionAmount: clearRefractionAmount ? null : refractionAmount ?? this.refractionAmount,
+      refractionFitsShape: clearRefractionFitsShape ? null : refractionFitsShape ?? this.refractionFitsShape,
+      backdropShrink: clearBackdropShrink ? null : backdropShrink ?? this.backdropShrink,
+      blurSigma: clearBlurSigma ? null : blurSigma ?? this.blurSigma,
+      dispersion: clearDispersion ? null : dispersion ?? this.dispersion,
+      highlight: clearHighlight ? null : highlight ?? this.highlight,
+      contourStrength: clearContourStrength ? null : contourStrength ?? this.contourStrength,
+      contourDirectionality: clearContourDirectionality ? null : contourDirectionality ?? this.contourDirectionality,
+      bevelShadowStrength: clearBevelShadowStrength ? null : bevelShadowStrength ?? this.bevelShadowStrength,
+      tintAmount: clearTintAmount ? null : tintAmount ?? this.tintAmount,
     );
   }
 
