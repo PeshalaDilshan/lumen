@@ -58,8 +58,8 @@ class LumenColorScheme {
     destructive: Color(0xFFDC2626),
     destructiveForeground: Color(0xFFFFFFFF),
     border: Color(0xFFE4E4E7),
-    input: Color(0xFFE4E4E7),
-    focus: Color(0xFF818CF8),
+    input: Color(0xFF8A8A93),
+    focus: Color(0xFF6366F1),
   );
 
   static const dark = LumenColorScheme(
@@ -78,7 +78,7 @@ class LumenColorScheme {
     destructive: Color(0xFFF87171),
     destructiveForeground: Color(0xFF450A0A),
     border: Color(0xFF3F3F46),
-    input: Color(0xFF3F3F46),
+    input: Color(0xFF71717A),
     focus: Color(0xFFA5B4FC),
   );
 
