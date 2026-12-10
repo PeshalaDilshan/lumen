@@ -1,0 +1,2 @@
+# Keep local monorepo dependency overrides out of published archives.
+pubspec_overrides.yaml

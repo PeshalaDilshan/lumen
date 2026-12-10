@@ -1,5 +1,5 @@
 name: lumen_glass
-description: Native Liquid Glass rendering engine and UI integration for the Lumen Flutter UI library.
+description: Adaptive Apple Liquid Glass-inspired rendering extension for the Lumen Flutter design system.
 version: 0.1.0
 homepage: https://github.com/PeshalaDilshan/lumen
 repository: https://github.com/PeshalaDilshan/lumen
@@ -9,6 +9,7 @@ topics:
   - rendering
   - glass
   - shaders
+  - liquid-glass
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
