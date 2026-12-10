@@ -128,7 +128,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   height: 180,
                                   child: Stack(
                                     fit: StackFit.expand,
-                                    children: const [
+                                    children: [
                                       LumenToastRegion(
                                         toasts: const [
                                           LumenToast(
@@ -276,9 +276,9 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 title: 'Field composition',
                                 description: 'Composable labels, descriptions and validation.',
                                 child: LumenFieldGroup(
-                                  children: const [
-                                    const LumenField(
-                                      label: Text('Email address'),
+                                  children: [
+                                    LumenField(
+                                      label: const Text('Email address'),
                                       description: const Text(
                                         'Used for account notifications.',
                                       ),
@@ -289,8 +289,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         placeholder: 'you@example.com',
                                       ),
                                     ),
-                                    const LumenField(
-                                      label: Text('Display name'),
+                                    LumenField(
+                                      label: const Text('Display name'),
                                       orientation: LumenFieldOrientation.responsive,
                                       error: const Text(
                                         'Choose a name with at least 3 characters.',
