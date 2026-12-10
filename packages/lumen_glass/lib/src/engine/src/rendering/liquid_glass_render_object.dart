@@ -1,3 +1,4 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 // Explicit canvas save/transform/restore sequences are easier to audit than
 // cascades across nested geometry loops.
 // ignore_for_file: cascade_invocations
