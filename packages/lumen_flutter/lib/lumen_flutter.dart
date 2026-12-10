@@ -18,3 +18,4 @@ export 'src/rendering/material_definition.dart';
 export 'src/rendering/rendering_capabilities.dart';
 export 'src/rendering/rendering_context.dart';
 export 'src/rendering/surface_renderer.dart';
+export 'src/materials/lumen_materials.dart';
