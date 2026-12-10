@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_color_scheme.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../rendering/lumen_surface.dart';
+import '../../rendering/material_definition.dart';
 
 /// Visual treatment for [LumenButton].
 enum LumenButtonVariant { primary, secondary, outline, ghost, destructive }
@@ -22,6 +24,7 @@ class LumenButton extends StatefulWidget {
     this.isLoading = false,
     this.fullWidth = false,
     this.autofocus = false,
+    this.material,
     super.key,
   });
 
@@ -32,6 +35,9 @@ class LumenButton extends StatefulWidget {
   final bool isLoading;
   final bool fullWidth;
   final bool autofocus;
+
+  /// Optional surface material rendered by the active Lumen renderer.
+  final LumenMaterialDefinition? material;
 
   @override
   State<LumenButton> createState() => _LumenButtonState();
@@ -80,6 +86,72 @@ class _LumenButtonState extends State<LumenButton> {
       fontWeight: FontWeight.w600,
     );
 
+    final radius = BorderRadius.circular(theme.radius.md);
+    final surfaceMaterial = widget.material?.copyWith(
+      color: widget.material?.color ?? background,
+    );
+
+    final buttonSurface = AnimatedContainer(
+      duration: theme.effectiveMotionDuration,
+      curve: Curves.easeOut,
+      width: widget.fullWidth ? double.infinity : null,
+      constraints: BoxConstraints(
+        minHeight: switch (widget.size) {
+          LumenButtonSize.small => 36,
+          LumenButtonSize.medium => 44,
+          LumenButtonSize.large => 48,
+        },
+      ),
+      padding: padding,
+      decoration: BoxDecoration(
+        color: surfaceMaterial == null
+            ? background
+            : const Color(0x00000000),
+        borderRadius: radius,
+        border: surfaceMaterial == null
+            ? Border.all(
+                color: borderColor,
+                width: _focused ? 1.5 : 1,
+              )
+            : _focused
+                ? Border.all(color: colors.focus, width: 1.5)
+                : null,
+      ),
+      child: DefaultTextStyle(
+        style: textStyle,
+        textAlign: TextAlign.center,
+        child: IconTheme(
+          data: IconThemeData(color: foreground, size: 18),
+          child: Row(
+            mainAxisSize:
+                widget.fullWidth ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (widget.isLoading) ...[
+                SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CustomPaint(
+                    painter: _LumenSpinnerPainter(foreground),
+                  ),
+                ),
+                SizedBox(width: theme.spacing.sm),
+              ],
+              widget.child,
+            ],
+          ),
+        ),
+      ),
+    );
+
+    final surface = surfaceMaterial == null
+        ? buttonSurface
+        : LumenSurface(
+            material: surfaceMaterial,
+            borderRadius: radius,
+            child: buttonSurface,
+          );
+
     return Semantics(
       button: true,
       enabled: _enabled,
@@ -110,53 +182,7 @@ class _LumenButtonState extends State<LumenButton> {
             cursor: _enabled
                 ? SystemMouseCursors.click
                 : SystemMouseCursors.basic,
-            child: AnimatedContainer(
-              duration: theme.effectiveMotionDuration,
-              curve: Curves.easeOut,
-              width: widget.fullWidth ? double.infinity : null,
-              constraints: BoxConstraints(
-                minHeight: switch (widget.size) {
-                  LumenButtonSize.small => 36,
-                  LumenButtonSize.medium => 44,
-                  LumenButtonSize.large => 48,
-                },
-              ),
-              padding: padding,
-              decoration: BoxDecoration(
-                color: background,
-                borderRadius: BorderRadius.circular(theme.radius.md),
-                border: Border.all(
-                  color: borderColor,
-                  width: _focused ? 1.5 : 1,
-                ),
-              ),
-              child: DefaultTextStyle(
-                style: textStyle,
-                textAlign: TextAlign.center,
-                child: IconTheme(
-                  data: IconThemeData(color: foreground, size: 18),
-                  child: Row(
-                    mainAxisSize: widget.fullWidth
-                        ? MainAxisSize.max
-                        : MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (widget.isLoading) ...[
-                        SizedBox(
-                          width: 14,
-                          height: 14,
-                          child: CustomPaint(
-                            painter: _LumenSpinnerPainter(foreground),
-                          ),
-                        ),
-                        SizedBox(width: theme.spacing.sm),
-                      ],
-                      widget.child,
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            child: surface,
           ),
         ),
       ),
