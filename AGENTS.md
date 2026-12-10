@@ -202,7 +202,7 @@ Do not claim full accessibility compliance based only on widget tests or static 
 Current repository validation uses Flutter **3.47.1** on the stable channel.
 
 Package constraints are authoritative:
-- `lumen_flutter`: Dart `>=3.4.0 <4.0.0`, Flutter `>=3.47.0`.
+- `lumen_flutter`: Dart `>=3.4.0 <4.0.0`, Flutter `>=3.47.1`.
 - `lumen_glass`: Dart `>=3.12.0 <4.0.0`, Flutter `>=3.47.0`.
 - Both package examples require Flutter `>=3.47.0`.
 
