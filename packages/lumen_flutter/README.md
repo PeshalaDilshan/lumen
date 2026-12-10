@@ -69,6 +69,7 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenAvatar`, `LumenSkeleton`, `LumenSpinner`
 - `LumenEmpty` — reusable no-results and empty-state composition
 - `LumenResizable` — accessible horizontal or vertical split panes with draggable and keyboard-adjustable dividers
+- `LumenScrollArea` — themed single-child scrolling with configurable scrollbar visibility and interaction
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
 - `LumenBreadcrumb` — responsive hierarchy navigation
@@ -383,6 +384,33 @@ LumenHoverCard(
   ),
 )
 ```
+
+### Scroll areas
+
+`LumenScrollArea` provides a themed scrollbar around finite content. It owns a scroll controller when one is not supplied and supports vertical or horizontal scrolling, content padding, custom physics, and automatic, always-visible, or hidden scrollbar thumbs.
+
+```dart
+SizedBox(
+  height: 180,
+  child: LumenScrollArea(
+    padding: const EdgeInsets.all(12),
+    scrollbarVisibility: LumenScrollbarVisibility.always,
+    showTrack: true,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (var index = 0; index < 20; index++)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: Text('Scrollable item ${index + 1}'),
+          ),
+      ],
+    ),
+  ),
+)
+```
+
+This component uses a `SingleChildScrollView` and is intended for finite content. For large or lazily built collections, use Flutter's `ListView` or `CustomScrollView` with `RawScrollbar` instead.
 
 ### Resizable layouts
 

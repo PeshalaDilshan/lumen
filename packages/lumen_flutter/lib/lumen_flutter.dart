@@ -28,6 +28,7 @@ export 'src/components/popover/lumen_popover.dart';
 export 'src/components/progress/lumen_progress.dart';
 export 'src/components/radio/lumen_radio.dart';
 export 'src/components/resizable/lumen_resizable.dart';
+export 'src/components/scroll_area/lumen_scroll_area.dart';
 export 'src/components/separator/lumen_separator.dart';
 export 'src/components/sheet/lumen_sheet.dart';
 export 'src/components/skeleton/lumen_skeleton.dart';

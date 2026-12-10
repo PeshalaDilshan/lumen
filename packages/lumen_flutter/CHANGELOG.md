@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add `LumenScrollArea` with themed scrollbars, vertical and horizontal finite-content scrolling, and configurable thumb visibility.
+
 - Add `LumenMenubar` with top-level menu switching, keyboard navigation, focus restoration, and composable command items.
 
 - Add `LumenHoverCard` for delayed, interactive hover and keyboard-focus previews.

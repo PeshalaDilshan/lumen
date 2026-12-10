@@ -458,6 +458,32 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
+                                title: 'Scroll area',
+                                description: 'Scroll finite content with a themed, draggable scrollbar.',
+                                child: SizedBox(
+                                  height: 156,
+                                  child: LumenScrollArea(
+                                    padding: const EdgeInsets.all(12),
+                                    scrollbarVisibility: LumenScrollbarVisibility.always,
+                                    showTrack: true,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        for (var index = 1; index <= 12; index++)
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: 7),
+                                            child: Text(
+                                              'Scrollable item $index',
+                                              style: theme.typography.body.copyWith(color: colors.foreground),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: theme.spacing.lg),
+                              _Section(
                                 title: 'Navigation',
                                 description: 'Hierarchical location and controlled page navigation.',
                                 child: Column(
