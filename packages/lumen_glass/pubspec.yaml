@@ -37,7 +37,5 @@ dev_dependencies:
 flutter:
   shaders:
     - lib/assets/shaders/fake_glass_surface.frag
-    - shaders/glass_edge_highlight.frag
-    - shaders/glass_refraction.frag
   assets:
     - build/shaderbundles/

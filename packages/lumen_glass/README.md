@@ -64,9 +64,11 @@ LumenGlassLayer(
 )
 ```
 
-Use `LumenGlassMaterial.tinted` for a primary action that needs emphasis.
-Use `LumenGlassMaterial.frosted` for a more diffused Regular surface. Custom
-materials can set tint, blur, radius, border, clipping and shadows.
+Use `LumenGlassMaterial.tinted` sparingly for a primary action that needs
+emphasis. Use `LumenGlassMaterial.frosted` for a more diffused Regular surface.
+Custom materials can set tint, blur, radius, border, clipping and shadows.
+The GPU geometry model uses continuous superellipse corners; use uniform
+circular radii such as `BorderRadius.circular(24)` for predictable geometry.
 
 ## Regular and Clear
 
@@ -93,9 +95,11 @@ LumenGlassLayer(
 )
 ```
 
-Clear does not automatically dim the content behind it. Add a suitable dimming
-treatment in the host composition and verify foreground contrast across light,
-dark and colorful media. Do not use Clear as a general-purpose card material.
+Clear does not automatically dim the content behind it. For bright media,
+place `LumenGlassDimming` between the media and the glass controls in the same
+`Stack`. Its default 35% black veil follows Apple's guidance as a starting
+point; tune it for the actual content and verify foreground contrast. Do not
+use Clear as a general-purpose card material.
 
 A shared layer has one optical profile. Keep all its shapes on the same variant;
 place Regular and Clear compositions in separate layers.
@@ -129,7 +133,9 @@ place Regular and Clear compositions in separate layers.
   fallback frames; it does not replace device profiling.
 
 The engine uses its GPU geometry path only when Flutter GPU resources initialize
-successfully. Otherwise it uses the in-package fallback. The fallback provides
+successfully. Otherwise it uses the in-package fallback. The adapter maps the
+Lumen material to a continuous rounded superellipse; asymmetric per-corner
+radii are not currently supported by the geometry renderer. The fallback provides
 a legible translucent/frosted treatment but does not claim geometric refraction
 or dispersion. `LumenGlassRenderer.capabilities` reports full refraction only
 after the geometry bundle is ready.

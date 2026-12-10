@@ -111,7 +111,7 @@ A capability should only be advertised when the implementation can actually prov
 Lumen Glass implements an Apple-inspired visual language, not Apple's proprietary platform implementation. Its two public variants map to the vendored engine's fitted optical models:
 
 - **Regular** resolves its color model from the active Lumen theme brightness and is the general-purpose profile for navigation, controls and floating chrome.
-- **Clear** uses a stable clear color model and is reserved for media-rich contexts where the host provides a deliberate dimming treatment and sufficient foreground contrast.
+- **Clear** uses a stable clear color model and is reserved for media-rich contexts where the host provides a deliberate dimming treatment and sufficient foreground contrast. The public `LumenGlassDimming` helper supplies Apple's suggested 35% black veil as a starting point for bright media.
 
 Never combine both variants in one shared layer. Avoid glass in the content layer and avoid independent overlapping glass surfaces. Use one layer for sibling controls sharing the same content plane. See the package README for examples and platform caveats.
 
@@ -146,6 +146,9 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Runtime capability reporting reflects initialized Flutter GPU geometry resources rather than shader-filter availability alone.
 - [x] Regular and Clear variants map to separate fitted engine settings and color models.
 - [x] High-contrast and explicit reduced-transparency adaptations are available.
+- [x] Clear-glass dimming helper follows Apple's bright-background guidance.
+- [x] GPU surfaces use continuous superellipse geometry for uniform corner radii.
+- [x] Vendored engine remains the single glass rendering pipeline; unused parallel shader utilities were removed.
 - [ ] Full source-tree Dart formatting has been normalized; CI checks the example formatter while package analysis and tests are enforced.
 - [ ] Native iOS and Android visual/performance profiling is complete.
 - [x] Web fallback release build, static analysis and full package tests pass on Flutter 3.47.1.
