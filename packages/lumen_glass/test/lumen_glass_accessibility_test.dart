@@ -57,6 +57,44 @@ void main() {
     }
   });
 
+
+  test('reduced transparency resolves Clear to a stronger Regular profile', () {
+    const settings = LumenGlassSettings(
+      variant: LumenGlassVariant.clear,
+      blurSigma: 8,
+      tintAmount: 0.1,
+      contourStrength: 0.2,
+    );
+
+    final resolved = const LumenGlassAccessibility(
+      reduceTransparency: true,
+    ).resolve(settings, highContrast: false);
+
+    expect(resolved.variant, LumenGlassVariant.regular);
+    expect(resolved.blurSigma, greaterThanOrEqualTo(18));
+    expect(resolved.tintAmount, greaterThanOrEqualTo(0.85));
+    expect(resolved.contourStrength, greaterThanOrEqualTo(0.9));
+    expect(resolved.contourDirectionality, 1);
+  });
+
+  test('high contrast strengthens contours and tint without changing variant', () {
+    const settings = LumenGlassSettings(
+      variant: LumenGlassVariant.clear,
+      tintAmount: 0.1,
+      contourStrength: 0.2,
+    );
+
+    final resolved = const LumenGlassAccessibility().resolve(
+      settings,
+      highContrast: true,
+    );
+
+    expect(resolved.variant, LumenGlassVariant.clear);
+    expect(resolved.tintAmount, greaterThanOrEqualTo(0.45));
+    expect(resolved.contourStrength, greaterThanOrEqualTo(0.85));
+    expect(resolved.contourDirectionality, 1);
+  });
+
   testWidgets('contrast surface preserves child semantics', (tester) async {
     await tester.pumpWidget(
       LumenApp(
