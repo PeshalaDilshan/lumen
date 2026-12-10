@@ -3,13 +3,19 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
+import '../engine/lumen_glass_engine.dart';
+
 /// Initial Liquid Glass renderer for Lumen surfaces.
 ///
 /// This first implementation provides backdrop blur and a translucent tint.
 /// Refraction, environment lighting, custom shaders, and advanced
 /// compositing will be introduced by subsequent engine milestones.
 class LumenGlassRenderer extends LumenSurfaceRenderer {
-  const LumenGlassRenderer();
+  const LumenGlassRenderer({
+    this.engine = const LumenGlassEngine(),
+  });
+
+  final LumenGlassEngine engine;
 
   @override
   String get id => 'lumen.glass';
@@ -43,11 +49,12 @@ class LumenGlassRenderer extends LumenSurfaceRenderer {
       child: child,
     );
 
-    if (material.blurSigma > 0) {
+    final blurSigma = engine.resolveBlurSigma(material.blurSigma);
+    if (blurSigma > 0) {
       content = BackdropFilter(
         filter: ui.ImageFilter.blur(
-          sigmaX: material.blurSigma,
-          sigmaY: material.blurSigma,
+          sigmaX: blurSigma,
+          sigmaY: blurSigma,
         ),
         child: content,
       );
