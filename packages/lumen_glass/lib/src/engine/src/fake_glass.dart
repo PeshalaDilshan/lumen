@@ -1,3 +1,4 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 // ignore_for_file: require_trailing_commas
 
 import 'dart:ui' as ui;
