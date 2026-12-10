@@ -1,7 +1,6 @@
 // Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 import 'dart:math' as math;
 
-import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:lumen_glass/src/engine/src/internal/glass_drag_builder.dart';
