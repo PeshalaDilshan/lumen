@@ -7,6 +7,7 @@ import 'lumen_radius.dart';
 import 'lumen_shadows.dart';
 import 'lumen_spacing.dart';
 import 'lumen_typography.dart';
+import '../rendering/surface_renderer.dart';
 
 /// Built-in visual identities. Style is independent of brightness.
 enum LumenStyle { lumen, slate, mist, ember, sage, mono, aurora }
@@ -28,6 +29,7 @@ class LumenThemeData {
     this.breakpoints = const LumenBreakpoints(),
     this.motionDuration = const Duration(milliseconds: 180),
     this.reduceMotion = false,
+    this.surfaceRenderer,
   });
 
   final LumenStyle style;
@@ -41,6 +43,11 @@ class LumenThemeData {
   final LumenBreakpoints breakpoints;
   final Duration motionDuration;
   final bool reduceMotion;
+
+  /// Optional renderer used by renderer-aware Lumen surfaces.
+  ///
+  /// When null, core components use the lightweight default renderer.
+  final LumenSurfaceRenderer? surfaceRenderer;
 
   bool get isDark => brightness == LumenBrightness.dark;
 
@@ -110,6 +117,7 @@ class LumenThemeData {
     LumenBreakpoints? breakpoints,
     Duration? motionDuration,
     bool? reduceMotion,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     return LumenThemeData(
       style: style ?? this.style,
@@ -123,6 +131,7 @@ class LumenThemeData {
       breakpoints: breakpoints ?? this.breakpoints,
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
+      surfaceRenderer: surfaceRenderer ?? this.surfaceRenderer,
     );
   }
 
