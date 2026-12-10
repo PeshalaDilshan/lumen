@@ -211,15 +211,17 @@ void main() {
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),
-          home: const SizedBox(
-            width: 120,
-            height: 60,
-            child: LumenSurface(
-              material: LumenMaterialDefinition(
-                type: LumenMaterialType.glass,
-                elevation: 2,
+          home: const Center(
+            child: SizedBox(
+              width: 120,
+              height: 60,
+              child: LumenSurface(
+                material: LumenMaterialDefinition(
+                  type: LumenMaterialType.glass,
+                  elevation: 2,
+                ),
+                child: Text('Sized surface'),
               ),
-              child: Text('Sized surface'),
             ),
           ),
         ),
