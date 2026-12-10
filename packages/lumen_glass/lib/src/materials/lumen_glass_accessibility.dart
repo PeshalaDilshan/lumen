@@ -7,10 +7,10 @@ import 'lumen_glass_settings.dart';
 
 /// Accessibility adjustments for Lumen Glass.
 ///
-/// Flutter exposes high-contrast and animation preferences through
-/// [MediaQuery], but does not currently expose a cross-platform reduced
-/// transparency preference. Set [reduceTransparency] from the host
-/// application's accessibility settings when that signal is available.
+/// Flutter exposes high-contrast preferences through [MediaQuery], but does
+/// not currently expose a cross-platform reduced-transparency preference.
+/// Set [reduceTransparency] from the host application's accessibility
+/// settings when that signal is available.
 @immutable
 final class LumenGlassAccessibility {
   const LumenGlassAccessibility({

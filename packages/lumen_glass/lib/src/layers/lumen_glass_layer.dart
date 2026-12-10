@@ -38,7 +38,8 @@ class LumenGlassLayer extends StatelessWidget {
     final theme = LumenTheme.maybeOf(context);
     final brightness = appearance?.brightness ??
         (theme == null
-            ? MediaQuery.platformBrightnessOf(context)
+            ? MediaQuery.maybeOf(context)?.platformBrightness ??
+                Brightness.light
             : theme.isDark
                 ? Brightness.dark
                 : Brightness.light);

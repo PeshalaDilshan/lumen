@@ -117,12 +117,12 @@ Never combine both variants in one shared layer. Avoid glass in the content laye
 
 ## 9. Migration sequence
 
-1. **Architecture contract (this phase):** document ownership, dependency direction, core contracts, subsystem responsibilities and public API policy.
-2. **Engine boundary:** place all direct vendor-engine imports behind one private Lumen adapter.
-3. **Lumen-owned API:** introduce Lumen settings, appearance, shape and composition types; migrate wrappers, examples and tests.
-4. **Subsystem adaptation:** progressively replace vendor assumptions in geometry, optics, lighting and compositing with Lumen-owned models.
-5. **Capability and fallback correctness:** verify actual backend support and ensure the non-GPU path remains reliable.
-6. **Stabilization:** tests, profiling, documentation, examples and license review before public API stabilization.
+1. **Architecture contract — complete:** ownership, dependency direction and subsystem responsibilities are documented.
+2. **Engine boundary — complete:** direct engine integration is isolated behind the private adapter.
+3. **Lumen-owned material API — implemented:** Regular/Clear settings, appearances, typed material metadata and composition wrappers are in place.
+4. **Optical adaptation — foundation in place:** the adapter maps Lumen variants to the engine's fitted Regular/Clear color and optical models. Further visual tuning requires reference capture comparisons.
+5. **Capability and fallback correctness — implemented, validation pending:** capability reporting checks initialized GPU geometry resources; fallback behavior remains available when the GPU path is unavailable.
+6. **Release qualification — pending:** run format, analysis, tests, platform builds, visual/performance profiling, web fallback checks and package dry-run before publication.
 
 Each step should preserve working behavior unless a deliberate behavior change is documented. Avoid combining large engine rewrites with API migrations.
 
@@ -151,4 +151,4 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [ ] Web and non-GPU fallback testing is complete.
 - [ ] Package dry-run and pub.dev publication metadata review are complete.
 
-The remaining unchecked capability item is implementation work for a later phase. The adapter boundary and Lumen-owned wrapper configuration are now implemented.
+The unchecked items are publication gates, not documentation tasks. They require a Flutter 3.47+ toolchain, CI execution, supported iOS/Android targets and package archive validation. Until those gates pass, this package should be considered a release candidate in active validation, not production-certified.
