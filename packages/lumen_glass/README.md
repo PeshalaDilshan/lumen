@@ -20,9 +20,9 @@ inside Lumen rather than linked as a separate package.
   descriptions, and renderer contracts.
 - `lumen_glass` owns glass configuration, rendering, geometry, shaders,
   compositing, capture, fallback behavior, and GPU resource lifecycle.
-- The vendored implementation is private infrastructure; Lumen-owned APIs are
-  the intended application-facing boundary. The current vendor-derived exports
-  and wrapper signatures are transitional and will be migrated in stages.
+- The vendored implementation is private infrastructure behind the adapter.
+  Lumen-owned configuration and composition types form the application-facing
+  API; engine internals can now evolve without changing component contracts.
 - No upstream package import or package dependency is used by the renderer.
 
 See [Engine Architecture](ENGINE_ARCHITECTURE.md) for ownership rules, subsystem

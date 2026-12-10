@@ -63,6 +63,38 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
+    testWidgets('non-interactive cards omit pointer and focus machinery',
+        (tester) async {
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(),
+          home: const LumenCard(child: Text('Static card')),
+        ),
+      );
+
+      expect(find.text('Static card'), findsOneWidget);
+      expect(find.byType(FocusableActionDetector), findsNothing);
+      expect(find.byType(MouseRegion), findsNothing);
+      expect(find.byType(GestureDetector), findsNothing);
+    });
+
+    testWidgets('interactive cards retain pointer and keyboard handling',
+        (tester) async {
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(),
+          home: LumenCard(
+            onTap: () {},
+            child: const Text('Interactive card'),
+          ),
+        ),
+      );
+
+      expect(find.byType(FocusableActionDetector), findsOneWidget);
+      expect(find.byType(MouseRegion), findsOneWidget);
+      expect(find.byType(GestureDetector), findsOneWidget);
+    });
+
     testWidgets('LumenCard opts into the theme surface material', (tester) async {
       const renderer = _TestGlassRenderer();
       const glassMaterial = LumenMaterialDefinition(

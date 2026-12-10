@@ -6,7 +6,7 @@ import '../../materials/lumen_material_definition.dart';
 import '../../rendering/lumen_surface.dart';
 
 /// A themed content surface with optional interaction.
-class LumenCard extends StatefulWidget {
+class LumenCard extends StatelessWidget {
   const LumenCard({
     required this.child,
     this.padding,
@@ -28,88 +28,109 @@ class LumenCard extends StatefulWidget {
   final LumenMaterialDefinition? material;
 
   @override
-  State<LumenCard> createState() => _LumenCardState();
-}
-
-enum LumenCardElevation { none, low, medium }
-
-class _LumenCardState extends State<LumenCard> {
-  bool _hovered = false;
-
-  @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final shadows = switch (widget.elevation) {
+    if (onTap == null) {
+      // Static cards do not need focus, hover, pointer or gesture machinery.
+      return _buildSurface(theme, hovered: false);
+    }
+    return _InteractiveLumenCard(card: this);
+  }
+
+  Widget _buildSurface(LumenThemeData theme, {required bool hovered}) {
+    final interactive = onTap != null;
+    final shadows = switch (elevation) {
       LumenCardElevation.none => const <BoxShadow>[],
       LumenCardElevation.low => theme.shadows.level1,
       LumenCardElevation.medium => theme.shadows.level2,
     };
-    final interactive = widget.onTap != null;
-    final activeShadows = _hovered && interactive &&
-            widget.elevation == LumenCardElevation.none
+    final activeShadows = hovered && interactive &&
+            elevation == LumenCardElevation.none
         ? theme.shadows.level1
         : shadows;
-    final material = widget.material ?? theme.surfaceMaterial;
-    final background = _hovered && interactive
-        ? theme.colors.accent
-        : theme.colors.surface;
+    final effectiveMaterial = material ?? theme.surfaceMaterial;
+    final background =
+        hovered && interactive ? theme.colors.accent : theme.colors.surface;
 
     Widget surface = AnimatedContainer(
       duration: theme.effectiveMotionDuration,
       curve: theme.motion.standard,
-      constraints: BoxConstraints(minHeight: interactive ? 44 : 0),
-      padding: widget.padding ?? EdgeInsets.all(theme.spacing.lg),
-      decoration: material == null
+      constraints: interactive
+          ? const BoxConstraints(minHeight: 44)
+          : const BoxConstraints(),
+      padding: padding ?? EdgeInsets.all(theme.spacing.lg),
+      decoration: effectiveMaterial == null
           ? BoxDecoration(
               color: background,
               borderRadius: BorderRadius.circular(theme.radius.lg),
-              border: widget.showBorder
+              border: showBorder
                   ? Border.all(color: theme.colors.border)
                   : null,
               boxShadow: activeShadows,
             )
           : const BoxDecoration(),
-      child: widget.child,
+      child: child,
     );
 
-    if (material != null) {
+    if (effectiveMaterial != null) {
       surface = LumenSurface(
-        material: material.copyWith(
-          color: material.color ?? background,
-          borderRadius: material.borderRadius ??
+        material: effectiveMaterial.copyWith(
+          color: effectiveMaterial.color ?? background,
+          borderRadius: effectiveMaterial.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
-          border: widget.showBorder
-              ? material.border ?? Border.all(color: theme.colors.border)
+          border: showBorder
+              ? effectiveMaterial.border ?? Border.all(color: theme.colors.border)
               : const Border.fromBorderSide(BorderSide.none),
-          shadows: material.shadows.isEmpty
+          shadows: effectiveMaterial.shadows.isEmpty
               ? activeShadows
-              : material.shadows,
+              : effectiveMaterial.shadows,
         ),
         child: surface,
       );
     }
 
+    return surface;
+  }
+}
+
+enum LumenCardElevation { none, low, medium }
+
+class _InteractiveLumenCard extends StatefulWidget {
+  const _InteractiveLumenCard({required this.card});
+
+  final LumenCard card;
+
+  @override
+  State<_InteractiveLumenCard> createState() => _InteractiveLumenCardState();
+}
+
+class _InteractiveLumenCardState extends State<_InteractiveLumenCard> {
+  bool _hovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final card = widget.card;
+    final theme = LumenTheme.of(context);
+
     return Semantics(
-      button: interactive,
-      enabled: interactive,
+      button: true,
+      enabled: true,
       child: LumenControlFocus(
-        enabled: interactive,
-        onActivate: widget.onTap,
+        enabled: true,
+        onActivate: card.onTap,
         borderRadius: theme.radius.lg,
         child: MouseRegion(
-          cursor: interactive
-              ? SystemMouseCursors.click
-              : SystemMouseCursors.basic,
+          cursor: SystemMouseCursors.click,
           onEnter: (_) {
-            if (interactive) setState(() => _hovered = true);
+            if (!_hovered) setState(() => _hovered = true);
           },
           onExit: (_) {
             if (_hovered) setState(() => _hovered = false);
           },
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: widget.onTap,
-            child: surface,
+            onTap: card.onTap,
+            child: card._buildSurface(theme, hovered: _hovered),
           ),
         ),
       ),
