@@ -25,10 +25,10 @@ class LumenSurface extends StatelessWidget {
 
     // Avoid collecting MediaQuery, View and Directionality data when the
     // application has not installed an optional renderer.
-    if (renderer != null) {
+    if (theme != null && renderer != null) {
       final renderingContext = LumenRenderingContext.fromContext(
         context,
-        brightness: theme!.isDark ? Brightness.dark : Brightness.light,
+        brightness: theme.isDark ? Brightness.dark : Brightness.light,
         reduceMotion: theme.reduceMotion,
       );
       if (renderer.canRender(material, renderingContext)) {

@@ -1,9 +1,11 @@
 # Lumen Glass
 
-Lumen Glass is Lumen's native Liquid Glass rendering engine. The rendering
+Lumen Glass is Lumen's optional glass-rendering extension. Its rendering
 pipeline, geometry passes, shader programs, fallback renderer, and composition
-widgets live inside this package. It does **not** depend on or import the
-upstream `liquid_glass_renderer` package at runtime.
+widgets live inside this package. A private Lumen adapter isolates the vendored
+engine; application code uses Lumen-owned configuration types. The package
+does **not** depend on or import the upstream `liquid_glass_renderer` package
+at runtime.
 
 The implementation is derived from
 [flutter_liquid_glass](https://github.com/whynotmake-it/flutter_liquid_glass),
@@ -45,7 +47,7 @@ final theme = LumenThemeData.light(
 
 ```dart
 LumenGlassLayer(
-  settings: const LumenGlassSettings(),
+  settings: const LumenGlassSettings(blurSigma: 6),
   child: LumenGlassBlendGroup(
     blend: 20,
     child: Row(
@@ -60,7 +62,9 @@ LumenGlassLayer(
 
 Use `LumenGlassCapture` for bounded nested glass-on-glass scenes and
 `LumenGlassVisibility` to control the visibility of a glass subtree without
-removing its layout. 
+removing its layout. Configure surfaces with `LumenGlassSettings` and
+`LumenGlassAppearance`; application code does not need engine-specific types.
+
 ## Startup precache
 
 ```dart
@@ -77,7 +81,7 @@ work.
 ## Rendering and fallback
 
 Full geometry refraction requires Flutter GPU and Impeller on supported native
-targets. The engine uses its in-package FakeGlass renderer when real GPU
+targets. The engine uses its in-package lightweight glass fallback when full GPU
 rendering is unavailable, including web and unsupported backends. The fallback
 retains a glass-like appearance with blur, tint, glints, borders, and shadows,
 but not geometric refraction or dispersion.
