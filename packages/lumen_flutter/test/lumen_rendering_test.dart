@@ -41,6 +41,32 @@ void main() {
       expect(updated.blurSigma, 20);
       expect(updated.opacity, 0.7);
     });
+
+    test('copyWith can clear nullable material values', () {
+      const extensionData = _TestMaterialExtensionData();
+      const material = LumenMaterialDefinition(
+        type: LumenMaterialType.glass,
+        color: Color(0xFF123456),
+        blurSigma: 12,
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+        border: Border.fromBorderSide(BorderSide(color: Color(0xFF000000))),
+        extensionData: extensionData,
+      );
+
+      final updated = material.copyWith(
+        clearColor: true,
+        clearBlurSigma: true,
+        clearBorderRadius: true,
+        clearBorder: true,
+        clearExtensionData: true,
+      );
+
+      expect(updated.color, isNull);
+      expect(updated.blurSigma, isNull);
+      expect(updated.borderRadius, isNull);
+      expect(updated.border, isNull);
+      expect(updated.extensionData, isNull);
+    });
   });
 
   group('LumenSurface', () {
