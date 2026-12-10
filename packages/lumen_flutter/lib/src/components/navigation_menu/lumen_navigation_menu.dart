@@ -63,13 +63,14 @@ class LumenNavigationMenu extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: children,
     );
-    if (material != null) {
+    final effectiveMaterial = material ?? theme.surfaceMaterial;
+    if (effectiveMaterial != null) {
       navigation = LumenSurface(
-        material: material!.copyWith(
-          borderRadius: material!.borderRadius ??
+        material: effectiveMaterial.copyWith(
+          borderRadius: effectiveMaterial.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
-          color: material!.color ?? theme.colors.surface,
-          border: material!.border ??
+          color: effectiveMaterial.color ?? theme.colors.surface,
+          border: effectiveMaterial.border ??
               Border.all(color: theme.colors.border),
         ),
         child: navigation,

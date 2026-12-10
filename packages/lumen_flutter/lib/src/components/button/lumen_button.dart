@@ -94,7 +94,7 @@ class _LumenButtonState extends State<LumenButton> {
       width: widget.fullWidth ? double.infinity : null,
       constraints: const BoxConstraints(minHeight: 44),
       padding: padding,
-      decoration: widget.material == null
+      decoration: (widget.material ?? theme.surfaceMaterial) == null
           ? BoxDecoration(
               color: background,
               borderRadius: BorderRadius.circular(theme.radius.md),
@@ -131,7 +131,7 @@ class _LumenButtonState extends State<LumenButton> {
       ),
     );
 
-    final material = widget.material;
+    final material = widget.material ?? theme.surfaceMaterial;
     if (material != null) {
       surface = LumenSurface(
         material: material.copyWith(

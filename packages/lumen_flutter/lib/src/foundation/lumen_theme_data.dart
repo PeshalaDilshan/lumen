@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 
+import '../materials/lumen_material_definition.dart';
 import '../rendering/surface_renderer.dart';
 import 'lumen_breakpoints.dart';
 import 'lumen_color_scheme.dart';
@@ -30,6 +31,7 @@ class LumenThemeData {
     this.motionDuration = const Duration(milliseconds: 180),
     this.reduceMotion = false,
     this.surfaceRenderer,
+    this.surfaceMaterial,
   });
 
   final LumenStyle style;
@@ -49,6 +51,11 @@ class LumenThemeData {
   /// Core remains fully functional when this is null.
   final LumenSurfaceRenderer? surfaceRenderer;
 
+  /// Optional default material applied by Lumen components that expose a
+  /// surface. Extensions can use this to enable a consistent visual treatment
+  /// across cards, buttons, navigation surfaces, and overlays.
+  final LumenMaterialDefinition? surfaceMaterial;
+
   bool get isDark => brightness == LumenBrightness.dark;
 
   Duration get effectiveMotionDuration =>
@@ -58,12 +65,14 @@ class LumenThemeData {
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
     LumenSurfaceRenderer? surfaceRenderer,
+    LumenMaterialDefinition? surfaceMaterial,
   }) {
     return LumenThemeData.fromStyle(
       style: style,
       brightness: LumenBrightness.light,
       colors: colors,
       surfaceRenderer: surfaceRenderer,
+      surfaceMaterial: surfaceMaterial,
     );
   }
 
@@ -92,6 +101,7 @@ class LumenThemeData {
     Duration motionDuration = const Duration(milliseconds: 180),
     bool reduceMotion = false,
     LumenSurfaceRenderer? surfaceRenderer,
+    LumenMaterialDefinition? surfaceMaterial,
   }) {
     final base = brightness == LumenBrightness.dark
         ? LumenColorScheme.dark
@@ -110,6 +120,7 @@ class LumenThemeData {
       motionDuration: motionDuration,
       reduceMotion: reduceMotion,
       surfaceRenderer: surfaceRenderer,
+      surfaceMaterial: surfaceMaterial,
     );
   }
 
@@ -126,6 +137,7 @@ class LumenThemeData {
     Duration? motionDuration,
     bool? reduceMotion,
     LumenSurfaceRenderer? surfaceRenderer,
+    LumenMaterialDefinition? surfaceMaterial,
   }) {
     return LumenThemeData(
       style: style ?? this.style,
@@ -140,6 +152,7 @@ class LumenThemeData {
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
       surfaceRenderer: surfaceRenderer ?? this.surfaceRenderer,
+      surfaceMaterial: surfaceMaterial ?? this.surfaceMaterial,
     );
   }
 

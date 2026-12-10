@@ -34,6 +34,7 @@ class LumenOverlaySurface extends StatelessWidget {
     final theme = LumenTheme.of(context);
     final radius = borderRadius ?? BorderRadius.circular(theme.radius.lg);
     final resolvedRadius = radius.resolve(Directionality.of(context));
+    final effectiveMaterial = material ?? theme.surfaceMaterial;
     final shadows = switch (elevation) {
       0 => const <BoxShadow>[],
       1 => theme.shadows.level1,
@@ -52,7 +53,7 @@ class LumenOverlaySurface extends StatelessWidget {
       child: child,
     );
 
-    if (material == null) {
+    if (effectiveMaterial == null) {
       return Container(
         width: width,
         padding: padding,
@@ -72,12 +73,12 @@ class LumenOverlaySurface extends StatelessWidget {
     }
 
     return LumenSurface(
-      material: material!.copyWith(
-        color: material!.color ?? theme.colors.surface,
-        borderRadius: material!.borderRadius ?? resolvedRadius,
-        border: material!.border ??
+      material: effectiveMaterial.copyWith(
+        color: effectiveMaterial.color ?? theme.colors.surface,
+        borderRadius: effectiveMaterial.borderRadius ?? resolvedRadius,
+        border: effectiveMaterial.border ??
             Border.all(color: theme.colors.border),
-        shadows: material!.shadows.isEmpty ? shadows : material!.shadows,
+        shadows: effectiveMaterial.shadows.isEmpty ? shadows : material!.shadows,
       ),
       child: content,
     );

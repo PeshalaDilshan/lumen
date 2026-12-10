@@ -49,7 +49,7 @@ class _LumenCardState extends State<LumenCard> {
             widget.elevation == LumenCardElevation.none
         ? theme.shadows.level1
         : shadows;
-    final material = widget.material;
+    final material = widget.material ?? theme.surfaceMaterial;
     final background = _hovered && interactive
         ? theme.colors.accent
         : theme.colors.surface;
