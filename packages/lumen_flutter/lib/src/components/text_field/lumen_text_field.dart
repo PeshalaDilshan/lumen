@@ -1,3 +1,6 @@
+import 'package:flutter/cupertino.dart'
+    show cupertinoDesktopTextSelectionControls, cupertinoTextSelectionControls;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -27,6 +30,7 @@ class LumenTextField extends StatefulWidget {
     this.maxLines = 1,
     this.prefix,
     this.suffix,
+    this.selectionControls,
     super.key,
   }) : assert(minLines == null || maxLines == null || minLines <= maxLines);
 
@@ -53,6 +57,7 @@ class LumenTextField extends StatefulWidget {
   final int? maxLines;
   final Widget? prefix;
   final Widget? suffix;
+  final TextSelectionControls? selectionControls;
 
   @override
   State<LumenTextField> createState() => _LumenTextFieldState();
@@ -141,7 +146,12 @@ class _LumenTextFieldState extends State<LumenTextField> {
           ),
           SizedBox(height: theme.spacing.xs),
         ],
-        AnimatedContainer(
+        Listener(
+          behavior: HitTestBehavior.opaque,
+          onPointerDown: widget.enabled
+              ? (_) => _focusNode.requestFocus()
+              : null,
+          child: AnimatedContainer(
           duration: theme.effectiveMotionDuration,
           curve: theme.motion.standard,
           padding: widget.showDecoration
@@ -223,6 +233,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
               ],
             ],
           ),
+          ),
         ),
         if (semanticHint != null) ...[
           SizedBox(height: theme.spacing.xs),
@@ -256,6 +267,7 @@ class LumenTextArea extends StatelessWidget {
     this.minLines = 3,
     this.maxLines = 6,
     this.enabled = true,
+    this.selectionControls,
     super.key,
   });
 
@@ -274,6 +286,7 @@ class LumenTextArea extends StatelessWidget {
   final int minLines;
   final int maxLines;
   final bool enabled;
+  final TextSelectionControls? selectionControls;
 
   @override
   Widget build(BuildContext context) {
@@ -290,6 +303,7 @@ class LumenTextArea extends StatelessWidget {
       minLines: minLines,
       maxLines: maxLines,
       enabled: enabled,
+      selectionControls: selectionControls,
       keyboardType: TextInputType.multiline,
       textInputAction: TextInputAction.newline,
     );

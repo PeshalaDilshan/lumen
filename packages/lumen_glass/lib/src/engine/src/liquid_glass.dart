@@ -1,8 +1,10 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 // ignore_for_file: avoid_setters_without_getters
 
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:lumen_glass/src/engine/lumen_glass.dart';
 import 'package:lumen_glass/src/engine/src/internal/optimized_clip.dart';

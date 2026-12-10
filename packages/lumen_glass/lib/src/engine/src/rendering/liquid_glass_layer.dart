@@ -1,3 +1,4 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 // ignore_for_file: avoid_setters_without_getters, cascade_invocations
 
 import 'dart:math';
@@ -5,7 +6,8 @@ import 'dart:ui';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_shaders/flutter_shaders.dart';
 import 'package:lumen_glass/src/engine/lumen_glass.dart';

@@ -83,6 +83,23 @@ void main() {
     expect(tester.binding.focusManager.primaryFocus, isNotNull);
   });
 
+  testWidgets('select opens with keyboard and exposes its label',
+      (tester) async {
+    await tester.pumpWidget(themed(
+      LumenSelect<String>(options: options, onChanged: (_) {}),
+    ));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+
+    expect(find.text('One'), findsOneWidget);
+    final semantics = tester.getSemantics(find.bySemanticsLabel('Select an option'));
+    expect(semantics.label, 'Select an option');
+    expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
+  });
+
   testWidgets('disabled select options cannot be activated', (tester) async {
     String? selected;
     await tester.pumpWidget(themed(

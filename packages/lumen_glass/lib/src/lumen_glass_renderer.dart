@@ -49,10 +49,28 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     LumenRenderingContext context,
   ) {
     final extensionData = material.extensionData;
-    return material.type == LumenMaterialType.glass &&
-        (extensionData == null ||
-            (extensionData.extensionId == id &&
-                extensionData is LumenGlassMaterialData));
+    if (material.type != LumenMaterialType.glass ||
+        (extensionData != null &&
+            (extensionData.extensionId != id ||
+                extensionData is! LumenGlassMaterialData))) {
+      return false;
+    }
+
+    // The current geometry engine only models a uniform circular
+    // superellipse. Decline unsupported shapes so LumenSurface uses its
+    // opaque fallback instead of reaching the adapter's debug assertion.
+    final radius = material.borderRadius ?? BorderRadius.zero;
+    final values = [
+      radius.topLeft.x,
+      radius.topLeft.y,
+      radius.topRight.x,
+      radius.topRight.y,
+      radius.bottomLeft.x,
+      radius.bottomLeft.y,
+      radius.bottomRight.x,
+      radius.bottomRight.y,
+    ];
+    return values.every((value) => (value - values.first).abs() < 0.001);
   }
 
   @override

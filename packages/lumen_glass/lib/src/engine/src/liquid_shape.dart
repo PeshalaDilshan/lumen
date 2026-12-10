@@ -1,5 +1,7 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:lumen_glass/src/engine/lumen_glass.dart';
 import 'package:meta/meta.dart';
 

@@ -11,6 +11,7 @@ class LumenMenuAnchor extends StatefulWidget {
     required this.menuBuilder,
     this.width,
     this.enabled = true,
+    this.semanticLabel,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class LumenMenuAnchor extends StatefulWidget {
   final Widget Function(BuildContext context, VoidCallback close) menuBuilder;
   final double? width;
   final bool enabled;
+  final String? semanticLabel;
 
   @override
   State<LumenMenuAnchor> createState() => _LumenMenuAnchorState();
@@ -32,6 +34,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   final FocusScopeNode _menuFocusScopeNode =
       FocusScopeNode(debugLabel: 'Lumen menu');
   bool _isOpen = false;
+  bool _isTriggerFocused = false;
   bool _alignRight = false;
   bool _openAbove = false;
   double _menuWidth = 240;
@@ -206,10 +209,27 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
             button: true,
             enabled: widget.enabled,
             expanded: _isOpen,
+            label: widget.semanticLabel,
             child: Focus(
               canRequestFocus: widget.enabled,
               focusNode: _triggerFocusNode,
-              child: widget.builder(context, _isOpen, _toggle),
+              onFocusChange: (focused) {
+                if (_isTriggerFocused != focused) {
+                  setState(() => _isTriggerFocused = focused);
+                }
+              },
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: _isTriggerFocused
+                        ? theme.colors.focus
+                        : const Color(0x00000000),
+                    width: 2,
+                  ),
+                  borderRadius: BorderRadius.circular(theme.radius.md),
+                ),
+                child: widget.builder(context, _isOpen, _toggle),
+              ),
             ),
           ),
         ),
