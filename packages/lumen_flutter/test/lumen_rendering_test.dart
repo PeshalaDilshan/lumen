@@ -109,10 +109,23 @@ void main() {
         ),
       );
 
+      final card = find.byType(LumenCard);
       expect(find.text('Static card'), findsOneWidget);
-      expect(find.byType(FocusableActionDetector), findsNothing);
-      expect(find.byType(MouseRegion), findsNothing);
-      expect(find.byType(GestureDetector), findsNothing);
+      expect(
+        find.descendant(
+          of: card,
+          matching: find.byType(FocusableActionDetector),
+        ),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: card, matching: find.byType(MouseRegion)),
+        findsNothing,
+      );
+      expect(
+        find.descendant(of: card, matching: find.byType(GestureDetector)),
+        findsNothing,
+      );
     });
 
     testWidgets('interactive cards retain pointer and keyboard handling',
@@ -127,9 +140,22 @@ void main() {
         ),
       );
 
-      expect(find.byType(FocusableActionDetector), findsOneWidget);
-      expect(find.byType(MouseRegion), findsOneWidget);
-      expect(find.byType(GestureDetector), findsOneWidget);
+      final card = find.byType(LumenCard);
+      expect(
+        find.descendant(
+          of: card,
+          matching: find.byType(FocusableActionDetector),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: card, matching: find.byType(MouseRegion)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: card, matching: find.byType(GestureDetector)),
+        findsOneWidget,
+      );
     });
 
     testWidgets('LumenCard opts into the theme surface material', (tester) async {

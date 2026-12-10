@@ -2,8 +2,15 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 import 'package:lumen_glass/lumen_glass.dart';
+import 'package:lumen_glass/src/engine/src/shaders.dart' as engine_shaders;
 
 void main() {
+  setUpAll(() {
+    // Package-local tests run from this package root. Published applications
+    // use the standard packages/lumen_glass/ asset prefix.
+    engine_shaders.isLocalTest = true;
+  });
+
   group('LumenGlassMaterial', () {
     test('regular preset uses the adaptive Regular variant', () {
       final material = LumenGlassMaterial.regular.toDefinition();
@@ -134,23 +141,29 @@ void main() {
     });
 
     test('loads and caches the bundled edge-highlight program', () async {
-      const library = LumenGlassShaderLibrary();
+      const library = LumenGlassShaderLibrary(
+        edgeHighlightAsset: 'shaders/glass_edge_highlight.frag',
+        refractionAsset: 'shaders/glass_refraction.frag',
+      );
       final first = await library.loadEdgeHighlight();
       final second = await library.loadEdgeHighlight();
       expect(identical(first, second), isTrue);
       expect(
-        library.isLoaded(LumenGlassShaderLibrary.edgeHighlightAssetPath),
+        library.isLoaded('shaders/glass_edge_highlight.frag'),
         isTrue,
       );
     });
 
     test('loads and caches the refraction program', () async {
-      const library = LumenGlassShaderLibrary();
+      const library = LumenGlassShaderLibrary(
+        edgeHighlightAsset: 'shaders/glass_edge_highlight.frag',
+        refractionAsset: 'shaders/glass_refraction.frag',
+      );
       final first = await library.loadRefraction();
       final second = await library.loadRefraction();
       expect(identical(first, second), isTrue);
       expect(
-        library.isLoaded(LumenGlassShaderLibrary.refractionAssetPath),
+        library.isLoaded('shaders/glass_refraction.frag'),
         isTrue,
       );
     });
