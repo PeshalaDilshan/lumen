@@ -204,7 +204,7 @@ Current repository validation uses Flutter **3.47.1** on the stable channel.
 Package constraints are authoritative:
 - `lumen_flutter`: Dart `>=3.4.0 <4.0.0`, Flutter `>=3.47.1`.
 - `lumen_glass`: Dart `>=3.12.0 <4.0.0`, Flutter `>=3.47.0`.
-- Both package examples require Flutter `>=3.47.0`.
+- Both package examples require Flutter `>=3.47.1`.
 
 Do not raise an SDK constraint casually. Before using a newer API, verify the minimum declared SDK supports it. If a change genuinely requires a higher minimum, update the relevant pubspec, documentation, examples, and CI version coherently, and explain the compatibility impact.
 
