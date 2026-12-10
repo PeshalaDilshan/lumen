@@ -22,20 +22,29 @@ class LumenSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.maybeOf(context);
     final renderer = theme?.surfaceRenderer;
+    final elevationShadows = switch (material.elevation) {
+      <= 0 => const <BoxShadow>[],
+      <= 1 => theme?.shadows.level1 ?? const <BoxShadow>[],
+      <= 2 => theme?.shadows.level2 ?? const <BoxShadow>[],
+      _ => theme?.shadows.level3 ?? const <BoxShadow>[],
+    };
+    final resolvedMaterial = material.shadows.isEmpty
+        ? material.copyWith(shadows: elevationShadows)
+        : material;
 
     Widget buildFallback() {
       // A glass material must remain legible when its optional renderer is
       // absent. Use a stable, mostly opaque core surface rather than silently
       // rendering a transparent box.
-      final isGlass = material.type == LumenMaterialType.glass;
-      final fallbackColor = material.color ??
+      final isGlass = resolvedMaterial.type == LumenMaterialType.glass;
+      final fallbackColor = resolvedMaterial.color ??
           (isGlass
               ? theme?.colors.surface ?? const Color(0xFFF7F8FC)
               : null);
-      final fallbackOpacity = isGlass && material.opacity < 0.72
+      final fallbackOpacity = isGlass && resolvedMaterial.opacity < 0.72
           ? 0.94
-          : material.opacity;
-      final fallbackBorder = material.border ??
+          : resolvedMaterial.opacity;
+      final fallbackBorder = resolvedMaterial.border ??
           (isGlass
               ? Border.all(
                   color: theme?.colors.border ?? const Color(0x44909090),
@@ -43,9 +52,9 @@ class LumenSurface extends StatelessWidget {
               : null);
 
       Widget content = child;
-      if (material.clipContent && material.borderRadius != null) {
+      if (resolvedMaterial.clipContent && resolvedMaterial.borderRadius != null) {
         content = ClipRRect(
-          borderRadius: material.borderRadius!,
+          borderRadius: resolvedMaterial.borderRadius!,
           child: content,
         );
       }
@@ -55,9 +64,9 @@ class LumenSurface extends StatelessWidget {
           color: fallbackColor == null
               ? null
               : fallbackColor.withOpacity(fallbackOpacity),
-          borderRadius: material.borderRadius,
+          borderRadius: resolvedMaterial.borderRadius,
           border: fallbackBorder,
-          boxShadow: material.shadows,
+          boxShadow: resolvedMaterial.shadows,
         ),
         child: content,
       );
@@ -83,13 +92,13 @@ class LumenSurface extends StatelessWidget {
           brightness: theme.isDark ? Brightness.dark : Brightness.light,
           reduceMotion: theme.reduceMotion,
         );
-        if (!renderer.canRender(material, renderingContext)) {
+        if (!renderer.canRender(resolvedMaterial, renderingContext)) {
           return buildFallback();
         }
 
         return renderer.buildSurface(
           context: context,
-          material: material,
+          material: resolvedMaterial,
           renderingContext: renderingContext,
           child: child,
         );
