@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
@@ -27,11 +26,8 @@ void main() {
     expect(focusNode.hasFocus, isTrue);
   });
 
-  testWidgets('text field provides selection handles and a context menu',
+  testWidgets('text field configures selection controls and a context menu',
       (tester) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
-
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.light(),
