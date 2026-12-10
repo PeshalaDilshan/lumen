@@ -12,12 +12,13 @@ topics:
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
-  flutter: ">=3.27.0"
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
   lumen_flutter: ^0.1.0
+  liquid_glass_renderer: 1.0.0-dev.3
 
 dev_dependencies:
   flutter_test:
