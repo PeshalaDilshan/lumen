@@ -187,7 +187,7 @@ class _LumenButtonState extends State<LumenButton> {
         actions: <Type, Action<Intent>>{
           ActivateIntent: CallbackAction<ActivateIntent>(
             onInvoke: (intent) {
-              widget.onPressed?.call();
+              if (_enabled) widget.onPressed?.call();
               return null;
             },
           ),
