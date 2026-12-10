@@ -22,8 +22,6 @@ void main() {
     expect(renderer.capabilities.lighting, isFalse);
     expect(renderer.capabilities.shaders, isFalse);
   });
-}
-
   testWidgets('LumenButton uses the configured Glass renderer', (tester) async {
     await tester.pumpWidget(
       LumenTheme(
@@ -46,3 +44,5 @@ void main() {
     expect(find.byType(BackdropFilter), findsOneWidget);
     expect(find.text('Glass button'), findsOneWidget);
   });
+
+}
