@@ -33,7 +33,8 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
 
     // Full geometric refraction is only reported after the Flutter GPU
     // geometry bundle has actually initialized on a supported backend.
-    if (LumenGlassEngineAdapter.supportsNativeRefraction) {
+    if (settings.refractionAmount != 0 &&
+        LumenGlassEngineAdapter.supportsNativeRefraction) {
       features
         ..add(LumenRenderingFeature.shaders)
         ..add(LumenRenderingFeature.refraction);

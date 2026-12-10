@@ -38,7 +38,7 @@ final class LumenGlassSettings {
 
   /// Apple-inspired Regular or Clear optical profile.
   ///
-  /// Every glass shape inside one [LumenGlassLayer] must use the same variant.
+  /// Every glass shape inside one `LumenGlassLayer` must use the same variant.
   final LumenGlassVariant variant;
 
   /// Width of the refracting bevel in logical pixels.
@@ -107,4 +107,37 @@ final class LumenGlassSettings {
       tintAmount: tintAmount ?? this.tintAmount,
     );
   }
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LumenGlassSettings &&
+          variant == other.variant &&
+          refractionHeight == other.refractionHeight &&
+          refractionAmount == other.refractionAmount &&
+          refractionFitsShape == other.refractionFitsShape &&
+          backdropShrink == other.backdropShrink &&
+          blurSigma == other.blurSigma &&
+          dispersion == other.dispersion &&
+          highlight == other.highlight &&
+          contourStrength == other.contourStrength &&
+          contourDirectionality == other.contourDirectionality &&
+          bevelShadowStrength == other.bevelShadowStrength &&
+          tintAmount == other.tintAmount;
+
+  @override
+  int get hashCode => Object.hash(
+        variant,
+        refractionHeight,
+        refractionAmount,
+        refractionFitsShape,
+        backdropShrink,
+        blurSigma,
+        dispersion,
+        highlight,
+        contourStrength,
+        contourDirectionality,
+        bevelShadowStrength,
+        tintAmount,
+      );
 }

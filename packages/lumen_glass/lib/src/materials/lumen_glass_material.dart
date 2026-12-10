@@ -23,7 +23,7 @@ final class LumenGlassMaterialData implements LumenMaterialExtensionData {
 final class LumenGlassMaterial {
   const LumenGlassMaterial({
     this.variant = LumenGlassVariant.regular,
-    this.tint = const Color(0xFFF7F8FC),
+    this.tint,
     this.tintOpacity = 0.12,
     this.blurSigma,
     this.borderColor,

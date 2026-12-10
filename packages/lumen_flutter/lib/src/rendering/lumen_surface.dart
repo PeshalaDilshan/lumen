@@ -49,8 +49,9 @@ class LumenSurface extends StatelessWidget {
         (isGlass
             ? theme?.colors.surface ?? const Color(0xFFF7F8FC)
             : null);
-    final fallbackOpacity =
-        isGlass && material.color == null ? 0.94 : material.opacity;
+    final fallbackOpacity = isGlass && material.opacity < 0.72
+        ? 0.94
+        : material.opacity;
     final fallbackBorder = material.border ??
         (isGlass
             ? Border.all(
