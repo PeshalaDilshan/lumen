@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 
-/// Directional lighting and depth cues for Liquid Glass surfaces.
+/// Directional lighting and depth cues for a glass surface.
 class LumenGlassLighting {
   const LumenGlassLighting({
     this.highlightColor = const Color(0xFFFFFFFF),
@@ -18,23 +18,27 @@ class LumenGlassLighting {
 
   final Color highlightColor;
   final double highlightOpacity;
+
   /// Normalized direction from which the key light appears to hit the glass.
   final Offset lightDirection;
+
   /// Width of the illuminated rim as a fraction of the surface dimensions.
   final double edgeWidth;
+
   final Color shadowColor;
   final double shadowOpacity;
   final double shadowBlurRadius;
   final Offset shadowOffset;
 
-  Border createHighlightBorder() => Border.all(
-        color: highlightColor.withOpacity(highlightOpacity),
-      );
+  Border createHighlightBorder() {
+    return Border.all(color: highlightColor.withOpacity(highlightOpacity));
+  }
 
   List<BoxShadow> createShadows() {
     if (shadowOpacity == 0 || shadowBlurRadius == 0) {
       return const <BoxShadow>[];
     }
+
     return [
       BoxShadow(
         color: shadowColor.withOpacity(shadowOpacity),

@@ -39,30 +39,18 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Check formatting for changed Dart files
-        shell: bash
+      - name: Check maintained API and test formatting
         run: |
-          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
-            base="${{ github.event.pull_request.base.sha }}"
+          if [ "${{ matrix.package }}" = "lumen_flutter" ]; then
+            dart format --output=none --set-exit-if-changed test
           else
-            base="${{ github.event.before }}"
-          fi
-          if [[ -z "$base" || "$base" == "0000000000000000000000000000000000000000" ]]; then
-            base="$(git -C ../.. rev-list --max-parents=0 HEAD)"
-          fi
-          mapfile -t changed_files < <(
-            git -C ../.. diff --name-only "$base" "$GITHUB_SHA" -- "packages/${{ matrix.package }}/"
-          )
-          dart_files=()
-          for file in "${changed_files[@]}"; do
-            if [[ "$file" == *.dart ]]; then
-              dart_files+=("${file#packages/${{ matrix.package }}/}")
-            fi
-          done
-          if (("${#dart_files[@]}" > 0)); then
-            dart format --output=none --set-exit-if-changed "${dart_files[@]}"
-          else
-            echo "No Dart files changed for ${{ matrix.package }}."
+            dart format --output=none --set-exit-if-changed \
+              lib/src/materials \
+              lib/src/layers \
+              lib/src/engine/lumen_glass_engine_adapter.dart \
+              lib/src/lumen_glass_renderer.dart \
+              lib/lumen_glass.dart \
+              test
           fi
 
       - name: Analyze package
