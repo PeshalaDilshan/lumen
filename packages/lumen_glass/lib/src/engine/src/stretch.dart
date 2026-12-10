@@ -1,3 +1,4 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
