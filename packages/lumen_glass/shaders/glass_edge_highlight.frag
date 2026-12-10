@@ -3,21 +3,38 @@
 uniform vec2 uSize;
 uniform float uHighlightStrength;
 uniform float uEdgeWidth;
+uniform vec2 uLightDirection;
+uniform vec3 uHighlightColor;
 
 out vec4 fragColor;
 
 void main() {
   vec2 size = max(uSize, vec2(1.0));
   vec2 uv = FlutterFragCoord().xy / size;
+  float left = uv.x;
+  float right = 1.0 - uv.x;
+  float top = uv.y;
+  float bottom = 1.0 - uv.y;
+  float edgeDistance = min(min(left, right), min(top, bottom));
 
-  float edgeDistance = min(
-    min(uv.x, 1.0 - uv.x),
-    min(uv.y, 1.0 - uv.y)
+  vec2 edgeNormal = vec2(0.0);
+  if (edgeDistance == left) edgeNormal = vec2(1.0, 0.0);
+  else if (edgeDistance == right) edgeNormal = vec2(-1.0, 0.0);
+  else if (edgeDistance == top) edgeNormal = vec2(0.0, 1.0);
+  else edgeNormal = vec2(0.0, -1.0);
+
+  float edgeMask = 1.0 - smoothstep(
+    0.0, max(uEdgeWidth, 0.001), edgeDistance
   );
-  float edgeMask = 1.0 - smoothstep(0.0, max(uEdgeWidth, 0.001), edgeDistance);
-  float upperLight = 1.0 - smoothstep(0.0, 0.72, uv.y);
-  float alpha = edgeMask * mix(0.48, 1.0, upperLight) * uHighlightStrength;
+  vec2 lightDirection = normalize(uLightDirection);
+  float directional = max(dot(edgeNormal, lightDirection), 0.0);
+  float topSheen = (1.0 - smoothstep(0.0, 0.68, uv.y)) * 0.22;
+  float specular = pow(directional, 1.35);
+  float alpha = clamp(
+    edgeMask * (specular + topSheen) * uHighlightStrength,
+    0.0,
+    1.0
+  );
 
-  // Flutter runtime-effect output uses premultiplied alpha.
-  fragColor = vec4(vec3(alpha), alpha);
+  fragColor = vec4(uHighlightColor * alpha, alpha);
 }

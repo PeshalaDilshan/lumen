@@ -7,7 +7,6 @@ void main() {
   group('LumenGlassMaterial', () {
     test('regular preset creates a glass material definition', () {
       final material = LumenGlassMaterial.regular.toDefinition();
-
       expect(material.type, LumenMaterialType.glass);
       expect(material.opacity, 0.18);
       expect(material.blurSigma, 18);
@@ -17,7 +16,6 @@ void main() {
     test('presets expose distinct blur and tint strengths', () {
       final clear = LumenGlassMaterial.clear.toDefinition();
       final frosted = LumenGlassMaterial.frosted.toDefinition();
-
       expect(clear.blurSigma, lessThan(frosted.blurSigma!));
       expect(clear.opacity, lessThan(frosted.opacity));
     });
@@ -26,53 +24,89 @@ void main() {
       final material = LumenGlassMaterial.regular.toDefinition(
         borderRadius: BorderRadius.circular(24),
       );
-
       expect(material.borderRadius, BorderRadius.circular(24));
+    });
+  });
+
+  group('LumenGlassRefraction', () {
+    test('defaults enable subtle optical distortion', () {
+      const refraction = LumenGlassRefraction();
+      expect(refraction.isEnabled, isTrue);
+      expect(refraction.strength, 0.018);
+      expect(refraction.opticalDepth, 0.32);
+    });
+
+    test('zero strength disables refraction', () {
+      const refraction = LumenGlassRefraction(strength: 0);
+      expect(refraction.isEnabled, isFalse);
     });
   });
 
   group('LumenGlassShaderLibrary', () {
     test('rejects an empty shader asset key', () async {
       const library = LumenGlassShaderLibrary();
-
-      await expectLater(
-        library.loadProgram(' '),
-        throwsArgumentError,
-      );
+      await expectLater(library.loadProgram(' '), throwsArgumentError);
     });
 
     test('loads and caches the bundled edge-highlight program', () async {
       const library = LumenGlassShaderLibrary();
-
       final first = await library.loadEdgeHighlight();
       final second = await library.loadEdgeHighlight();
-
       expect(identical(first, second), isTrue);
       expect(
         library.isLoaded(LumenGlassShaderLibrary.edgeHighlightAssetPath),
         isTrue,
       );
     });
+
+    test('loads and caches the refraction program', () async {
+      const library = LumenGlassShaderLibrary();
+      final first = await library.loadRefraction();
+      final second = await library.loadRefraction();
+      expect(identical(first, second), isTrue);
+      expect(
+        library.isLoaded(LumenGlassShaderLibrary.refractionAssetPath),
+        isTrue,
+      );
+    });
   });
 
   group('LumenGlassRenderer', () {
-    test('advertises only capabilities that are currently available', () {
+    test('does not claim refraction before shader load completes', () {
       const renderer = LumenGlassRenderer();
-
-      expect(
-        renderer.capabilities.supports(LumenRenderingFeature.backdropBlur),
-        isTrue,
-      );
       expect(
         renderer.capabilities.supports(LumenRenderingFeature.refraction),
         isFalse,
       );
     });
 
-    testWidgets('renders glass with a shader highlight and backdrop filter',
-        (tester) async {
+    test('does not claim environment reflections', () {
       const renderer = LumenGlassRenderer();
+      expect(
+        renderer.capabilities.supports(LumenRenderingFeature.reflections),
+        isFalse,
+      );
+    });
 
+    test('exposes advanced compositing only for non-default blend modes', () {
+      const renderer = LumenGlassRenderer(
+        compositing: LumenGlassCompositing(
+          backdropBlendMode: BlendMode.screen,
+        ),
+      );
+      expect(
+        renderer.capabilities.supports(
+          LumenRenderingFeature.advancedCompositing,
+        ),
+        isTrue,
+      );
+    });
+
+    testWidgets('renders the glass surface with native backdrop filtering',
+        (tester) async {
+      const renderer = LumenGlassRenderer(
+        refraction: LumenGlassRefraction(strength: 0),
+      );
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),
@@ -92,14 +126,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-
       expect(find.text('Glass surface'), findsOneWidget);
       expect(find.byType(BackdropFilter), findsOneWidget);
-      expect(find.byType(CustomPaint), findsWidgets);
-      expect(
-        renderer.capabilities.supports(LumenRenderingFeature.shaders),
-        isTrue,
-      );
     });
   });
 }

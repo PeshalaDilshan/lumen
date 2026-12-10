@@ -13,60 +13,59 @@ shader assets, and the renderer that existing components can use.
       lumen_glass: ^0.1.0
 
 During monorepo development, pubspec_overrides.yaml resolves lumen_flutter
-to its sibling package. Do not publish that override as part of a package release.
+to its sibling package. Do not publish that override as part of a release.
 
 ## Configure the renderer
 
+    import 'package:flutter/widgets.dart';
     import 'package:lumen_flutter/lumen_flutter.dart';
     import 'package:lumen_glass/lumen_glass.dart';
 
     final theme = LumenThemeData.light(
-      surfaceRenderer: const LumenGlassRenderer(),
+      surfaceRenderer: const LumenGlassRenderer(
+        refraction: LumenGlassRefraction(
+          strength: 0.018,
+          opticalDepth: 0.32,
+        ),
+        lighting: LumenGlassLighting(
+          lightDirection: Offset(-0.55, -0.84),
+          highlightOpacity: 0.22,
+        ),
+      ),
       surfaceMaterial: LumenGlassMaterial.regular.toDefinition(),
     );
 
-## Apply a glass material to existing components
+## Refraction
 
-    LumenApp(
-      theme: theme,
-      home: LumenCard(
-        material: LumenGlassMaterial.frosted.toDefinition(),
-        child: const Text('A glass card'),
-      ),
-    );
+The refraction engine uses a Flutter fragment shader as a backdrop image
+filter. It samples the backdrop, bends sample coordinates toward the lens
+perimeter, applies subtle optical-depth attenuation, and optionally separates
+RGB channels near the rim. The shader is loaded lazily and composed with the
+native blur filter. Before it is ready, or if loading fails, the renderer uses
+its ordinary blur/tint surface.
 
-The theme-level surfaceMaterial applies the material to supported Lumen
-surfaces globally, including cards, buttons, navigation menus, and shared
-overlay surfaces (dialogs, sheets, popovers, and menu panels). A component's
-explicit material property overrides the theme default.
+Flutter's shader-backed ImageFilter is currently supported by the Impeller
+renderer only. Lumen checks runtime support before creating the filter and
+falls back to native BackdropFilter blur on other backends. Refraction strength
+is normalized UV displacement, not a pixel measurement. Keep it subtle; values
+are constrained to 0–0.08. Set strength to zero to disable refraction.
 
-## Shader pipeline
+## Lighting and compositing
 
-Flutter fragment shaders are declared as package assets and compiled by the
-Flutter build pipeline. LumenGlassShaderLibrary loads programs lazily and
-shares in-flight loads through a process-wide cache. Failed loads are evicted
-from the cache so they can be retried.
+Directional edge lighting uses a separate fragment shader with configurable
+light direction, highlight color, and rim width. Static depth shadows remain
+available. Backdrop blend mode is explicit through LumenGlassCompositing,
+defaulting to BlendMode.srcOver.
 
-The bundled edge-highlight shader is applied only after it loads successfully.
-Until then (or if shader loading fails), the renderer continues with its
-BackdropFilter, tint, border, and shadow path. The renderer reports shader
-support only after the edge-highlight program has loaded successfully.
-
-    final shaderLibrary = const LumenGlassShaderLibrary();
-    final program = await shaderLibrary.loadEdgeHighlight();
-    final shaderReady = shaderLibrary.isLoaded(
-      LumenGlassShaderLibrary.edgeHighlightAssetPath,
-    );
-
-## Current rendering support
+## Current support
 
 - Flutter BackdropFilter blur.
-- Configurable tint, opacity, radius, and border.
-- Shader-driven edge illumination, loaded asynchronously with a fallback.
-- Static depth shadows.
-- Blur remains static and is not coupled to reduced-motion preferences.
+- Impeller shader-backed backdrop refraction with optical depth and subtle
+  chromatic separation.
+- Directional shader edge highlights and static depth shadows.
+- Configurable backdrop blend mode.
+- Graceful fallback when shaders are unavailable, not yet loaded, or fail.
 
-Shader-based refraction, displacement maps, environment reflections, and
-advanced multi-layer compositing are not implemented yet and are not advertised
-as supported capabilities. Shader availability is determined by successful
-program loading, not by speculative GPU model detection.
+Environment-captured reflections, displacement-map authoring, and a
+multi-pass compositor are not implemented yet. The renderer does not claim
+those capabilities.

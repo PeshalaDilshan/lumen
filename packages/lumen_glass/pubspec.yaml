@@ -26,3 +26,4 @@ dev_dependencies:
 flutter:
   shaders:
     - shaders/glass_edge_highlight.frag
+    - shaders/glass_refraction.frag
