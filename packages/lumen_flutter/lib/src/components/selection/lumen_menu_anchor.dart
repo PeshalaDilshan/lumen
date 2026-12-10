@@ -150,6 +150,35 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
     }
   }
 
+
+  Widget _triggerContent(BuildContext context, LumenThemeData theme) {
+    final trigger = Focus(
+      canRequestFocus: widget.enabled,
+      focusNode: _triggerFocusNode,
+      onFocusChange: (focused) {
+        if (_isTriggerFocused != focused) {
+          setState(() => _isTriggerFocused = focused);
+        }
+      },
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          border: Border.all(
+            color: _isTriggerFocused
+                ? theme.colors.focus
+                : const Color(0x00000000),
+            width: 2,
+          ),
+          borderRadius: BorderRadius.circular(theme.radius.md),
+        ),
+        child: widget.builder(context, _isOpen, _toggle),
+      ),
+    );
+
+    return widget.semanticLabel == null
+        ? trigger
+        : ExcludeSemantics(child: trigger);
+  }
+
   @override
   void dispose() {
     _triggerFocusNode.dispose();
@@ -206,31 +235,17 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
           key: _targetKey,
           link: _layerLink,
           child: Semantics(
+            container: widget.semanticLabel != null,
             button: true,
             enabled: widget.enabled,
             expanded: _isOpen,
             label: widget.semanticLabel,
-            child: Focus(
-              canRequestFocus: widget.enabled,
-              focusNode: _triggerFocusNode,
-              onFocusChange: (focused) {
-                if (_isTriggerFocused != focused) {
-                  setState(() => _isTriggerFocused = focused);
-                }
-              },
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: _isTriggerFocused
-                        ? theme.colors.focus
-                        : const Color(0x00000000),
-                    width: 2,
-                  ),
-                  borderRadius: BorderRadius.circular(theme.radius.md),
-                ),
-                child: widget.builder(context, _isOpen, _toggle),
-              ),
-            ),
+            focusable: widget.enabled,
+            focused: _isTriggerFocused,
+            onTap: widget.semanticLabel != null && widget.enabled
+                ? _toggle
+                : null,
+            child: _triggerContent(context, theme),
           ),
         ),
       ),
