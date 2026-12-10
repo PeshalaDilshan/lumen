@@ -46,7 +46,7 @@ jobs:
         run: flutter test
 
       - name: Validate publish archive
-        if: github.event_name == 'workflow_dispatch' && matrix.package == 'lumen_glass'
+        if: matrix.package == 'lumen_glass'
         run: dart pub publish --dry-run
 
   validate-glass-example:
