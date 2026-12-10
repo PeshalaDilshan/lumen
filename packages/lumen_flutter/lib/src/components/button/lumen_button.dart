@@ -135,14 +135,13 @@ class _LumenButtonState extends State<LumenButton> {
     if (material != null) {
       surface = LumenSurface(
         material: material.copyWith(
-          color: material.color ?? background,
+          color: background,
           borderRadius: material.borderRadius ??
               BorderRadius.circular(theme.radius.md),
-          border: material.border ??
-              Border.all(
-                color: borderColor,
-                width: _focused ? 1.5 : 1,
-              ),
+          border: _focused
+              ? Border.all(color: colors.focus, width: 1.5)
+              : material.border ??
+                  Border.all(color: borderColor),
         ),
         child: surface,
       );

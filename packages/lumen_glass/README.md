@@ -26,6 +26,7 @@ import 'package:lumen_glass/lumen_glass.dart';
 
 final theme = LumenThemeData.light(
   surfaceRenderer: const LumenGlassRenderer(),
+  surfaceMaterial: LumenGlassMaterial.regular.toDefinition(),
 );
 ```
 
@@ -41,8 +42,10 @@ LumenApp(
 );
 ```
 
-The same material integration is available on `LumenButton`,
-`LumenDialog`, `LumenSheet`, and `LumenNavigationMenu`.
+The theme-level `surfaceMaterial` applies the material to supported Lumen
+surfaces globally, including cards, buttons, navigation menus, and shared
+overlay surfaces (dialogs, sheets, popovers, and menu panels). A component's
+explicit `material` property overrides the theme default.
 
 ## Current rendering support
 

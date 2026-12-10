@@ -78,10 +78,9 @@ class _LumenCardState extends State<LumenCard> {
           color: material.color ?? background,
           borderRadius: material.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
-          border: material.border ??
-              (widget.showBorder
-                  ? Border.all(color: theme.colors.border)
-                  : null),
+          border: widget.showBorder
+              ? material.border ?? Border.all(color: theme.colors.border)
+              : const Border.fromBorderSide(BorderSide.none),
           shadows: material.shadows.isEmpty
               ? activeShadows
               : material.shadows,
