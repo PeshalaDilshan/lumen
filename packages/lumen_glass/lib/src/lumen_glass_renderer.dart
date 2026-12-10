@@ -4,29 +4,37 @@ import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
 import 'lighting/lumen_glass_lighting.dart';
+import 'shaders/lumen_glass_edge_highlight_painter.dart';
+import 'shaders/lumen_glass_shader_library.dart';
 
 /// Flutter-native Liquid Glass surface renderer.
 ///
-/// The initial engine uses backdrop filtering, tint, edge highlights and
-/// depth shadows. Shader-driven refraction and environment lighting are not
-/// advertised until their GPU pipeline is implemented and validated.
+/// The renderer uses backdrop filtering for frosting and an asynchronously
+/// loaded fragment shader for subtle edge illumination. If shader loading
+/// fails or is not yet complete, the ordinary Flutter surface remains visible.
 class LumenGlassRenderer implements LumenSurfaceRenderer {
   const LumenGlassRenderer({
     this.lighting = const LumenGlassLighting(),
+    this.shaderLibrary = const LumenGlassShaderLibrary(),
   });
 
   final LumenGlassLighting lighting;
+  final LumenGlassShaderLibrary shaderLibrary;
 
   @override
   String get id => 'lumen_glass';
 
   @override
-  LumenRenderingCapabilities get capabilities => LumenRenderingCapabilities(
-        features: const {
-          LumenRenderingFeature.backdropBlur,
-          LumenRenderingFeature.lighting,
-        },
-      );
+  LumenRenderingCapabilities get capabilities {
+    final features = <LumenRenderingFeature>{
+      LumenRenderingFeature.backdropBlur,
+      LumenRenderingFeature.lighting,
+    };
+    if (shaderLibrary.isLoaded(shaderLibrary.edgeHighlightAsset)) {
+      features.add(LumenRenderingFeature.shaders);
+    }
+    return LumenRenderingCapabilities(features: features);
+  }
 
   @override
   bool canRender(
@@ -65,17 +73,36 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     );
 
     if (blur == 0) {
-      return material.clipContent
+      surface = material.clipContent
           ? ClipRRect(borderRadius: radius, child: surface)
           : surface;
+    } else {
+      final filtered = BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+        child: surface,
+      );
+      surface = material.clipContent
+          ? ClipRRect(borderRadius: radius, child: filtered)
+          : ClipRect(child: filtered);
     }
 
-    final filtered = BackdropFilter(
-      filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-      child: surface,
+    if (lighting.highlightOpacity == 0) return surface;
+
+    return FutureBuilder<ui.FragmentProgram>(
+      future: shaderLibrary.loadEdgeHighlight(),
+      builder: (context, snapshot) {
+        final program = snapshot.data;
+        if (program == null) return surface;
+
+        return CustomPaint(
+          foregroundPainter: LumenGlassEdgeHighlightPainter(
+            program: program,
+            devicePixelRatio: renderingContext.devicePixelRatio,
+            intensity: lighting.highlightOpacity,
+          ),
+          child: surface,
+        );
+      },
     );
-    return material.clipContent
-        ? ClipRRect(borderRadius: radius, child: filtered)
-        : ClipRect(child: filtered);
   }
 }

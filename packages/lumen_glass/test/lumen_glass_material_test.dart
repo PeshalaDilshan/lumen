@@ -31,8 +31,32 @@ void main() {
     });
   });
 
+  group('LumenGlassShaderLibrary', () {
+    test('rejects an empty shader asset key', () async {
+      const library = LumenGlassShaderLibrary();
+
+      await expectLater(
+        library.loadProgram(' '),
+        throwsArgumentError,
+      );
+    });
+
+    test('loads and caches the bundled edge-highlight program', () async {
+      const library = LumenGlassShaderLibrary();
+
+      final first = await library.loadEdgeHighlight();
+      final second = await library.loadEdgeHighlight();
+
+      expect(identical(first, second), isTrue);
+      expect(
+        library.isLoaded(LumenGlassShaderLibrary.edgeHighlightAssetPath),
+        isTrue,
+      );
+    });
+  });
+
   group('LumenGlassRenderer', () {
-    test('advertises only implemented rendering capabilities', () {
+    test('advertises only capabilities that are currently available', () {
       const renderer = LumenGlassRenderer();
 
       expect(
@@ -43,13 +67,10 @@ void main() {
         renderer.capabilities.supports(LumenRenderingFeature.refraction),
         isFalse,
       );
-      expect(
-        renderer.capabilities.supports(LumenRenderingFeature.shaders),
-        isFalse,
-      );
     });
 
-    testWidgets('renders glass using a backdrop filter', (tester) async {
+    testWidgets('renders glass with a shader highlight and backdrop filter',
+        (tester) async {
       const renderer = LumenGlassRenderer();
 
       await tester.pumpWidget(
@@ -70,9 +91,15 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
 
       expect(find.text('Glass surface'), findsOneWidget);
       expect(find.byType(BackdropFilter), findsOneWidget);
+      expect(find.byType(CustomPaint), findsWidgets);
+      expect(
+        renderer.capabilities.supports(LumenRenderingFeature.shaders),
+        isTrue,
+      );
     });
   });
 }

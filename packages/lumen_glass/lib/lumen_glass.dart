@@ -4,3 +4,4 @@ library;
 export 'src/lighting/lumen_glass_lighting.dart';
 export 'src/lumen_glass_renderer.dart';
 export 'src/materials/lumen_glass_material.dart';
+export 'src/shaders/lumen_glass_shader_library.dart';
