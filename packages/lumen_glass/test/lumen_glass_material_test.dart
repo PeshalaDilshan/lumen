@@ -212,6 +212,30 @@ void main() {
       );
     });
 
+    test('declines glass materials owned by another extension', () {
+      const renderer = LumenGlassRenderer();
+      const material = LumenMaterialDefinition(
+        type: LumenMaterialType.glass,
+        extensionData: _ForeignMaterialExtensionData(),
+      );
+      const context = LumenRenderingContext(
+        brightness: Brightness.light,
+        textDirection: TextDirection.ltr,
+        devicePixelRatio: 1,
+        reduceMotion: false,
+        highContrast: false,
+      );
+
+      expect(renderer.canRender(material, context), isFalse);
+      expect(
+        renderer.canRender(
+          const LumenMaterialDefinition(type: LumenMaterialType.glass),
+          context,
+        ),
+        isTrue,
+      );
+    });
+
     test('does not report refraction when the profile disables it', () {
       const renderer = LumenGlassRenderer(
         settings: LumenGlassSettings(refractionAmount: 0),
@@ -281,4 +305,11 @@ void main() {
       expect(find.byType(LumenSurface), findsOneWidget);
     });
   });
+}
+
+class _ForeignMaterialExtensionData implements LumenMaterialExtensionData {
+  const _ForeignMaterialExtensionData();
+
+  @override
+  String get extensionId => 'another_extension';
 }
