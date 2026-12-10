@@ -64,11 +64,38 @@ jobs:
             const eventSha = context.eventName === "pull_request"
               ? context.payload.pull_request.head.sha
               : context.sha;
-            const isLatest = latestSha === eventSha;
-            core.setOutput("is_latest", String(isLatest));
-            core.info(isLatest
-              ? `Validating latest commit ${eventSha}`
-              : `Skipping stale commit ${eventSha}; latest is ${latestSha}`);
+
+            let shouldRun = latestSha === eventSha;
+            if (!shouldRun) {
+              try {
+                const { data: comparison } = await github.rest.repos.compareCommits({
+                  owner,
+                  repo,
+                  base: eventSha,
+                  head: latestSha,
+                });
+                const changedFiles = comparison.files ?? [];
+                const relevantPrefixes = ["packages/lumen_flutter/",".github/workflows/flutter-core.yml"];
+                const hasRelevantChanges = changedFiles.some(({ filename }) =>
+                  relevantPrefixes.some((path) =>
+                    path.endsWith(".yml")
+                      ? filename === path
+                      : filename.startsWith(path)
+                  )
+                );
+                // Compare responses are capped at 300 files. Run rather than
+                // risk skipping relevant validation when the diff is truncated.
+                shouldRun = !hasRelevantChanges || changedFiles.length >= 300;
+              } catch (error) {
+                core.warning(`Could not inspect newer commits; running validation: ${error.message}`);
+                shouldRun = true;
+              }
+            }
+
+            core.setOutput("is_latest", String(shouldRun));
+            core.info(shouldRun
+              ? `Validating ${eventSha}; no newer relevant changes exist`
+              : `Skipping stale commit ${eventSha}; newer relevant changes exist at ${latestSha}`);
 
   validate-core:
     name: Validate lumen_flutter (Flutter 3.47.1)
