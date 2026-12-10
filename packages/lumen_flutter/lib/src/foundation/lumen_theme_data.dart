@@ -6,8 +6,8 @@ import 'lumen_motion.dart';
 import 'lumen_radius.dart';
 import 'lumen_shadows.dart';
 import 'lumen_spacing.dart';
-import 'lumen_typography.dart';
 import '../rendering/surface_renderer.dart';
+import 'lumen_typography.dart';
 
 /// Built-in visual identities. Style is independent of brightness.
 enum LumenStyle { lumen, slate, mist, ember, sage, mono, aurora }
