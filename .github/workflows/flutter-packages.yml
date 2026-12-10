@@ -1,0 +1,44 @@
+name: Flutter Packages
+
+on:
+  push:
+    paths:
+      - "packages/**"
+      - ".github/workflows/flutter-packages.yml"
+  pull_request:
+    paths:
+      - "packages/**"
+      - ".github/workflows/flutter-packages.yml"
+
+jobs:
+  validate:
+    name: Validate ${{ matrix.package }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - packages/lumen_flutter
+          - packages/lumen_glass
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.package }}
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: ${{ matrix.package }}
+        run: flutter analyze
+
+      - name: Test
+        working-directory: ${{ matrix.package }}
+        run: flutter test
