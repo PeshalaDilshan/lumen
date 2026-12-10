@@ -54,6 +54,13 @@ class LumenApp extends StatelessWidget {
     return WidgetsApp(
       color: theme.colors.primary,
       debugShowCheckedModeBanner: debugShowCheckedModeBanner,
+      pageRouteBuilder: <T>(settings, builder) => PageRouteBuilder<T>(
+        settings: settings,
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            builder(context),
+        transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+            child,
+      ),
       builder: (context, child) {
         final platformBrightness =
             MediaQuery.platformBrightnessOf(context);

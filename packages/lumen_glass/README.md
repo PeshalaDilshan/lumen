@@ -1,32 +1,36 @@
 # Lumen Glass
 
-Lumen Glass is Lumen's optional glass-rendering extension. Its rendering
-pipeline, geometry passes, shader programs, fallback renderer, and composition
-widgets live inside this package. A private Lumen adapter isolates the vendored
-engine; application code uses Lumen-owned configuration types. The package
-does **not** depend on or import the upstream `liquid_glass_renderer` package
-at runtime.
+Lumen Glass is the optional, Apple Liquid Glass-inspired rendering extension
+for the Lumen Flutter design system. It provides adaptive Regular and Clear
+glass profiles, geometric refraction, environment-aware color response,
+geometry-derived highlights, shadows, backdrop composition and a non-GPU
+fallback.
 
-The implementation is derived from
-[flutter_liquid_glass](https://github.com/whynotmake-it/flutter_liquid_glass),
-specifically its `liquid_glass_renderer` package. The original project is
-licensed under Apache-2.0. Its license and required third-party notices are
-retained under `licenses/`. The engine sources and shaders are being adapted
-inside Lumen rather than linked as a separate package.
+It is an independent Lumen integration. The rendering engine is vendored in
+this repository and accessed through a private adapter; application code uses
+Lumen-owned APIs. Lumen is not affiliated with or endorsed by Apple.
 
-## Architecture
+## Design principles
 
-- `lumen_flutter` owns the design system, components, themes, neutral material
-  descriptions, and renderer contracts.
-- `lumen_glass` owns glass configuration, rendering, geometry, shaders,
-  compositing, capture, fallback behavior, and GPU resource lifecycle.
-- The vendored implementation is private infrastructure behind the adapter.
-  Lumen-owned configuration and composition types form the application-facing
-  API; engine internals can now evolve without changing component contracts.
-- No upstream package import or package dependency is used by the renderer.
+Lumen Glass follows the broad design principles described in Apple's
+[Liquid Glass design session](https://developer.apple.com/videos/play/wwdc2025/219/)
+and [Materials guidance](https://developer.apple.com/design/human-interface-guidelines/materials):
 
-See [Engine Architecture](ENGINE_ARCHITECTURE.md) for ownership rules, subsystem
-boundaries, capability requirements, fallback policy, and the migration plan.
+- Treat glass as a distinct functional layer for navigation, controls and
+  floating interface chrome. Keep ordinary content surfaces in the content
+  layer.
+- Prefer **Regular** for adaptive everyday use. Its appearance responds to
+  light or dark context and helps preserve legibility over changing content.
+- Use **Clear** selectively over media-rich content. It remains more
+  transparent and needs deliberate foreground contrast and a dimming treatment
+  behind the glass.
+- Do not mix Regular and Clear in one `LumenGlassLayer`.
+- Avoid stacking separate glass surfaces. Use a shared layer for sibling
+  controls that occupy the same visual plane.
+- Apply tint selectively to primary actions rather than tinting every control.
+
+These are design recommendations, not platform-specific behavior guarantees.
+The exact result varies with the rendering backend and device.
 
 ## Install and configure
 
@@ -36,70 +40,125 @@ dependencies:
   lumen_glass: ^0.1.0
 ```
 
+Configure the renderer without assigning glass globally to every component:
+
 ```dart
 final theme = LumenThemeData.light(
   surfaceRenderer: const LumenGlassRenderer(),
-  surfaceMaterial: LumenGlassMaterial.regular.toDefinition(),
 );
 ```
 
-## Shared glass composition
+Apply glass only to the controls and navigation surfaces that need it:
 
 ```dart
 LumenGlassLayer(
-  settings: const LumenGlassSettings(blurSigma: 6),
-  child: LumenGlassBlendGroup(
-    blend: 20,
-    child: Row(
-      children: [
-        LumenCard(child: Text('One')),
-        LumenButton(child: Text('Two'), onPressed: () {}),
-      ],
-    ),
+  settings: const LumenGlassSettings(),
+  child: LumenNavigationMenu(
+    material: LumenGlassMaterial.regular.toDefinition(),
+    items: const [
+      LumenNavigationMenuItem(label: Text('Home'), selected: true),
+      LumenNavigationMenuItem(label: Text('Library')),
+      LumenNavigationMenuItem(label: Text('Search')),
+    ],
   ),
 )
 ```
 
-Use `LumenGlassCapture` for bounded nested glass-on-glass scenes and
-`LumenGlassVisibility` to control the visibility of a glass subtree without
-removing its layout. Configure surfaces with `LumenGlassSettings` and
-`LumenGlassAppearance`; application code does not need engine-specific types.
+Use `LumenGlassMaterial.tinted` for a primary action that needs emphasis.
+Use `LumenGlassMaterial.frosted` for a more diffused Regular surface. Custom
+materials can set tint, blur, radius, border, clipping and shadows.
 
-## Startup precache
+## Regular and Clear
+
+Regular is the default profile:
 
 ```dart
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await precacheLumenGlass();
-  runApp(const MyApp());
-}
+const LumenGlassSettings(
+  variant: LumenGlassVariant.regular,
+)
 ```
 
-Precache reduces initial fallback frames; it does not eliminate first-use GPU
-work.
+Clear is an explicit choice for media-rich backgrounds:
 
-## Rendering and fallback
+```dart
+LumenGlassLayer(
+  settings: const LumenGlassSettings(
+    variant: LumenGlassVariant.clear,
+  ),
+  child: LumenButton(
+    onPressed: onPlay,
+    material: LumenGlassMaterial.clear.toDefinition(),
+    child: const Text('Play'),
+  ),
+)
+```
 
-Full geometry refraction requires Flutter GPU and Impeller on supported native
-targets. The engine uses its in-package lightweight glass fallback when full GPU
-rendering is unavailable, including web and unsupported backends. The fallback
-retains a glass-like appearance with blur, tint, glints, borders, and shadows,
-but not geometric refraction or dispersion.
+Clear does not automatically dim the content behind it. Add a suitable dimming
+treatment in the host composition and verify foreground contrast across light,
+dark and colorful media. Do not use Clear as a general-purpose card material.
 
-Flutter GPU is evolving. Profile on physical iOS and Android devices and verify
-web/Skia fallback behavior before release.
+A shared layer has one optical profile. Keep all its shapes on the same variant;
+place Regular and Clear compositions in separate layers.
 
-## Performance guidance
+## Accessibility
 
-- Put sibling glass surfaces in one shared `LumenGlassLayer`.
-- Keep backdrop captures tightly bounded.
-- Avoid nested captures unless the composition requires them.
-- Keep blended shape geometry stable where possible.
-- Prefer an opaque material on low-power devices when backdrop sampling is
-  expensive.
+- High-contrast environments automatically receive stronger contour and tint
+  settings through the rendering context.
+- Flutter does not expose a cross-platform reduced-transparency preference.
+  Applications that have access to that preference can opt in with
+  `LumenGlassAccessibility(reduceTransparency: true)` on the renderer or layer.
+  This selects a more opaque, frosted Regular profile.
+- The fallback remains a mostly opaque, bordered surface when full glass
+  rendering is unavailable.
+- Glass visibility can be controlled without removing the child from layout
+  using `LumenGlassVisibility`.
+
+## Performance and rendering
+
+- Place sibling controls in one `LumenGlassLayer` so they share geometry and
+  backdrop work.
+- Enable `useBackdropGroup` only for non-overlapping effects sampling the same
+  content plane.
+- Keep `LumenGlassCapture` regions tightly bounded; avoid nested captures
+  unless a composition requires them.
+- Keep dispersion at zero unless chromatic separation is an intentional part
+  of the design.
+- Avoid unnecessary glass-on-glass composition.
+- Await `precacheLumenGlass()` before first display when startup latency is
+  acceptable. This warms shader and GPU resources and reduces first-use
+  fallback frames; it does not replace device profiling.
+
+The engine uses its GPU geometry path only when Flutter GPU resources initialize
+successfully. Otherwise it uses the in-package fallback. The fallback provides
+a legible translucent/frosted treatment but does not claim geometric refraction
+or dispersion. `LumenGlassRenderer.capabilities` reports full refraction only
+after the geometry bundle is ready.
+
+Flutter 3.47 or newer is required. The package analysis, tests, archive dry-run
+and web fallback example build are exercised in CI on Flutter 3.47.1. Verify the
+native GPU path on supported iOS and Android devices, and verify fallback
+behavior on devices where Flutter GPU is unavailable. See Flutter's
+[Impeller documentation](https://docs.flutter.dev/perf/impeller) for backend
+availability and platform differences.
+
+## Run the example
+
+From the repository root:
+
+```sh
+cd packages/lumen_glass/example
+flutter pub get
+flutter run
+```
+
+The example app demonstrates Regular navigation glass, a selectively tinted
+control and Clear glass over dimmed media. It awaits shader precaching before
+mounting its first screen.
 
 ## Upstream and third-party notices
 
-See `licenses/liquid_glass_renderer/LICENSE` and
-`licenses/third_party/` for the preserved license texts. Lumen's integration
-and adaptations are maintained in this repository.
+The rendering implementation is derived from
+[flutter_liquid_glass](https://github.com/whynotmake-it/flutter_liquid_glass),
+specifically its `liquid_glass_renderer` package. Its Apache-2.0 license and
+third-party notices are retained under `licenses/`. Lumen's own package
+license is in this directory's `LICENSE` file.
