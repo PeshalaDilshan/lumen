@@ -61,7 +61,6 @@ class LumenGlassShowcase extends StatelessWidget {
               const SizedBox(height: 24),
               LumenGlassLayer(
                 settings: const LumenGlassSettings(),
-                useBackdropGroup: true,
                 child: LumenNavigationMenu(
                   material: LumenGlassMaterial.regular.toDefinition(),
                   items: const [

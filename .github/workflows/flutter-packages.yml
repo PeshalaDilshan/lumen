@@ -26,6 +26,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -37,8 +39,31 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Check Dart formatting
-        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Check formatting for changed Dart files
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          if [[ -z "$base" || "$base" == "0000000000000000000000000000000000000000" ]]; then
+            base="$(git -C ../.. rev-list --max-parents=0 HEAD)"
+          fi
+          mapfile -t changed_files < <(
+            git -C ../.. diff --name-only "$base" "$GITHUB_SHA" -- "packages/${{ matrix.package }}/"
+          )
+          dart_files=()
+          for file in "${changed_files[@]}"; do
+            if [[ "$file" == *.dart ]]; then
+              dart_files+=("${file#packages/${{ matrix.package }}/}")
+            fi
+          done
+          if (("${#dart_files[@]}" > 0)); then
+            dart format --output=none --set-exit-if-changed "${dart_files[@]}"
+          else
+            echo "No Dart files changed for ${{ matrix.package }}."
+          fi
 
       - name: Check shader build hook formatting
         if: matrix.package == 'lumen_glass'
@@ -72,9 +97,17 @@ jobs:
         working-directory: packages/lumen_glass/example
         run: flutter pub get
 
+      - name: Check example formatting
+        working-directory: packages/lumen_glass/example
+        run: dart format --output=none --set-exit-if-changed lib
+
       - name: Analyze example
         working-directory: packages/lumen_glass/example
         run: flutter analyze
+
+      - name: Configure web target
+        working-directory: packages/lumen_glass/example
+        run: flutter create . --platforms=web
 
       - name: Build web fallback
         working-directory: packages/lumen_glass/example

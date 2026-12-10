@@ -53,7 +53,6 @@ Apply glass only to the controls and navigation surfaces that need it:
 ```dart
 LumenGlassLayer(
   settings: const LumenGlassSettings(),
-  useBackdropGroup: true,
   child: LumenNavigationMenu(
     material: LumenGlassMaterial.regular.toDefinition(),
     items: const [
