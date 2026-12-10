@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Keep modal dialogs and sheets visible above the software keyboard with motion-token-aware inset animation.
+
 - Make `LumenTextField` focus across its padded hit area and provide Flutter-native selection handles and an accessible context menu without Material or Cupertino imports.
 - Keep select triggers keyboard-operable with visible focus feedback and semantic labels; add contrast regression coverage for default control colors.
 
