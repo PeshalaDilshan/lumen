@@ -62,6 +62,108 @@ void main() {
       expect(find.text('Glass content'), findsOneWidget);
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
+
+    testWidgets('LumenCard opts into the registered renderer', (tester) async {
+      const renderer = _TestGlassRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: const LumenCard(
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+            child: Text('Card content'),
+          ),
+        ),
+      );
+
+      expect(find.text('Card content'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+
+    testWidgets('LumenButton opts into the registered renderer',
+        (tester) async {
+      const renderer = _TestGlassRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: LumenButton(
+            onPressed: () {},
+            material: const LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+            child: const Text('Button content'),
+          ),
+        ),
+      );
+
+      expect(find.text('Button content'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+
+    testWidgets('LumenDialog opts into the registered renderer',
+        (tester) async {
+      const renderer = _TestGlassRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: const LumenDialog(
+            title: Text('Dialog title'),
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Dialog title'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+
+    testWidgets('LumenSheet opts into the registered renderer',
+        (tester) async {
+      const renderer = _TestGlassRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: const LumenSheet(
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+            child: Text('Sheet content'),
+          ),
+        ),
+      );
+
+      expect(find.text('Sheet content'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+
+    testWidgets('LumenNavigationMenu opts into the registered renderer',
+        (tester) async {
+      const renderer = _TestGlassRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: const LumenNavigationMenu(
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+            items: [
+              LumenNavigationMenuItem(label: Text('Home')),
+            ],
+          ),
+        ),
+      );
+
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
   });
 }
 

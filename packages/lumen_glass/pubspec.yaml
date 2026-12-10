@@ -18,3 +18,7 @@ dependencies:
   flutter:
     sdk: flutter
   lumen_flutter: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
