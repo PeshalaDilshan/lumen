@@ -140,6 +140,8 @@ class LumenThemeData {
     bool? reduceMotion,
     LumenSurfaceRenderer? surfaceRenderer,
     LumenMaterialDefinition? surfaceMaterial,
+    bool clearSurfaceRenderer = false,
+    bool clearSurfaceMaterial = false,
   }) {
     return LumenThemeData(
       style: style ?? this.style,
@@ -153,8 +155,8 @@ class LumenThemeData {
       breakpoints: breakpoints ?? this.breakpoints,
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
-      surfaceRenderer: surfaceRenderer ?? this.surfaceRenderer,
-      surfaceMaterial: surfaceMaterial ?? this.surfaceMaterial,
+      surfaceRenderer: clearSurfaceRenderer ? null : surfaceRenderer ?? this.surfaceRenderer,
+      surfaceMaterial: clearSurfaceMaterial ? null : surfaceMaterial ?? this.surfaceMaterial,
     );
   }
 
