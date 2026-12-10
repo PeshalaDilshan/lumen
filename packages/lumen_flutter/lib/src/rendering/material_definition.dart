@@ -39,6 +39,25 @@ class LumenMaterialDefinition {
   /// Outline width in logical pixels.
   final double borderWidth;
 
+  /// Creates a copy with selected material properties replaced.
+  LumenMaterialDefinition copyWith({
+    Color? color,
+    double? opacity,
+    double? blurSigma,
+    double? elevation,
+    Color? borderColor,
+    double? borderWidth,
+  }) {
+    return LumenMaterialDefinition(
+      color: color ?? this.color,
+      opacity: opacity ?? this.opacity,
+      blurSigma: blurSigma ?? this.blurSigma,
+      elevation: elevation ?? this.elevation,
+      borderColor: borderColor ?? this.borderColor,
+      borderWidth: borderWidth ?? this.borderWidth,
+    );
+  }
+
   /// A standard opaque surface.
   const LumenMaterialDefinition.solid({
     Color? color,
