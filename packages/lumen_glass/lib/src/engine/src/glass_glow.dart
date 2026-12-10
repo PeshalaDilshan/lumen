@@ -1,3 +1,4 @@
+// Modified by Lumen: removed Material imports and replaced the default color token.
 import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
