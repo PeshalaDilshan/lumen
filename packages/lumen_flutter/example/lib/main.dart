@@ -130,7 +130,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                     fit: StackFit.expand,
                                     children: [
                                       LumenToastRegion(
-                                        toasts: const [
+                                        toasts: [
                                           LumenToast(
                                             title: Text('Changes saved'),
                                             description: Text('Your settings are up to date.'),
@@ -239,7 +239,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       color: theme.colors.mutedForeground,
                                     ),
                                   ),
-                                  child: const LumenTextField(
+                                  child: LumenTextField(
                                     label: 'Website address',
                                     showLabel: false,
                                     showDecoration: false,
@@ -278,8 +278,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 child: LumenFieldGroup(
                                   children: [
                                     LumenField(
-                                      label: const Text('Email address'),
-                                      description: const Text(
+                                      label: Text('Email address'),
+                                      description: Text(
                                         'Used for account notifications.',
                                       ),
                                       isRequired: true,
@@ -290,9 +290,9 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       ),
                                     ),
                                     LumenField(
-                                      label: const Text('Display name'),
+                                      label: Text('Display name'),
                                       orientation: LumenFieldOrientation.responsive,
-                                      error: const Text(
+                                      error: Text(
                                         'Choose a name with at least 3 characters.',
                                       ),
                                       child: const LumenTextField(
@@ -342,7 +342,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 title: 'Accordion',
                                 description: 'Progressively disclose supporting information.',
                                 child: LumenAccordion(
-                                  items: const [
+                                  items: [
                                     LumenAccordionItem(
                                       title: Text('What is Lumen?'),
                                       content: Text(
@@ -662,7 +662,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                           keywords: ['new', 'workspace'],
                                           shortcut: const Row(
                                             mainAxisSize: MainAxisSize.min,
-                                            children: const [
+                                            children: [
                                               LumenKbd(label: '⌘'),
                                               SizedBox(width: 4),
                                               LumenKbd(label: 'N'),
