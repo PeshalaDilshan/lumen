@@ -95,7 +95,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('One'), findsOneWidget);
-    final semantics = tester.getSemantics(find.text('Select an option'));
+    final semantics = tester.getSemantics(find.bySemanticsLabel('Select an option'));
     expect(semantics.label, 'Select an option');
     expect(semantics.hasFlag(SemanticsFlag.isButton), isTrue);
   });
