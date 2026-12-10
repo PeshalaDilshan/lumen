@@ -39,4 +39,4 @@ Also run the example app on representative mobile, web, and desktop targets wher
 
 ## Current status
 
-No release has been published. CI is active. The December 10, 2026 [Flutter package quality run](https://github.com/PeshalaDilshan/lumen/actions/runs/48492672722) passed the core package analysis, test suite, and publish-archive validation. The checklist above remains a release gate: CI success does not complete manual accessibility, native-device, compatibility, versioning, or release-approval steps.
+No release has been published. The repository has automated validation, but the checklist above remains a release gate. Automated checks do not complete manual accessibility, native-device, compatibility, versioning, or release-approval steps.

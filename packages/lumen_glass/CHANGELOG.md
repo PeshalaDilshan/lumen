@@ -2,7 +2,7 @@
 
 All notable changes to `lumen_glass` are documented here.
 
-## Unreleased
+## 0.1.0
 
 - Added typed material-extension metadata so core component material resolution
   preserves extension configuration without depending on rendering packages.
@@ -18,7 +18,4 @@ All notable changes to `lumen_glass` are documented here.
 - Removed vendored engine types from the public package barrel.
 - Added architecture, accessibility, usage and performance guidance.
 
-CI currently passes package formatting checks for the example, static analysis,
-package tests, publish-archive validation, Android and iOS release builds, and
-the web fallback example build. Native-device visual and performance profiling
-remain release-qualification work. No package release has been published.
+

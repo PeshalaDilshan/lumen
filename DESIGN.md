@@ -214,7 +214,7 @@ Before a release, manually and automatically validate:
 - Supported Flutter platforms and package archive contents.
 - Public examples against the actual exported API.
 
-CI is active. The successful [December 10, 2026 package-quality run](https://github.com/PeshalaDilshan/lumen/actions/runs/48492672722) validated core and glass analysis, tests, and package archives; built the glass example for Android and iOS release targets; and built the web fallback example. This is automated validation evidence, not a substitute for native-device visual, accessibility, and performance qualification. Neither package has been published.
+Automated validation is configured for both packages and the Lumen Glass examples. Treat workflow results as a development quality gate, not as a substitute for native-device visual, accessibility, and performance qualification. Neither package has been published.
 
 ## 12. Non-goals for the current phase
 

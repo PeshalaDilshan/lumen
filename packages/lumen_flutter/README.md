@@ -553,7 +553,7 @@ flutter test
 
 ## Package requirements and validation
 
-The package declares Dart `>=3.4.0 <4.0.0` and Flutter `>=3.22.0`. It has no mandatory runtime dependencies beyond Flutter. The current CI workflow uses Flutter 3.47.1 and passes package analysis, tests, and publish-archive validation. The latest recorded run is [Flutter package quality #24](https://github.com/PeshalaDilshan/lumen/actions/runs/48492672722).
+The package declares Dart `>=3.4.0 <4.0.0` and Flutter `>=3.22.0`. It has no mandatory runtime dependencies beyond Flutter. The repository workflow uses Flutter 3.47.1 for automated package validation.
 
 ## Publishing
 
