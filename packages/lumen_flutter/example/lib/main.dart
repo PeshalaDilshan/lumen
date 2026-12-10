@@ -239,7 +239,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       color: theme.colors.mutedForeground,
                                     ),
                                   ),
-                                  child: LumenTextField(
+                                  child: const LumenTextField(
                                     label: 'Website address',
                                     showLabel: false,
                                     showDecoration: false,
@@ -283,7 +283,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         'Used for account notifications.',
                                       ),
                                       isRequired: true,
-                                      child: const LumenTextField(
+                                      child: LumenTextField(
                                         label: 'Email address',
                                         showLabel: false,
                                         placeholder: 'you@example.com',
@@ -295,7 +295,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       error: Text(
                                         'Choose a name with at least 3 characters.',
                                       ),
-                                      child: const LumenTextField(
+                                      child: LumenTextField(
                                         label: 'Display name',
                                         showLabel: false,
                                         placeholder: 'Your name',
