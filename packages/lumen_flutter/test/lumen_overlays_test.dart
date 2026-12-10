@@ -32,6 +32,66 @@ void main() {
     expect(find.text('Sheet content'), findsOneWidget);
   });
 
+  testWidgets('dialog moves above the software keyboard', (tester) async {
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(
+      LumenApp(
+        theme: LumenThemeData.light(),
+        home: Builder(
+          builder: (context) => Center(
+            child: LumenButton(
+              onPressed: () => LumenDialog.show<void>(
+                context: context,
+                builder: (_) => const LumenDialog(
+                  content: Text('Dialog body'),
+                ),
+              ),
+              child: const Text('Open dialog'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open dialog'));
+    await tester.pumpAndSettle();
+    final before = tester.getCenter(find.text('Dialog body')).dy;
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 260);
+    await tester.pumpAndSettle();
+
+    expect(tester.getCenter(find.text('Dialog body')).dy, lessThan(before));
+  });
+
+  testWidgets('sheet moves above the software keyboard', (tester) async {
+    addTearDown(tester.view.resetViewInsets);
+    await tester.pumpWidget(
+      LumenApp(
+        theme: LumenThemeData.light(),
+        home: Builder(
+          builder: (context) => Center(
+            child: LumenButton(
+              onPressed: () => LumenSheet.show<void>(
+                context: context,
+                builder: (_) => const LumenSheet(
+                  child: Text('Sheet body'),
+                ),
+              ),
+              child: const Text('Open sheet'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Open sheet'));
+    await tester.pumpAndSettle();
+    final before = tester.getCenter(find.text('Sheet body')).dy;
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 260);
+    await tester.pumpAndSettle();
+
+    expect(tester.getCenter(find.text('Sheet body')).dy, lessThan(before));
+  });
+
   testWidgets('popover opens and closes from its trigger', (tester) async {
     await tester.pumpWidget(themed(
       const LumenPopover(

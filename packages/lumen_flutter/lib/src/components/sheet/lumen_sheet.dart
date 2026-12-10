@@ -51,7 +51,12 @@ class LumenSheet extends StatelessWidget {
       barrierColor: const Color(0x66000000),
       transitionDuration: theme.effectiveMotionDuration,
       pageBuilder: (context, animation, secondaryAnimation) {
-        return SafeArea(child: builder(context));
+        return AnimatedPadding(
+          padding: MediaQuery.viewInsetsOf(context),
+          duration: theme.effectiveMotionDuration,
+          curve: theme.motion.standard,
+          child: SafeArea(child: builder(context)),
+        );
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         final begin = switch (side) {

@@ -44,7 +44,12 @@ class LumenDialog extends StatelessWidget {
       barrierColor: const Color(0x66000000),
       transitionDuration: theme.effectiveMotionDuration,
       pageBuilder: (context, animation, secondaryAnimation) {
-        return SafeArea(child: Center(child: builder(context)));
+        return AnimatedPadding(
+          padding: MediaQuery.viewInsetsOf(context),
+          duration: theme.effectiveMotionDuration,
+          curve: theme.motion.standard,
+          child: SafeArea(child: Center(child: builder(context))),
+        );
       },
       transitionBuilder: (context, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
