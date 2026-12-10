@@ -7,7 +7,11 @@ void main() {
         data: LumenThemeData.light(),
         child: Directionality(
           textDirection: TextDirection.ltr,
-          child: Center(child: child),
+          child: Overlay(
+            initialEntries: [
+              OverlayEntry(builder: (_) => Center(child: child)),
+            ],
+          ),
         ),
       );
 
