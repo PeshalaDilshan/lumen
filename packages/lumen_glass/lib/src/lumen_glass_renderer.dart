@@ -84,7 +84,7 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
       brightness: brightness,
       tint: material.color == null
           ? const Color(0x00FFFFFF)
-          : material.color!.withOpacity(material.opacity),
+          : material.color!.withValues(alpha: material.opacity),
     );
 
     Widget content = child;

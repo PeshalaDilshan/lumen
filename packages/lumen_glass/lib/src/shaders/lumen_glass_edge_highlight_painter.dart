@@ -31,9 +31,9 @@ class LumenGlassEdgeHighlightPainter extends CustomPainter {
         ..setFloat(3, edgeWidth)
         ..setFloat(4, lightDirection.dx)
         ..setFloat(5, lightDirection.dy)
-        ..setFloat(6, highlightColor.red / 255.0)
-        ..setFloat(7, highlightColor.green / 255.0)
-        ..setFloat(8, highlightColor.blue / 255.0);
+        ..setFloat(6, highlightColor.r)
+        ..setFloat(7, highlightColor.g)
+        ..setFloat(8, highlightColor.b);
       canvas.drawRect(
         ui.Offset.zero & size,
         ui.Paint()..shader = shader,

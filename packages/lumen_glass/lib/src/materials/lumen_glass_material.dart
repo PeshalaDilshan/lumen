@@ -89,7 +89,7 @@ final class LumenGlassMaterial {
       borderRadius: borderRadius ?? this.borderRadius,
       border: borderColor == null || borderOpacity == 0
           ? null
-          : Border.all(color: borderColor!.withOpacity(borderOpacity)),
+          : Border.all(color: borderColor!.withValues(alpha: borderOpacity)),
       shadows: shadows,
       clipContent: clipContent,
       extensionData: LumenGlassMaterialData(variant: variant),

@@ -31,7 +31,7 @@ class LumenGlassLighting {
   final Offset shadowOffset;
 
   Border createHighlightBorder() {
-    return Border.all(color: highlightColor.withOpacity(highlightOpacity));
+    return Border.all(color: highlightColor.withValues(alpha: highlightOpacity));
   }
 
   List<BoxShadow> createShadows() {
@@ -41,7 +41,7 @@ class LumenGlassLighting {
 
     return [
       BoxShadow(
-        color: shadowColor.withOpacity(shadowOpacity),
+        color: shadowColor.withValues(alpha: shadowOpacity),
         blurRadius: shadowBlurRadius,
         offset: shadowOffset,
       ),
