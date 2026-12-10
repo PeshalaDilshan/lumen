@@ -4,13 +4,15 @@ on:
   push:
     branches: [beta]
     paths:
-      - "packages/lumen_flutter/**"
+      - "packages/lumen_flutter/lib/**"
+      - "packages/lumen_flutter/pubspec.yaml"
       - "packages/lumen_glass/**"
       - ".github/workflows/flutter-glass-native.yml"
   pull_request:
     branches: [beta, main]
     paths:
-      - "packages/lumen_flutter/**"
+      - "packages/lumen_flutter/lib/**"
+      - "packages/lumen_flutter/pubspec.yaml"
       - "packages/lumen_glass/**"
       - ".github/workflows/flutter-glass-native.yml"
   workflow_dispatch:
