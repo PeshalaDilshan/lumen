@@ -33,7 +33,6 @@ class LumenOverlaySurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final radius = borderRadius ?? BorderRadius.circular(theme.radius.lg);
-    final resolvedRadius = radius.resolve(Directionality.of(context));
     final effectiveMaterial = material ?? theme.surfaceMaterial;
     final shadows = switch (elevation) {
       0 => const <BoxShadow>[],
@@ -41,26 +40,16 @@ class LumenOverlaySurface extends StatelessWidget {
       2 => theme.shadows.level2,
       _ => theme.shadows.level3,
     };
-
-    final content = Container(
-      width: width,
-      padding: padding,
-      constraints: BoxConstraints(
-        maxWidth: maxWidth ?? double.infinity,
-        maxHeight: maxHeight ?? double.infinity,
-      ),
-      clipBehavior: Clip.none,
-      child: child,
+    final constraints = BoxConstraints(
+      maxWidth: maxWidth ?? double.infinity,
+      maxHeight: maxHeight ?? double.infinity,
     );
 
     if (effectiveMaterial == null) {
       return Container(
         width: width,
         padding: padding,
-        constraints: BoxConstraints(
-          maxWidth: maxWidth ?? double.infinity,
-          maxHeight: maxHeight ?? double.infinity,
-        ),
+        constraints: constraints,
         decoration: BoxDecoration(
           color: theme.colors.surface,
           border: Border.all(color: theme.colors.border),
@@ -75,12 +64,20 @@ class LumenOverlaySurface extends StatelessWidget {
     return LumenSurface(
       material: effectiveMaterial.copyWith(
         color: effectiveMaterial.color ?? theme.colors.surface,
-        borderRadius: effectiveMaterial.borderRadius ?? resolvedRadius,
+        borderRadius: effectiveMaterial.borderRadius ??
+            radius.resolve(Directionality.of(context)),
         border: effectiveMaterial.border ??
             Border.all(color: theme.colors.border),
-        shadows: effectiveMaterial.shadows.isEmpty ? shadows : effectiveMaterial.shadows,
+        shadows: effectiveMaterial.shadows.isEmpty
+            ? shadows
+            : effectiveMaterial.shadows,
       ),
-      child: content,
+      child: Container(
+        width: width,
+        padding: padding,
+        constraints: constraints,
+        child: child,
+      ),
     );
   }
 }

@@ -2,11 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
 import 'compositing/lumen_glass_compositing.dart';
-import 'engine/liquid_glass_renderer.dart' as liquid;
+import 'engine/lumen_glass_engine_adapter.dart';
 import 'lighting/lumen_glass_lighting.dart';
+import 'materials/lumen_glass_appearance.dart';
+import 'materials/lumen_glass_settings.dart';
 import 'refraction/lumen_glass_refraction.dart';
 
-/// Lumen surface renderer backed by Lumen's in-package Liquid Glass engine.
+/// Lumen surface renderer backed by the optional Lumen Glass engine.
 class LumenGlassRenderer implements LumenSurfaceRenderer {
   const LumenGlassRenderer({
     this.lighting = const LumenGlassLighting(),
@@ -48,7 +50,6 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     required Widget child,
   }) {
     final radius = material.borderRadius ?? BorderRadius.zero;
-    final blur = material.blurSigma ?? 18;
     final tint = material.color ??
         (renderingContext.isDark
             ? const Color(0xFF20232B)
@@ -67,10 +68,10 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
       );
     }
 
-    return liquid.LiquidGlass.auto(
-      shape: liquid.LiquidRoundedRectangle(borderRadius: radius.topLeft.x),
-      settings: liquid.LiquidGlassSettings(
-        frost: blur,
+    return LumenGlassEngineAdapter.buildSurface(
+      borderRadius: radius,
+      settings: LumenGlassSettings(
+        blurSigma: material.blurSigma ?? 18,
         refractionHeight: 20 + (refraction.opticalDepth * 20),
         refractionAmount: refraction.isEnabled
             ? 60 * (refraction.strength / 0.018)
@@ -81,11 +82,11 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
         contourDirectionality: 0.77,
         bevelShadowStrength: lighting.shadowOpacity,
       ),
-      appearance: liquid.LiquidGlassAppearance(
+      appearance: LumenGlassAppearance(
         tint: tint.withOpacity(material.opacity),
       ),
       shadows: shadows,
-      clipBehavior: material.clipContent ? Clip.hardEdge : Clip.none,
+      clipContent: material.clipContent,
       child: content,
     );
   }

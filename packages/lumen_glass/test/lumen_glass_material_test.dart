@@ -28,6 +28,29 @@ void main() {
     });
   });
 
+  group('LumenGlassSettings', () {
+    test('uses adaptive blur unless an explicit sigma is supplied', () {
+      const adaptive = LumenGlassSettings();
+      const fixed = LumenGlassSettings(blurSigma: 12);
+
+      expect(adaptive.blurSigma, isNull);
+      expect(fixed.blurSigma, 12);
+      expect(adaptive.refractionFitsShape, isTrue);
+    });
+  });
+
+  group('LumenGlassAppearance', () {
+    test('exposes Lumen-owned tint and visibility configuration', () {
+      const appearance = LumenGlassAppearance(
+        tint: Color(0x44FFFFFF),
+        visibility: 0.65,
+      );
+
+      expect(appearance.tint, const Color(0x44FFFFFF));
+      expect(appearance.visibility, 0.65);
+    });
+  });
+
   group('LumenGlassRefraction', () {
     test('defaults enable subtle optical distortion', () {
       const refraction = LumenGlassRefraction();

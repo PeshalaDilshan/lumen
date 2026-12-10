@@ -1,29 +1,35 @@
 import 'package:flutter/widgets.dart';
 
-import '../engine/liquid_glass_renderer.dart' as liquid;
+import '../engine/lumen_glass_engine_adapter.dart';
+import '../materials/lumen_glass_appearance.dart';
+import '../materials/lumen_glass_settings.dart';
 
-/// Shared render scope for sibling Lumen glass surfaces.
+/// Shared rendering scope for sibling Lumen Glass surfaces.
 class LumenGlassLayer extends StatelessWidget {
   const LumenGlassLayer({
     required this.child,
-    this.settings = const liquid.LiquidGlassSettings(),
+    this.settings = const LumenGlassSettings(),
     this.appearance,
-    this.fake = false,
+    this.forceFallback = false,
     this.useBackdropGroup = false,
     super.key,
   });
 
   final Widget child;
-  final liquid.LiquidGlassSettings settings;
-  final liquid.LiquidGlassAppearance? appearance;
-  final bool fake;
+  final LumenGlassSettings settings;
+  final LumenGlassAppearance? appearance;
+
+  /// Forces the lightweight fallback renderer, useful for previews and tests.
+  final bool forceFallback;
+
+  /// Shares backdrop capture work between compatible glass layers.
   final bool useBackdropGroup;
 
   @override
-  Widget build(BuildContext context) => liquid.LiquidGlassLayer(
+  Widget build(BuildContext context) => LumenGlassEngineAdapter.buildLayer(
         settings: settings,
-        defaultAppearance: appearance,
-        fake: fake,
+        appearance: appearance,
+        forceFallback: forceFallback,
         useBackdropGroup: useBackdropGroup,
         child: child,
       );
@@ -42,7 +48,10 @@ class LumenGlassBlendGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      liquid.LiquidGlassBlendGroup(blend: blend, child: child);
+      LumenGlassEngineAdapter.buildBlendGroup(
+        blend: blend,
+        child: child,
+      );
 }
 
 /// Bounded backdrop capture for nested glass-on-glass compositions.
@@ -58,7 +67,10 @@ class LumenGlassCapture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      liquid.LiquidGlassCapture(bleed: bleed, child: child);
+      LumenGlassEngineAdapter.buildCapture(
+        bleed: bleed,
+        child: child,
+      );
 }
 
 /// Controls materialization of a glass subtree while retaining its layout.
@@ -73,11 +85,12 @@ class LumenGlassVisibility extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => liquid.LiquidGlassVisibility(
+  Widget build(BuildContext context) =>
+      LumenGlassEngineAdapter.buildVisibility(
         visibility: visibility,
         child: child,
       );
 }
 
 /// Preloads shader programs and GPU resources before the first glass surface.
-Future<void> precacheLumenGlass() => liquid.LiquidGlass.precache();
+Future<void> precacheLumenGlass() => LumenGlassEngineAdapter.precache();

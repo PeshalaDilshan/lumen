@@ -22,23 +22,23 @@ class LumenSurface extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.maybeOf(context);
     final renderer = theme?.surfaceRenderer;
-    final renderingContext = LumenRenderingContext.fromContext(
-      context,
-      brightness: theme == null
-          ? null
-          : theme.isDark
-              ? Brightness.dark
-              : Brightness.light,
-      reduceMotion: theme?.reduceMotion,
-    );
 
-    if (renderer != null && renderer.canRender(material, renderingContext)) {
-      return renderer.buildSurface(
-        context: context,
-        material: material,
-        renderingContext: renderingContext,
-        child: child,
+    // Avoid collecting MediaQuery, View and Directionality data when the
+    // application has not installed an optional renderer.
+    if (renderer != null) {
+      final renderingContext = LumenRenderingContext.fromContext(
+        context,
+        brightness: theme!.isDark ? Brightness.dark : Brightness.light,
+        reduceMotion: theme.reduceMotion,
       );
+      if (renderer.canRender(material, renderingContext)) {
+        return renderer.buildSurface(
+          context: context,
+          material: material,
+          renderingContext: renderingContext,
+          child: child,
+        );
+      }
     }
 
     Widget content = child;
@@ -49,10 +49,11 @@ class LumenSurface extends StatelessWidget {
       );
     }
 
-    final color = material.color;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color == null ? null : color.withOpacity(material.opacity),
+        color: material.color == null
+            ? null
+            : material.color!.withOpacity(material.opacity),
         borderRadius: material.borderRadius,
         border: material.border,
         boxShadow: material.shadows,

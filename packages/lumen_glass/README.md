@@ -45,9 +45,7 @@ final theme = LumenThemeData.light(
 
 ```dart
 LumenGlassLayer(
-  settings: LiquidGlassSettings.ios27Regular(
-    brightness: MediaQuery.platformBrightnessOf(context),
-  ),
+  settings: const LumenGlassSettings(),
   child: LumenGlassBlendGroup(
     blend: 20,
     child: Row(
@@ -62,8 +60,7 @@ LumenGlassLayer(
 
 Use `LumenGlassCapture` for bounded nested glass-on-glass scenes and
 `LumenGlassVisibility` to control the visibility of a glass subtree without
-removing its layout. Advanced shape primitives are exported from Lumen Glass.
-
+removing its layout. 
 ## Startup precache
 
 ```dart

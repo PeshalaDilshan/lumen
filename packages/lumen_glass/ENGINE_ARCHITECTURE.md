@@ -132,8 +132,8 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Existing core rendering contracts are identified as the integration boundary.
 - [x] Engine subsystem responsibilities and public API rules are documented.
 - [x] Transitional vendor-facing API exposure is explicitly recorded rather than silently treated as final.
-- [ ] Direct vendor imports are isolated behind a private adapter.
-- [ ] Public wrappers no longer require vendor types.
+- [x] Direct vendor imports are isolated behind a private adapter.
+- [x] Public wrappers no longer require vendor types.
 - [ ] Runtime capability reporting reflects actual backend support.
 
-The unchecked items are implementation work for the next phases, not completed work in this architecture-definition phase.
+The remaining unchecked capability item is implementation work for a later phase. The adapter boundary and Lumen-owned wrapper configuration are now implemented.
