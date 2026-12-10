@@ -104,7 +104,9 @@ final class LumenGlassSettings {
       refractionFitsShape: clearOpticalOverrides
           ? null
           : refractionFitsShape ?? this.refractionFitsShape,
-      backdropShrink: clearOpticalOverrides ? null : backdropShrink ?? this.backdropShrink,
+      backdropShrink: clearOpticalOverrides
+          ? null
+          : backdropShrink ?? this.backdropShrink,
       blurSigma: clearOpticalOverrides ? null : blurSigma ?? this.blurSigma,
       dispersion: clearOpticalOverrides ? null : dispersion ?? this.dispersion,
       highlight: clearOpticalOverrides ? null : highlight ?? this.highlight,
@@ -117,7 +119,9 @@ final class LumenGlassSettings {
       bevelShadowStrength: clearOpticalOverrides
           ? null
           : bevelShadowStrength ?? this.bevelShadowStrength,
-      tintAmount: clearOpticalOverrides ? null : tintAmount ?? this.tintAmount,
+      tintAmount: clearOpticalOverrides
+          ? null
+          : tintAmount ?? this.tintAmount,
     );
   }
 
