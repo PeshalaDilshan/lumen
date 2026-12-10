@@ -58,6 +58,37 @@ final theme = LumenThemeData.fromStyle(
 
 Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to provide a custom `LumenColorScheme`.
 
+## Surface rendering
+
+Lumen components can share a renderer-neutral `LumenMaterialDefinition`. The
+core package supports solid surfaces and translucent surfaces with optional
+backdrop blur. A specialized material such as glass can be handled by an
+optional renderer; when no renderer is installed or it declines a material,
+Lumen keeps the content usable with a core fallback.
+
+```dart
+LumenSurface(
+  material: const LumenMaterialDefinition(
+    type: LumenMaterialType.translucent,
+    opacity: 0.72,
+    blurSigma: 12,
+    elevation: 1,
+    borderRadius: BorderRadius.all(Radius.circular(16)),
+  ),
+  child: const Padding(
+    padding: EdgeInsets.all(16),
+    child: Text('Translucent surface'),
+  ),
+)
+```
+
+Set `surfaceRenderer` and `surfaceMaterial` on `LumenThemeData` to configure
+the optional renderer and default material for components that expose a
+surface. A component-level material overrides the theme default. Explicit
+material shadows take priority over the theme elevation tier. Nullable
+configuration can be removed with the corresponding `clear...` flags on
+`copyWith` (for example, `clearSurfaceMaterial: true`).
+
 ## Component catalogue
 
 ### Foundations and primitives
