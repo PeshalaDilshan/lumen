@@ -134,7 +134,8 @@ class _LumenScrollAreaState extends State<LumenScrollArea> {
     return RawScrollbar(
       controller: _effectiveController,
       thumbVisibility: thumbVisibility,
-      trackVisibility: widget.showTrack,
+      trackVisibility: widget.showTrack &&
+          widget.scrollbarVisibility != LumenScrollbarVisibility.never,
       interactive: widget.interactive,
       thickness: widget.thickness,
       minThumbLength: widget.minThumbLength,
