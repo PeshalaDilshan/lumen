@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add renderer-neutral material, surface, renderer, context, and capability contracts so optional rendering extensions can integrate without coupling core to a specific renderer.
+
 - Restore keyboard focus to the hover-card trigger when Escape dismisses an interactive preview.
 
 - Extend `LumenTable` with controlled sorting, row selection, select-page behavior, responsive horizontal overflow, and local pagination.

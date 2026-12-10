@@ -1,6 +1,6 @@
 # Lumen Glass Engine Architecture
 
-> Status: Active architecture contract. The ownership rules are implemented; runtime profiling and final release qualification remain open.
+> Status: Implemented architecture contract. The core/extension ownership boundary, private engine adapter, Lumen-owned public API, and conservative capability reporting are implemented. Native-device visual and performance qualification remain open.
 
 ## 1. Ownership
 
@@ -79,7 +79,7 @@ Application developers should configure glass using Lumen-owned names and types.
 
 Advanced capabilities may be exposed when they represent stable user-facing concepts. Internal render objects, shader programs, geometry links, pass objects, cache keys, and platform implementation classes remain private.
 
-The migration is staged. Lumen-owned settings, appearance, material metadata and composition wrappers are now the application-facing API. Vendored engine types remain behind the adapter.
+The public API migration is implemented. Lumen-owned settings, appearance, material metadata and composition wrappers are the application-facing API. Vendored engine types remain behind the private adapter.
 
 ## 6. Material resolution and fallback
 
@@ -122,7 +122,7 @@ Never combine both variants in one shared layer. Avoid glass in the content laye
 3. **Lumen-owned material API — implemented:** Regular/Clear settings, appearances, typed material metadata and composition wrappers are in place.
 4. **Optical adaptation — foundation in place:** the adapter maps Lumen variants to the engine's fitted Regular/Clear color and optical models. Further visual tuning requires reference capture comparisons.
 5. **Capability and fallback correctness — implemented, validation pending:** capability reporting checks initialized GPU geometry resources; fallback behavior remains available when the GPU path is unavailable.
-6. **Release qualification — pending:** run format, analysis, tests, platform builds, visual/performance profiling, web fallback checks and package dry-run before publication.
+6. **Automated release validation — passed in CI:** package analysis, tests, archive dry-runs, Android and iOS release builds, and the web fallback example build pass on Flutter 3.47.1. **Native-device qualification — pending:** visual, accessibility, and performance profiling still require representative physical devices.
 
 Each step should preserve working behavior unless a deliberate behavior change is documented. Avoid combining large engine rewrites with API migrations.
 
@@ -151,8 +151,9 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Vendored engine remains the single glass rendering pipeline; unused parallel shader utilities were removed.
 - [x] Touch-responsive stretch is opt-in and respects Lumen/platform reduced-motion settings.
 - [ ] Full source-tree Dart formatting has been normalized; CI checks the example formatter while package analysis and tests are enforced.
-- [ ] Native iOS and Android visual/performance profiling is complete.
+- [x] Android and iOS native release targets compile successfully in CI.
+- [ ] Native iOS and Android visual, accessibility, and performance profiling is complete.
 - [x] Web fallback release build, static analysis and full package tests pass on Flutter 3.47.1.
 - [x] Both package publication archives pass `dart pub publish --dry-run`; the glass dry-run reports only the expected local monorepo dependency-override hint.
 
-The remaining unchecked items are publication gates, not documentation tasks. Native visual/performance profiling still requires supported iOS and Android devices. The glass package should be published only after `lumen_flutter` is available at the dependency version declared by its pubspec; the current monorepo path override is development-only and excluded from the archive. Until native validation is complete, this package is a validated release candidate, not production-certified across platforms.
+The remaining unchecked items are publication gates. The [December 10, 2026 CI run](https://github.com/PeshalaDilshan/lumen/actions/runs/48492672722) passed all five jobs, including both native release builds. Native visual, accessibility, and performance profiling still requires supported iOS and Android devices. The glass package should be published only after `lumen_flutter` is available at the dependency version declared by its pubspec; the current monorepo path override is development-only and excluded from the archive. Until native-device qualification is complete, CI-validated builds must not be described as production-certified across platforms.

@@ -1,6 +1,6 @@
 # Lumen Design System
 
-> Status: living architecture and product-design specification. The package is in early development; public APIs may change before the first stable release.
+> Status: living architecture and engineering specification. Lumen is in active pre-1.0 development; public APIs may change before the first stable release.
 
 ## 1. Product direction
 
@@ -186,15 +186,19 @@ The current package includes:
 
 The example application is the visual and interaction reference for the current component set. Documentation must describe actual behavior and known limitations; do not document planned functionality as shipped.
 
-## 10. Development and release strategy
+## 10. Optional rendering extensions
+
+Lumen's core package owns renderer-neutral material and surface contracts. Optional packages may implement those contracts without introducing reverse dependencies into core. `lumen_glass` is the first extension: it owns glass-specific settings and rendering while `lumen_flutter` remains usable on its own with its core surface fallback. See [the Glass engine architecture](packages/lumen_glass/ENGINE_ARCHITECTURE.md) for dependency direction, capability reporting, adapter boundaries, and fallback requirements.
+
+## 11. Development and release strategy
 
 Development proceeds in deliberate stages:
 
-1. **Foundation stabilization:** theme/token consistency, component visual alignment, accessibility and responsive audits.
-2. **Core component completion:** address gaps found by the audits and stabilize state/ownership conventions.
-3. **Package readiness:** verify metadata, exports, SDK constraints, archive contents, documentation, and supported platforms.
-4. **Public API stabilization:** document migration-sensitive decisions and avoid adding speculative abstractions.
-5. **Tooling exploration:** consider a source-copy CLI only after component APIs and source organization are stable.
+1. **Foundation and component quality:** maintain theme/token consistency, interaction behavior, accessibility, and responsive layouts.
+2. **Package readiness:** keep metadata, exports, SDK constraints, archive contents, examples, and documentation aligned.
+3. **Public API stabilization:** review migration-sensitive decisions and avoid speculative abstractions before 1.0.
+4. **Platform qualification:** combine CI builds with native-device visual, accessibility, and performance checks.
+5. **Tooling exploration:** consider optional developer tooling only after component APIs and source organization are stable.
 
 The CLI, additional runtime dependencies, and pub.dev publication are not prerequisites for the current component work.
 
@@ -210,9 +214,9 @@ Before a release, manually and automatically validate:
 - Supported Flutter platforms and package archive contents.
 - Public examples against the actual exported API.
 
-CI is intentionally paused while the foundation stabilizes. Do not interpret this document or the current implementation as evidence that release validation has been completed.
+CI is active. The successful [December 10, 2026 package-quality run](https://github.com/PeshalaDilshan/lumen/actions/runs/48492672722) validated core and glass analysis, tests, and package archives; built the glass example for Android and iOS release targets; and built the web fallback example. This is automated validation evidence, not a substitute for native-device visual, accessibility, and performance qualification. Neither package has been published.
 
-## 11. Non-goals for the current phase
+## 12. Non-goals for the current phase
 
 - Recreating the Material or Cupertino design systems.
 - Requiring a particular state-management solution.

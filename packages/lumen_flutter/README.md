@@ -2,7 +2,7 @@
 
 A modern Flutter UI library with a custom design system. Lumen is built on Flutter's widget and rendering foundations without depending on Material or Cupertino widgets.
 
-> **Development status:** Early development. Public APIs may change before the first stable release.
+> **Development status:** Active pre-1.0 development. CI currently validates analysis, tests, and the package publish archive. The package has not been published; public APIs may change before 1.0.
 
 ## Installation
 
@@ -74,7 +74,8 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
 - `LumenBreadcrumb` — responsive hierarchy navigation
 - `LumenNavigationMenu` — composable horizontal or vertical navigation destinations
-- 
+- `LumenMenubar` — application menu bar with keyboard navigation and focus restoration
+- `LumenContextMenu` — secondary-click, long-press, and keyboard context actions
 
 ```dart
 LumenMenubar(
@@ -107,8 +108,7 @@ LumenMenubar(
 
 Use Left/Right to move between top-level menus, Down/Enter/Space to open a menu, Up/Down to move through its actions, and Escape to close and restore focus. Disabled menu actions are skipped. The menubar does not own application commands or routing.
 
-`LumenContextMenu` — pointer, touch, and keyboard context actions
-- `LumenPagination` — controlled page navigation with compact page windows
+`LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
 - `LumenProgress` — accessible determinate and indeterminate linear progress
 - `LumenToast`, `LumenToastRegion` — caller-managed notification surfaces and stacking layout
@@ -551,9 +551,13 @@ flutter test
 - Keyboard, focus and screen-reader support are designed into components.
 - Motion respects both the platform's reduced-animation preference and the theme's reduced-motion setting.
 
+## Package requirements and validation
+
+The package declares Dart `>=3.4.0 <4.0.0` and Flutter `>=3.22.0`. It has no mandatory runtime dependencies beyond Flutter. The current CI workflow uses Flutter 3.47.1 and passes package analysis, tests, and publish-archive validation. The latest recorded run is [Flutter package quality #24](https://github.com/PeshalaDilshan/lumen/actions/runs/48492672722).
+
 ## Publishing
 
-The package is not yet released. Review [PUBLISHING.md](PUBLISHING.md) before preparing a pub.dev release. Do not publish until API, accessibility, compatibility, and archive checks have been completed.
+The package has not been published. Review [PUBLISHING.md](PUBLISHING.md) before preparing a pub.dev release. A successful archive dry-run is a validation step, not authorization to publish; API, accessibility, compatibility, and release review are still required.
 
 ## License
 
