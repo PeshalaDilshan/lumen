@@ -154,6 +154,6 @@ Each step should preserve working behavior unless a deliberate behavior change i
 - [x] Android and iOS native release targets compile successfully in CI.
 - [ ] Native iOS and Android visual, accessibility, and performance profiling is complete.
 - [x] Web fallback release build, static analysis and full package tests pass on Flutter 3.47.1.
-- [ ] Both package publication archives pass `dart pub publish --dry-run` without package-validation warnings.
+- [x] Both package publication archives pass `dart pub publish --dry-run` with zero package-validation warnings. Glass reports one expected hint because CI uses a local `lumen_flutter` override for monorepo testing; `.pubignore` excludes `pubspec_overrides.yaml` from the archive.
 
 The remaining unchecked items are publication and qualification gates. Native visual, accessibility, and performance profiling still requires supported iOS and Android devices. The glass package should be published only after `lumen_flutter` is available at the dependency version declared by its pubspec; the current monorepo path override is development-only and excluded from the archive. Until native-device qualification is complete, successful compilation must not be described as production certification across platforms.
