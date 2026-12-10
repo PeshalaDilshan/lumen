@@ -16,7 +16,7 @@ void main() {
         description: Text('Continue with this action?'),
         content: Text('This cannot be undone.'),
       ),
-    ));
+    ),);
     expect(find.text('Confirm'), findsOneWidget);
     expect(find.text('This cannot be undone.'), findsOneWidget);
   });
@@ -27,7 +27,7 @@ void main() {
         title: Text('More options'),
         child: Text('Sheet content'),
       ),
-    ));
+    ),);
     expect(find.text('More options'), findsOneWidget);
     expect(find.text('Sheet content'), findsOneWidget);
   });
@@ -38,7 +38,7 @@ void main() {
         trigger: Text('Open details'),
         content: Text('Popover content'),
       ),
-    ));
+    ),);
     await tester.tap(find.text('Open details'));
     await tester.pumpAndSettle();
     expect(find.text('Popover content'), findsOneWidget);
@@ -50,7 +50,7 @@ void main() {
   testWidgets('tooltip appears after pointer hover delay', (tester) async {
     await tester.pumpWidget(themed(
       const LumenTooltip(message: 'Helpful hint', child: Text('Target')),
-    ));
+    ),);
     final gesture = await tester.createGesture(kind: PointerDeviceKind.mouse);
     await gesture.addPointer(location: tester.getCenter(find.text('Target')));
     await gesture.moveTo(tester.getCenter(find.text('Target')));

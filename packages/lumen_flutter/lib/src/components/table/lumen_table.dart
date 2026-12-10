@@ -58,7 +58,7 @@ class LumenTable extends StatelessWidget {
     super.key,
   })  : assert(columns.length > 0),
         assert(sortColumnIndex == null ||
-            (sortColumnIndex >= 0 && sortColumnIndex < columns.length)),
+            (sortColumnIndex >= 0 && sortColumnIndex < columns.length),),
         assert((selectedRows == null) == (onSelectionChanged == null)),
         assert(rowsPerPage == null || rowsPerPage > 0),
         assert(rowsPerPage == null || onPageChanged != null),
@@ -105,7 +105,7 @@ class LumenTable extends StatelessWidget {
     onSort!(LumenTableSort(
       columnIndex: columnIndex,
       ascending: sortColumnIndex == columnIndex ? !sortAscending : true,
-    ));
+    ),);
   }
 
   void _setRowSelected(int rowIndex, bool? selected) {

@@ -78,7 +78,7 @@ class _LumenResizableState extends State<LumenResizable> {
             ? constraints.maxWidth
             : constraints.maxHeight;
         assert(totalExtent.isFinite,
-            'LumenResizable requires a bounded parent along its split axis.');
+            'LumenResizable requires a bounded parent along its split axis.',);
         if (!totalExtent.isFinite) return const SizedBox.shrink();
 
         final available = (totalExtent - widget.handleExtent)
@@ -161,7 +161,7 @@ class _LumenResizableState extends State<LumenResizable> {
                           ? (Directionality.of(context) == TextDirection.rtl
                               ? -details.delta.dx
                               : details.delta.dx)
-                          : details.delta.dy)
+                          : details.delta.dy,)
                       : null,
                   child: SizedBox(
                     width: horizontal ? widget.handleExtent : null,

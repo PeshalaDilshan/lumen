@@ -75,14 +75,14 @@ class _LumenSliderState extends State<LumenSlider> {
         _adjust(Directionality.of(context) == TextDirection.rtl &&
                 event.logicalKey == LogicalKeyboardKey.arrowRight
             ? -1
-            : 1);
+            : 1,);
         return KeyEventResult.handled;
       case LogicalKeyboardKey.arrowLeft:
       case LogicalKeyboardKey.arrowDown:
         _adjust(Directionality.of(context) == TextDirection.rtl &&
                 event.logicalKey == LogicalKeyboardKey.arrowLeft
             ? 1
-            : -1);
+            : -1,);
         return KeyEventResult.handled;
       case LogicalKeyboardKey.home:
         widget.onChanged!(widget.min);
@@ -113,10 +113,10 @@ class _LumenSliderState extends State<LumenSlider> {
       value: valueLabel,
       increasedValue: widget.valueLabelBuilder
           ?.call(_normalise(widget.value +
-              (widget.max - widget.min) / (widget.divisions ?? 100))),
+              (widget.max - widget.min) / (widget.divisions ?? 100),),),
       decreasedValue: widget.valueLabelBuilder
           ?.call(_normalise(widget.value -
-              (widget.max - widget.min) / (widget.divisions ?? 100))),
+              (widget.max - widget.min) / (widget.divisions ?? 100),),),
       onIncrease: _active ? () => _adjust(1) : null,
       onDecrease: _active ? () => _adjust(-1) : null,
       child: ExcludeSemantics(

@@ -16,7 +16,7 @@ class LumenCalendar extends StatefulWidget {
     this.isDateEnabled,
     super.key,
   }) : assert(firstDayOfWeek >= DateTime.monday &&
-            firstDayOfWeek <= DateTime.sunday);
+            firstDayOfWeek <= DateTime.sunday,);
 
   final DateTime? selectedDate;
   final DateTime? initialDate;

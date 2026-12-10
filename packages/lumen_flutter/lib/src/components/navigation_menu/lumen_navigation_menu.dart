@@ -55,7 +55,7 @@ class LumenNavigationMenu extends StatelessWidget {
               horizontal: theme.spacing.md,
               vertical: theme.spacing.sm,
             ),
-      ));
+      ),);
     }
     Widget navigation = Flex(
       direction: axis,

@@ -21,7 +21,7 @@ void main() {
         options: options,
         onChanged: (value) => selected = value,
       ),
-    ));
+    ),);
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Two'));
@@ -40,7 +40,7 @@ void main() {
         onSelected: (value) => selected = value,
         child: const Text('Actions'),
       ),
-    ));
+    ),);
     await tester.tap(find.text('Actions'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
@@ -55,7 +55,7 @@ void main() {
         options: options,
         onChanged: (value) => selected = value,
       ),
-    ));
+    ),);
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(EditableText), 'Tw');
@@ -71,7 +71,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(themed(
       LumenSelect<String>(options: options, onChanged: (_) {}),
-    ));
+    ),);
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     expect(find.text('One'), findsOneWidget);
@@ -87,7 +87,7 @@ void main() {
       (tester) async {
     await tester.pumpWidget(themed(
       LumenSelect<String>(options: options, onChanged: (_) {}),
-    ));
+    ),);
 
     final semanticsHandle = tester.ensureSemantics();
     try {
@@ -118,7 +118,7 @@ void main() {
         ],
         onChanged: (value) => selected = value,
       ),
-    ));
+    ),);
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Locked'));

@@ -13,7 +13,7 @@ void main() {
     var changed = '';
     await tester.pumpWidget(themed(
       LumenTextField(controller: controller, onChanged: (v) => changed = v),
-    ));
+    ),);
     await tester.enterText(find.byType(EditableText), 'Lumen');
     expect(changed, 'Lumen');
     expect(controller.text, 'Lumen');
@@ -23,7 +23,7 @@ void main() {
     var value = false;
     await tester.pumpWidget(themed(
       LumenCheckbox(value: value, onChanged: (v) => value = v ?? false),
-    ));
+    ),);
     await tester.tap(find.byType(LumenCheckbox));
     expect(value, isTrue);
   });
@@ -32,7 +32,7 @@ void main() {
     var value = false;
     await tester.pumpWidget(themed(
       LumenSwitch(value: value, onChanged: (v) => value = v),
-    ));
+    ),);
     await tester.tap(find.byType(LumenSwitch));
     expect(value, isTrue);
   });
@@ -45,7 +45,7 @@ void main() {
         groupValue: null,
         onChanged: (v) => selected = v,
       ),
-    ));
+    ),);
     await tester.tap(find.byType(LumenRadio<String>));
     expect(selected, 'one');
   });
