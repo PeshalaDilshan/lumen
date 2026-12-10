@@ -3,69 +3,118 @@
 Optional Liquid Glass rendering capabilities for the Lumen Flutter UI library.
 
 Lumen Glass is a rendering extension, not a second component library. All UI
-components remain in lumen_flutter; this package supplies material presets,
-shader assets, and the renderer that existing components can use.
+components remain in `lumen_flutter`; this package supplies the renderer,
+shared glass layers, shape blending, and material configuration.
 
 ## Install
 
-    dependencies:
-      lumen_flutter: ^0.1.0
-      lumen_glass: ^0.1.0
+```yaml
+dependencies:
+  lumen_flutter: ^0.1.0
+  lumen_glass: ^0.1.0
+```
 
-During monorepo development, pubspec_overrides.yaml resolves lumen_flutter
-to its sibling package. Do not publish that override as part of a release.
+The renderer is built on
+[liquid_glass_renderer](https://pub.dev/packages/liquid_glass_renderer),
+which provides the GPU geometry pipeline, refraction, tint, frost, directional
+glint, shape composition, and a FakeGlass fallback. The upstream package is
+Apache-2.0 licensed and remains a separately maintained dependency.
 
 ## Configure the renderer
 
-    import 'package:flutter/widgets.dart';
-    import 'package:lumen_flutter/lumen_flutter.dart';
-    import 'package:lumen_glass/lumen_glass.dart';
+```dart
+final theme = LumenThemeData.light(
+  surfaceRenderer: const LumenGlassRenderer(),
+  surfaceMaterial: LumenGlassMaterial.regular.toDefinition(),
+);
+```
 
-    final theme = LumenThemeData.light(
-      surfaceRenderer: const LumenGlassRenderer(
-        refraction: LumenGlassRefraction(
-          strength: 0.018,
-          opticalDepth: 0.32,
+Existing Lumen components continue to use the standard surface-renderer
+contract. When no glass renderer is configured, they retain their ordinary
+core rendering.
+
+## Share a backdrop layer
+
+Wrap sibling glass components in one layer. This lets them share optical
+settings and a backdrop sample rather than creating a separate capture for
+every surface.
+
+```dart
+LumenGlassLayer(
+  settings: LiquidGlassSettings.ios27Regular(
+    brightness: MediaQuery.platformBrightnessOf(context),
+  ),
+  child: Row(
+    children: [
+      LumenCard(child: Text('One')),
+      LumenButton(child: Text('Two'), onPressed: () {}),
+    ],
+  ),
+)
+```
+
+Use `LumenGlassBlendGroup` for shapes that should melt together. Use
+`LumenGlassCapture` only for nested glass-on-glass compositions; it bounds
+the extra backdrop capture. Multiple independent captures can be expensive.
+
+```dart
+LumenGlassLayer(
+  child: LumenGlassBlendGroup(
+    blend: 20,
+    child: Row(
+      children: [
+        LiquidGlass.grouped(
+          shape: const LiquidOval(),
+          child: const SizedBox.square(dimension: 48),
         ),
-        lighting: LumenGlassLighting(
-          lightDirection: Offset(-0.55, -0.84),
-          highlightOpacity: 0.22,
+        LiquidGlass.grouped(
+          shape: const LiquidRoundedSuperellipse(borderRadius: 24),
+          child: const SizedBox(width: 140, height: 48),
         ),
-      ),
-      surfaceMaterial: LumenGlassMaterial.regular.toDefinition(),
-    );
+      ],
+    ),
+  ),
+)
+```
 
-## Refraction
+The upstream widget types are selectively exported for advanced composition.
+The Lumen-prefixed layer, blend-group, capture, and visibility widgets provide
+stable integration points for Lumen applications.
 
-The refraction engine uses a Flutter fragment shader as a backdrop image
-filter. It samples the backdrop, bends sample coordinates toward the lens
-perimeter, applies subtle optical-depth attenuation, and optionally separates
-RGB channels near the rim. The shader is loaded lazily and composed with the
-native blur filter. Before it is ready, or if loading fails, the renderer uses
-its ordinary blur/tint surface.
+## Startup precache
 
-Flutter's shader-backed ImageFilter is currently supported by the Impeller
-renderer only. Lumen checks runtime support before creating the filter and
-falls back to native BackdropFilter blur on other backends. Refraction strength
-is normalized UV displacement, not a pixel measurement. Keep it subtle; values
-are constrained to 0–0.08. Set strength to zero to disable refraction.
+```dart
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await precacheLumenGlass();
+  runApp(const MyApp());
+}
+```
 
-## Lighting and compositing
+Precache trades startup time for fewer fallback frames on first use. It does
+not remove all first-use GPU work.
 
-Directional edge lighting uses a separate fragment shader with configurable
-light direction, highlight color, and rim width. Static depth shadows remain
-available. Backdrop blend mode is explicit through LumenGlassCompositing,
-defaulting to BlendMode.srcOver.
+## Platform behavior
 
-## Current support
+Full glass requires Impeller and Flutter GPU. The upstream renderer falls back
+to FakeGlass when those capabilities are unavailable, including Skia and web.
+The fallback retains blur, tint, glint, border, inner shadow, visibility and
+exterior shadows, but does not provide geometric refraction or dispersion.
+Flutter GPU is still an evolving API; profile real screens on physical devices
+before shipping.
 
-- Flutter BackdropFilter blur.
-- Impeller shader-backed backdrop refraction with optical depth and subtle
-  chromatic separation.
-- Directional shader edge highlights and static depth shadows.
-- Configurable backdrop blend mode.
-- Graceful fallback when shaders are unavailable, not yet loaded, or fail.
+## Performance rules
 
-Environment-captured reflections, displacement-map authoring, and a
-multi-pass compositor are not implemented yet. The renderer does not claim
-those capabilities.
+- Prefer one shared layer for sibling glass surfaces.
+- Keep layers and captures tightly bounded.
+- Do not share a backdrop group across overlapping surfaces that must see one
+  another.
+- Keep blend-group geometry mostly static.
+- Use an opaque surface instead of glass on low-power or low-end devices when
+  backdrop sampling is too expensive.
+
+## Compatibility
+
+The current renderer integration requires Flutter 3.47 or newer, matching the
+upstream GPU renderer requirement. The core `lumen_flutter` package remains
+independent of this optional extension.
