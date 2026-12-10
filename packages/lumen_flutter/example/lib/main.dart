@@ -121,14 +121,14 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 ),
                               ),
                               SizedBox(height: theme.spacing.lg),
-                              _Section(
+                              const _Section(
                                 title: 'Notifications',
                                 description: 'Accessible toast surfaces and caller-managed stacking.',
                                 child: SizedBox(
                                   height: 180,
                                   child: Stack(
                                     fit: StackFit.expand,
-                                    children: [
+                                    children: const [
                                       LumenToastRegion(
                                         toasts: const [
                                           LumenToast(
@@ -272,13 +272,13 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 ),
                               ),
                               SizedBox(height: theme.spacing.lg),
-                              _Section(
+                              const _Section(
                                 title: 'Field composition',
                                 description: 'Composable labels, descriptions and validation.',
                                 child: LumenFieldGroup(
-                                  children: [
-                                    LumenField(
-                                      label: const Text('Email address'),
+                                  children: const [
+                                    const LumenField(
+                                      label: Text('Email address'),
                                       description: const Text(
                                         'Used for account notifications.',
                                       ),
@@ -289,8 +289,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         placeholder: 'you@example.com',
                                       ),
                                     ),
-                                    LumenField(
-                                      label: const Text('Display name'),
+                                    const LumenField(
+                                      label: Text('Display name'),
                                       orientation: LumenFieldOrientation.responsive,
                                       error: const Text(
                                         'Choose a name with at least 3 characters.',
@@ -338,7 +338,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 ),
                               ),
                               SizedBox(height: theme.spacing.lg),
-                              _Section(
+                              const _Section(
                                 title: 'Accordion',
                                 description: 'Progressively disclose supporting information.',
                                 child: LumenAccordion(
@@ -617,17 +617,6 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 title: 'Context menu',
                                 description: 'Secondary-click, long-press, or keyboard-triggered actions.',
                                 child: LumenContextMenu(
-                                  child: DecoratedBox(
-                                    decoration: BoxDecoration(
-                                      color: colors.muted,
-                                      borderRadius: BorderRadius.circular(theme.radius.md),
-                                      border: Border.all(color: colors.border),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(theme.spacing.lg),
-                                      child: const Text('Right-click or long-press this surface'),
-                                    ),
-                                  ),
                                   items: [
                                     LumenContextMenuItem(
                                       label: const Text('Rename item'),
@@ -645,6 +634,17 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       onSelected: () {},
                                     ),
                                   ],
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: colors.muted,
+                                      borderRadius: BorderRadius.circular(theme.radius.md),
+                                      border: Border.all(color: colors.border),
+                                    ),
+                                    child: Padding(
+                                      padding: EdgeInsets.all(theme.spacing.lg),
+                                      child: const Text('Right-click or long-press this surface'),
+                                    ),
+                                  ),
                                 ),
                               ),
                               SizedBox(height: theme.spacing.lg),
@@ -660,7 +660,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         LumenCommandItem(
                                           label: 'Create project',
                                           keywords: ['new', 'workspace'],
-                                          shortcut: Row(
+                                          shortcut: const Row(
                                             mainAxisSize: MainAxisSize.min,
                                             children: const [
                                               LumenKbd(label: '⌘'),
