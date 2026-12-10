@@ -1,5 +1,4 @@
 // Modified by Lumen: removed Material imports and replaced the default color token.
-import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:lumen_glass/src/engine/src/internal/glass_drag_builder.dart';
