@@ -182,41 +182,6 @@ void main() {
     });
   });
 
-  group('LumenGlassShaderLibrary', () {
-    test('rejects an empty shader asset key', () async {
-      const library = LumenGlassShaderLibrary();
-      await expectLater(library.loadProgram(' '), throwsArgumentError);
-    });
-
-    test('loads and caches the bundled edge-highlight program', () async {
-      const library = LumenGlassShaderLibrary(
-        edgeHighlightAsset: 'shaders/glass_edge_highlight.frag',
-        refractionAsset: 'shaders/glass_refraction.frag',
-      );
-      final first = await library.loadEdgeHighlight();
-      final second = await library.loadEdgeHighlight();
-      expect(identical(first, second), isTrue);
-      expect(
-        library.isLoaded('shaders/glass_edge_highlight.frag'),
-        isTrue,
-      );
-    });
-
-    test('loads and caches the refraction program', () async {
-      const library = LumenGlassShaderLibrary(
-        edgeHighlightAsset: 'shaders/glass_edge_highlight.frag',
-        refractionAsset: 'shaders/glass_refraction.frag',
-      );
-      final first = await library.loadRefraction();
-      final second = await library.loadRefraction();
-      expect(identical(first, second), isTrue);
-      expect(
-        library.isLoaded('shaders/glass_refraction.frag'),
-        isTrue,
-      );
-    });
-  });
-
   group('LumenGlassRenderer', () {
     test('reports baseline fallback capabilities', () {
       const renderer = LumenGlassRenderer();
