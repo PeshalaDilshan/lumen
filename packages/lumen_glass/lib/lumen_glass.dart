@@ -1,6 +1,7 @@
 /// Lumen Glass — optional adaptive glass rendering for the Lumen design system.
 library;
 
+export 'src/layers/lumen_glass_contrast.dart';
 export 'src/layers/lumen_glass_dimming.dart';
 export 'src/layers/lumen_glass_interaction.dart';
 export 'src/layers/lumen_glass_layer.dart';
