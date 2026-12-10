@@ -329,9 +329,9 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         ),
                                       ),
                                     ),
-                                    LumenTabItem(
-                                      label: const Text('Disabled'),
-                                      content: const Text('Unavailable'),
+                                    const LumenTabItem(
+                                      label: Text('Disabled'),
+                                      content: Text('Unavailable'),
                                       enabled: false,
                                     ),
                                   ],
