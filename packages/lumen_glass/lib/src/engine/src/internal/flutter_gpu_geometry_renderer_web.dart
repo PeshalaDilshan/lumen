@@ -18,6 +18,9 @@ class FlutterGpuGeometryRenderer {
         UnsupportedError('Flutter GPU is not available on the web.'),
       );
 
+  /// GPU geometry resources are never cached on the web.
+  static bool hasCachedResources(String assetKey) => false;
+
   /// Nothing is ever cached on the web.
   static FlutterGpuGeometryRenderer? tryCreateCached(String assetKey) => null;
 

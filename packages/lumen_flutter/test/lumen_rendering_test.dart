@@ -13,6 +13,21 @@ void main() {
       expect(material.clipContent, isTrue);
     });
 
+    test('copyWith preserves renderer extension metadata', () {
+      const extensionData = _TestMaterialExtensionData();
+      const material = LumenMaterialDefinition(
+        type: LumenMaterialType.glass,
+        extensionData: extensionData,
+      );
+
+      final updated = material.copyWith(
+        borderRadius: BorderRadius.circular(12),
+      );
+
+      expect(updated.extensionData, same(extensionData));
+      expect(updated.extensionData?.extensionId, 'test_extension');
+    });
+
     test('copyWith preserves unspecified values', () {
       const material = LumenMaterialDefinition(
         type: LumenMaterialType.glass,
@@ -270,4 +285,11 @@ class _TestGlassRenderer implements LumenSurfaceRenderer {
       child: child,
     );
   }
+}
+
+class _TestMaterialExtensionData implements LumenMaterialExtensionData {
+  const _TestMaterialExtensionData();
+
+  @override
+  String get extensionId => 'test_extension';
 }

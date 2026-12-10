@@ -5,19 +5,33 @@ import 'package:lumen_glass/lumen_glass.dart';
 
 void main() {
   group('LumenGlassMaterial', () {
-    test('regular preset creates a glass material definition', () {
+    test('regular preset uses the adaptive Regular variant', () {
       final material = LumenGlassMaterial.regular.toDefinition();
+      final data = material.extensionData! as LumenGlassMaterialData;
+
       expect(material.type, LumenMaterialType.glass);
-      expect(material.opacity, 0.18);
-      expect(material.blurSigma, 18);
-      expect(material.border, isNotNull);
+      expect(material.color, isNull);
+      expect(material.blurSigma, isNull);
+      expect(data.variant, LumenGlassVariant.regular);
     });
 
-    test('presets expose distinct blur and tint strengths', () {
-      final clear = LumenGlassMaterial.clear.toDefinition();
+    test('Clear selects its own variant and does not inherit Regular tint', () {
+      final material = LumenGlassMaterial.clear.toDefinition();
+      final data = material.extensionData! as LumenGlassMaterialData;
+
+      expect(data.variant, LumenGlassVariant.clear);
+      expect(material.color, isNull);
+      expect(material.border, isNull);
+    });
+
+    test('frosted and tinted presets use selective emphasis', () {
       final frosted = LumenGlassMaterial.frosted.toDefinition();
-      expect(clear.blurSigma, lessThan(frosted.blurSigma!));
-      expect(clear.opacity, lessThan(frosted.opacity));
+      final tinted = LumenGlassMaterial.tinted.toDefinition();
+
+      expect(frosted.blurSigma, 18);
+      expect(frosted.opacity, 0.28);
+      expect(tinted.color, const Color(0xFF5578E8));
+      expect(tinted.opacity, 0.20);
     });
 
     test('custom radius overrides preset radius', () {
@@ -26,42 +40,90 @@ void main() {
       );
       expect(material.borderRadius, BorderRadius.circular(24));
     });
+
+    test('extension metadata survives component material resolution', () {
+      final material = LumenGlassMaterial.clear.toDefinition();
+      final resolved = material.copyWith(
+        color: const Color(0xFFFFFFFF),
+        borderRadius: BorderRadius.circular(16),
+      );
+
+      final data = resolved.extensionData! as LumenGlassMaterialData;
+      expect(data.variant, LumenGlassVariant.clear);
+      expect(data.extensionId, 'lumen_glass');
+    });
   });
 
   group('LumenGlassSettings', () {
-    test('uses adaptive blur unless an explicit sigma is supplied', () {
-      const adaptive = LumenGlassSettings();
-      const fixed = LumenGlassSettings(blurSigma: 12);
+    test('defaults to adaptive Regular engine settings', () {
+      const settings = LumenGlassSettings();
 
-      expect(adaptive.blurSigma, isNull);
-      expect(fixed.blurSigma, 12);
-      expect(adaptive.refractionFitsShape, isTrue);
+      expect(settings.variant, LumenGlassVariant.regular);
+      expect(settings.blurSigma, isNull);
+      expect(settings.refractionHeight, isNull);
+      expect(settings.refractionAmount, isNull);
+    });
+
+    test('supports the Clear profile and explicit optical overrides', () {
+      const settings = LumenGlassSettings(
+        variant: LumenGlassVariant.clear,
+        blurSigma: 4,
+        refractionAmount: 0,
+      );
+
+      expect(settings.variant, LumenGlassVariant.clear);
+      expect(settings.blurSigma, 4);
+      expect(settings.refractionAmount, 0);
     });
   });
 
   group('LumenGlassAppearance', () {
-    test('exposes Lumen-owned tint and visibility configuration', () {
+    test('resolves tint, brightness and visibility independently', () {
       const appearance = LumenGlassAppearance(
+        variant: LumenGlassVariant.regular,
+        brightness: Brightness.dark,
         tint: Color(0x44FFFFFF),
         visibility: 0.65,
       );
 
+      expect(appearance.variant, LumenGlassVariant.regular);
+      expect(appearance.brightness, Brightness.dark);
       expect(appearance.tint, const Color(0x44FFFFFF));
       expect(appearance.visibility, 0.65);
     });
   });
 
-  group('LumenGlassRefraction', () {
-    test('defaults enable subtle optical distortion', () {
-      const refraction = LumenGlassRefraction();
-      expect(refraction.isEnabled, isTrue);
-      expect(refraction.strength, 0.018);
-      expect(refraction.opticalDepth, 0.32);
+  group('LumenGlassAccessibility', () {
+    test('reduced transparency uses a stronger frosted Regular profile', () {
+      const accessibility = LumenGlassAccessibility(
+        reduceTransparency: true,
+      );
+      const resolved = LumenGlassSettings(
+        variant: LumenGlassVariant.clear,
+      );
+
+      final settings = accessibility.resolve(
+        resolved,
+        highContrast: false,
+      );
+
+      expect(settings.variant, LumenGlassVariant.regular);
+      expect(settings.blurSigma, greaterThanOrEqualTo(18));
+      expect(settings.tintAmount, greaterThanOrEqualTo(0.85));
     });
 
-    test('zero strength disables refraction', () {
-      const refraction = LumenGlassRefraction(strength: 0);
-      expect(refraction.isEnabled, isFalse);
+    test('high contrast strengthens contour without switching variants', () {
+      const accessibility = LumenGlassAccessibility();
+      const resolved = LumenGlassSettings(variant: LumenGlassVariant.clear);
+
+      final settings = accessibility.resolve(
+        resolved,
+        highContrast: true,
+      );
+
+      expect(settings.variant, LumenGlassVariant.clear);
+      expect(settings.contourStrength, greaterThanOrEqualTo(0.85));
+      expect(settings.contourDirectionality, 1);
     });
   });
 
@@ -95,48 +157,31 @@ void main() {
   });
 
   group('LumenGlassRenderer', () {
-    test('advertises refraction when the configured material enables it', () {
+    test('reports baseline fallback capabilities', () {
       const renderer = LumenGlassRenderer();
       expect(
-        renderer.capabilities.supports(LumenRenderingFeature.refraction),
+        renderer.capabilities.supports(LumenRenderingFeature.backdropBlur),
         isTrue,
       );
-      const fallbackRenderer = LumenGlassRenderer(
-        refraction: LumenGlassRefraction(strength: 0),
-      );
-      expect(
-        fallbackRenderer.capabilities.supports(LumenRenderingFeature.refraction),
-        isFalse,
-      );
-    });
-
-    test('does not claim environment reflections', () {
-      const renderer = LumenGlassRenderer();
       expect(
         renderer.capabilities.supports(LumenRenderingFeature.reflections),
         isFalse,
       );
     });
 
-    test('does not claim arbitrary backdrop blend modes yet', () {
+    test('does not report refraction when the profile disables it', () {
       const renderer = LumenGlassRenderer(
-        compositing: LumenGlassCompositing(
-          backdropBlendMode: BlendMode.screen,
-        ),
+        settings: LumenGlassSettings(refractionAmount: 0),
       );
       expect(
-        renderer.capabilities.supports(
-          LumenRenderingFeature.advancedCompositing,
-        ),
+        renderer.capabilities.supports(LumenRenderingFeature.refraction),
         isFalse,
       );
     });
 
-    testWidgets('renders the glass surface with native backdrop filtering',
+    testWidgets('renders a glass surface with a fallback backdrop filter',
         (tester) async {
-      const renderer = LumenGlassRenderer(
-        refraction: LumenGlassRefraction(strength: 0),
-      );
+      const renderer = LumenGlassRenderer();
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),

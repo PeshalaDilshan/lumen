@@ -133,6 +133,12 @@ class FlutterGpuGeometryRenderer {
     }
   }
 
+  /// Whether [fromAsset] has initialized the geometry pipeline for [assetKey].
+  ///
+  /// This is a readiness check, not a speculative platform capability test.
+  static bool hasCachedResources(String assetKey) =>
+      _resolvedAssetResources.containsKey(assetKey);
+
   static final Map<String, Future<_SharedGeometryResources>> _assetResources =
       {};
   static final Map<String, _SharedGeometryResources> _resolvedAssetResources =

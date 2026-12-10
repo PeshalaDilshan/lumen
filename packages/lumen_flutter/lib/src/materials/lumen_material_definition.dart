@@ -1,5 +1,16 @@
 import 'package:flutter/painting.dart';
 
+/// Allows an optional rendering extension to attach typed, immutable
+/// configuration to a core material without making core depend on that
+/// extension.
+///
+/// The extension package owns the implementation. The core material pipeline
+/// preserves this object when components resolve colors, borders or shadows.
+abstract interface class LumenMaterialExtensionData {
+  /// Stable identifier of the extension that understands this data.
+  String get extensionId;
+}
+
 /// Describes the visual material requested by a Lumen component.
 ///
 /// Core owns this neutral description. Optional rendering packages interpret
@@ -27,6 +38,7 @@ class LumenMaterialDefinition {
     this.border,
     this.shadows = const <BoxShadow>[],
     this.clipContent = true,
+    this.extensionData,
   })  : assert(opacity >= 0 && opacity <= 1),
         assert(blurSigma == null || blurSigma >= 0),
         assert(elevation >= 0);
@@ -45,6 +57,11 @@ class LumenMaterialDefinition {
   final List<BoxShadow> shadows;
   final bool clipContent;
 
+  /// Optional configuration understood by a rendering extension.
+  ///
+  /// Core preserves this value but never interprets or imports its type.
+  final LumenMaterialExtensionData? extensionData;
+
   LumenMaterialDefinition copyWith({
     LumenMaterialType? type,
     Color? color,
@@ -55,6 +72,7 @@ class LumenMaterialDefinition {
     Border? border,
     List<BoxShadow>? shadows,
     bool? clipContent,
+    LumenMaterialExtensionData? extensionData,
   }) {
     return LumenMaterialDefinition(
       type: type ?? this.type,
@@ -66,6 +84,7 @@ class LumenMaterialDefinition {
       border: border ?? this.border,
       shadows: shadows ?? this.shadows,
       clipContent: clipContent ?? this.clipContent,
+      extensionData: extensionData ?? this.extensionData,
     );
   }
 }

@@ -1,3 +1,6 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
 import 'package:meta/meta.dart';
@@ -5,19 +8,27 @@ import 'package:meta/meta.dart';
 import '../materials/lumen_glass_appearance.dart';
 import '../materials/lumen_glass_settings.dart';
 import 'liquid_glass_renderer.dart' as engine;
+import 'src/internal/flutter_gpu_geometry_renderer.dart' as gpu_renderer;
+import 'src/shaders.dart' as shader_keys;
 
 /// Private boundary between Lumen's public glass API and the vendored engine.
 ///
-/// Only this adapter should translate Lumen configuration into engine types.
-/// Keeping the translation here allows the rendering implementation to be
-/// replaced without changing Lumen components or application code.
+/// Only this adapter translates Lumen configuration into engine types.
 @internal
 abstract final class LumenGlassEngineAdapter {
+  static bool get supportsNativeRefraction =>
+      !kIsWeb &&
+      ui.ImageFilter.isShaderFilterSupported &&
+      gpu_renderer.FlutterGpuGeometryRenderer.hasCachedResources(
+        shader_keys.ShaderKeys.gpuGeometryShaderBundle,
+      );
+
   static Widget buildSurface({
     required Widget child,
     required BorderRadius borderRadius,
     required LumenGlassSettings settings,
     required LumenGlassAppearance appearance,
+    required Brightness brightness,
     required List<BoxShadow> shadows,
     required bool clipContent,
   }) {
@@ -25,8 +36,8 @@ abstract final class LumenGlassEngineAdapter {
       shape: engine.LiquidRoundedRectangle(
         borderRadius: borderRadius.topLeft.x,
       ),
-      settings: _toEngineSettings(settings),
-      appearance: _toEngineAppearance(appearance),
+      settings: _toEngineSettings(settings, brightness),
+      appearance: _toEngineAppearance(appearance, brightness),
       shadows: shadows,
       clipBehavior: clipContent ? Clip.hardEdge : Clip.none,
       child: child,
@@ -36,13 +47,14 @@ abstract final class LumenGlassEngineAdapter {
   static Widget buildLayer({
     required Widget child,
     required LumenGlassSettings settings,
-    required LumenGlassAppearance? appearance,
+    required LumenGlassAppearance appearance,
+    required Brightness brightness,
     required bool forceFallback,
     required bool useBackdropGroup,
   }) {
     return engine.LiquidGlassLayer(
-      settings: _toEngineSettings(settings),
-      defaultAppearance: _toEngineAppearance(appearance),
+      settings: _toEngineSettings(settings, brightness),
+      defaultAppearance: _toEngineAppearance(appearance, brightness),
       fake: forceFallback,
       useBackdropGroup: useBackdropGroup,
       child: child,
@@ -77,8 +89,21 @@ abstract final class LumenGlassEngineAdapter {
 
   static engine.LiquidGlassSettings _toEngineSettings(
     LumenGlassSettings settings,
+    Brightness brightness,
   ) {
-    return engine.LiquidGlassSettings(
+    final base = switch (settings.variant) {
+      LumenGlassVariant.regular => engine.LiquidGlassSettings.ios27Regular(
+          brightness: brightness,
+          frost: settings.blurSigma,
+          tintAmount: settings.tintAmount ?? 0,
+        ),
+      LumenGlassVariant.clear => engine.LiquidGlassSettings.ios27Clear(
+          frost: settings.blurSigma,
+          tintAmount: settings.tintAmount ?? 0,
+        ),
+    };
+
+    return base.copyWith(
       refractionHeight: settings.refractionHeight,
       refractionAmount: settings.refractionAmount,
       refractionFitsShape: settings.refractionFitsShape,
@@ -93,13 +118,21 @@ abstract final class LumenGlassEngineAdapter {
     );
   }
 
-  static engine.LiquidGlassAppearance? _toEngineAppearance(
-    LumenGlassAppearance? appearance,
+  static engine.LiquidGlassAppearance _toEngineAppearance(
+    LumenGlassAppearance appearance,
+    Brightness brightness,
   ) {
-    if (appearance == null) return null;
+    final effectiveBrightness = appearance.brightness ?? brightness;
+    final colorModel = switch (appearance.variant) {
+      LumenGlassVariant.regular =>
+        engine.LiquidGlassColorModel.ios27(brightness: effectiveBrightness),
+      LumenGlassVariant.clear => const engine.LiquidGlassColorModel.ios27Clear(),
+    };
+
     return engine.LiquidGlassAppearance(
       tint: appearance.tint,
       visibility: appearance.visibility,
+      colorModel: colorModel,
     );
   }
 }
