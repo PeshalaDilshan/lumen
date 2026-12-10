@@ -73,18 +73,23 @@ class LumenMaterialDefinition {
     List<BoxShadow>? shadows,
     bool? clipContent,
     LumenMaterialExtensionData? extensionData,
+    bool clearColor = false,
+    bool clearBlurSigma = false,
+    bool clearBorderRadius = false,
+    bool clearBorder = false,
+    bool clearExtensionData = false,
   }) {
     return LumenMaterialDefinition(
       type: type ?? this.type,
-      color: color ?? this.color,
+      color: clearColor ? null : color ?? this.color,
       opacity: opacity ?? this.opacity,
-      blurSigma: blurSigma ?? this.blurSigma,
+      blurSigma: clearBlurSigma ? null : blurSigma ?? this.blurSigma,
       elevation: elevation ?? this.elevation,
-      borderRadius: borderRadius ?? this.borderRadius,
-      border: border ?? this.border,
+      borderRadius: clearBorderRadius ? null : borderRadius ?? this.borderRadius,
+      border: clearBorder ? null : border ?? this.border,
       shadows: shadows ?? this.shadows,
       clipContent: clipContent ?? this.clipContent,
-      extensionData: extensionData ?? this.extensionData,
+      extensionData: clearExtensionData ? null : extensionData ?? this.extensionData,
     );
   }
 }
