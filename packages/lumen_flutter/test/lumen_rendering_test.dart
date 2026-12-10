@@ -63,6 +63,26 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
+    testWidgets('LumenCard opts into the theme surface material', (tester) async {
+      const renderer = _TestGlassRenderer();
+      const glassMaterial = LumenMaterialDefinition(
+        type: LumenMaterialType.glass,
+      );
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(
+            surfaceRenderer: renderer,
+            surfaceMaterial: glassMaterial,
+          ),
+          home: const LumenCard(child: Text('Theme glass card')),
+        ),
+      );
+
+      expect(find.text('Theme glass card'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+
     testWidgets('LumenCard opts into the registered renderer', (tester) async {
       const renderer = _TestGlassRenderer();
 
@@ -100,6 +120,27 @@ void main() {
       );
 
       expect(find.text('Button content'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+
+    testWidgets('LumenDialog inherits the theme surface material',
+        (tester) async {
+      const renderer = _TestGlassRenderer();
+      const glassMaterial = LumenMaterialDefinition(
+        type: LumenMaterialType.glass,
+      );
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.dark(
+            surfaceRenderer: renderer,
+            surfaceMaterial: glassMaterial,
+          ),
+          home: const LumenDialog(title: Text('Theme glass dialog')),
+        ),
+      );
+
+      expect(find.text('Theme glass dialog'), findsOneWidget);
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 

@@ -49,7 +49,7 @@ The same material integration is available on `LumenButton`,
 - Flutter `BackdropFilter` blur.
 - Configurable tint, opacity, radius, and border.
 - Static edge highlight and depth shadow configuration.
-- Reduced-motion handling disables backdrop blur.
+- Blur remains static and is not coupled to reduced-motion preferences.
 
 Shader-based refraction, dynamic environment lighting, and advanced
 compositing are not implemented yet and are not advertised as supported

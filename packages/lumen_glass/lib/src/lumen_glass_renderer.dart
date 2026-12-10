@@ -44,9 +44,7 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     required Widget child,
   }) {
     final radius = material.borderRadius ?? BorderRadius.zero;
-    final blur = renderingContext.reduceMotion
-        ? 0.0
-        : material.blurSigma ?? 18;
+    final blur = material.blurSigma ?? 18;
     final tint = material.color ??
         (renderingContext.isDark
             ? const Color(0xFF20232B)
@@ -66,18 +64,18 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
       child: child,
     );
 
-    if (material.clipContent) {
-      surface = ClipRRect(borderRadius: radius, child: surface);
+    if (blur == 0) {
+      return material.clipContent
+          ? ClipRRect(borderRadius: radius, child: surface)
+          : surface;
     }
 
-    if (blur == 0) return surface;
-
-    return ClipRRect(
-      borderRadius: radius,
-      child: BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-        child: surface,
-      ),
+    final filtered = BackdropFilter(
+      filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+      child: surface,
     );
+    return material.clipContent
+        ? ClipRRect(borderRadius: radius, child: filtered)
+        : ClipRect(child: filtered);
   }
 }
