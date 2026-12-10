@@ -47,7 +47,13 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
   bool canRender(
     LumenMaterialDefinition material,
     LumenRenderingContext context,
-  ) => material.type == LumenMaterialType.glass;
+  ) {
+    final extensionData = material.extensionData;
+    return material.type == LumenMaterialType.glass &&
+        (extensionData == null ||
+            (extensionData.extensionId == id &&
+                extensionData is LumenGlassMaterialData));
+  }
 
   @override
   Widget buildSurface({
