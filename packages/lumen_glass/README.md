@@ -11,7 +11,7 @@ adapter. Application code configures glass through Lumen-owned public APIs.
 
 ## Compatibility and installation
 
-Lumen Glass requires Dart `>=3.12.0` and Flutter `>=3.47.0`. It depends on
+Lumen Glass requires Dart `>=3.12.0` and Flutter `>=3.47.1`. It depends on
 `lumen_flutter` and Flutter GPU-related packages. The core package does not
 depend on Lumen Glass. The core package supports Flutter `>=3.47.0`.
 
