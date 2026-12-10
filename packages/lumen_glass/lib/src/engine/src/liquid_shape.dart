@@ -1,3 +1,4 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 import 'package:equatable/equatable.dart';
 import 'package:flutter/painting.dart';
 import 'package:flutter/widgets.dart';
