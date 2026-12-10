@@ -157,7 +157,9 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
       _closeTimer?.cancel();
       _portal.hide();
       setState(() => _visible = false);
-      _focusNode.unfocus();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _focusNode.requestFocus();
+      });
       return KeyEventResult.handled;
     }
     return KeyEventResult.ignored;

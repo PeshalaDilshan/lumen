@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Restore keyboard focus to the hover-card trigger when Escape dismisses an interactive preview.
+
 - Extend `LumenTable` with controlled sorting, row selection, select-page behavior, responsive horizontal overflow, and local pagination.
 
 - Add `LumenScrollArea` with themed scrollbars, vertical and horizontal finite-content scrolling, and configurable thumb visibility.
