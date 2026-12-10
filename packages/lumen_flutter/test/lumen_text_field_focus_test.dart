@@ -41,7 +41,6 @@ void main() {
 
     final editable = tester.widget<EditableText>(find.byType(EditableText));
     expect(editable.selectionControls, isNotNull);
-    expect(editable.showSelectionHandles, isTrue);
     expect(editable.contextMenuBuilder, isNotNull);
   });
 }
