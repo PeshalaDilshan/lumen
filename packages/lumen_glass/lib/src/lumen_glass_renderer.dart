@@ -97,7 +97,6 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
         return CustomPaint(
           foregroundPainter: LumenGlassEdgeHighlightPainter(
             program: program,
-            devicePixelRatio: renderingContext.devicePixelRatio,
             intensity: lighting.highlightOpacity,
           ),
           child: surface,

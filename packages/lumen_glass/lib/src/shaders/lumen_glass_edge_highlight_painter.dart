@@ -6,15 +6,12 @@ import 'package:flutter/rendering.dart';
 class LumenGlassEdgeHighlightPainter extends CustomPainter {
   LumenGlassEdgeHighlightPainter({
     required this.program,
-    required this.devicePixelRatio,
     required this.intensity,
     this.edgeWidth = 0.035,
-  }) : assert(devicePixelRatio > 0),
-       assert(intensity >= 0 && intensity <= 1),
-       assert(edgeWidth > 0 && edgeWidth <= 0.5);
+  })  : assert(intensity >= 0 && intensity <= 1),
+        assert(edgeWidth > 0 && edgeWidth <= 0.5);
 
   final ui.FragmentProgram program;
-  final double devicePixelRatio;
   final double intensity;
   final double edgeWidth;
 
@@ -24,9 +21,11 @@ class LumenGlassEdgeHighlightPainter extends CustomPainter {
 
     final shader = program.fragmentShader();
     try {
+      // FlutterFragCoord returns local canvas coordinates, so uniforms use
+      // the CustomPaint's logical dimensions rather than physical pixels.
       shader
-        ..setFloat(0, size.width * devicePixelRatio)
-        ..setFloat(1, size.height * devicePixelRatio)
+        ..setFloat(0, size.width)
+        ..setFloat(1, size.height)
         ..setFloat(2, intensity)
         ..setFloat(3, edgeWidth);
 
@@ -42,7 +41,6 @@ class LumenGlassEdgeHighlightPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant LumenGlassEdgeHighlightPainter oldDelegate) {
     return oldDelegate.program != program ||
-        oldDelegate.devicePixelRatio != devicePixelRatio ||
         oldDelegate.intensity != intensity ||
         oldDelegate.edgeWidth != edgeWidth;
   }

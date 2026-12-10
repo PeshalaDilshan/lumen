@@ -16,7 +16,8 @@ void main() {
   );
   float edgeMask = 1.0 - smoothstep(0.0, max(uEdgeWidth, 0.001), edgeDistance);
   float upperLight = 1.0 - smoothstep(0.0, 0.72, uv.y);
-  float highlight = edgeMask * mix(0.48, 1.0, upperLight);
+  float alpha = edgeMask * mix(0.48, 1.0, upperLight) * uHighlightStrength;
 
-  fragColor = vec4(1.0, 1.0, 1.0, highlight * uHighlightStrength);
+  // Flutter runtime-effect output uses premultiplied alpha.
+  fragColor = vec4(vec3(alpha), alpha);
 }

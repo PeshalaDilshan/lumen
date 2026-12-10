@@ -13,7 +13,7 @@ shader assets, and the renderer that existing components can use.
       lumen_glass: ^0.1.0
 
 During monorepo development, pubspec_overrides.yaml resolves lumen_flutter
-to its sibling package. Do not publish that override as part of a release.
+to its sibling package. Do not publish that override as part of a package release.
 
 ## Configure the renderer
 
@@ -24,6 +24,21 @@ to its sibling package. Do not publish that override as part of a release.
       surfaceRenderer: const LumenGlassRenderer(),
       surfaceMaterial: LumenGlassMaterial.regular.toDefinition(),
     );
+
+## Apply a glass material to existing components
+
+    LumenApp(
+      theme: theme,
+      home: LumenCard(
+        material: LumenGlassMaterial.frosted.toDefinition(),
+        child: const Text('A glass card'),
+      ),
+    );
+
+The theme-level surfaceMaterial applies the material to supported Lumen
+surfaces globally, including cards, buttons, navigation menus, and shared
+overlay surfaces (dialogs, sheets, popovers, and menu panels). A component's
+explicit material property overrides the theme default.
 
 ## Shader pipeline
 
