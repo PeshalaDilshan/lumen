@@ -1,3 +1,4 @@
+// Modified by Lumen: replaced Material imports with Flutter painting/widgets APIs.
 // ignore_for_file: avoid_setters_without_getters, cascade_invocations
 
 import 'dart:math';
