@@ -55,6 +55,28 @@ Do not:
 - rewrite a subsystem merely to make it look cleaner;
 - silently change public behavior while performing an unrelated refactor.
 
+### API and architectural preservation gate
+
+**Zero current call sites is not sufficient evidence that an API is unnecessary. Do not delete, privatize, collapse, or otherwise remove an API solely because its current call count is zero.** Lumen is a component library with shared foundations and optional packages; some contracts are intentionally defined before every integration point exists.
+
+Before proposing removal or a breaking redesign of any API, trace and document all of the following:
+
+1. **Architectural responsibility:** What contract or responsibility does this API own? Is it a boundary between packages, renderers, components, application code, or platform capabilities?
+2. **Existing and planned integration points:** Search current call sites, exports, tests, examples, documentation, architecture specifications, and explicitly planned component integrations. Check whether upcoming components or shared utilities are expected to consume it.
+3. **Optional-package dependencies:** Search every package and extension, including Glass and its private adapter, for direct, indirect, and conceptual dependencies. Check whether the API is the stable integration seam that prevents reverse dependencies or vendor types from leaking into core.
+4. **Future compatibility and migration cost:** Determine whether removal would force a later breaking change, duplicate the capability, couple packages, expose implementation details, or make a planned integration harder. Consider downstream application consumers even when this repository has no current usage.
+5. **Simpler equivalent:** Establish whether the same responsibility can be provided more simply without losing necessary extensibility, package independence, runtime fallback, or future integration capability. Prefer simplifying the implementation behind a useful contract over deleting the contract itself.
+
+Use repository evidence, not assumptions. Inspect the full dependency direction and relevant design/engine documentation; search all packages and public exports. If planned integration is unclear, treat that uncertainty as a reason to investigate or defer removal—not as proof that the API is dead.
+
+Decision rules:
+- **Keep** an API when it provides a meaningful architectural contract or a documented/planned integration point, even if it currently has no direct call sites.
+- **Simplify its implementation** when the contract is valuable but the implementation is unnecessarily complex.
+- **Deprecate before removal** when it is public or may have downstream consumers; provide a migration path and honor the project's compatibility policy.
+- **Remove** only when the responsibility is demonstrably obsolete or duplicated, no required integration depends on it, and the replacement preserves necessary behavior and extensibility. Record the evidence and migration impact for public or cross-package changes.
+
+This gate applies especially to public exports, renderer contracts, theme/foundation APIs, shared component primitives, extension points, capability models, and APIs consumed by optional packages. Do not confuse "not implemented yet" with "not needed."
+
 Do not simplify away input validation, error handling, accessibility, security, resource disposal, or explicit requirements. If a deliberate shortcut has a meaningful known limitation, document it briefly in code with a `ponytail:` comment and state the condition that would justify upgrading it.
 
 For non-trivial behavior, add or update the smallest meaningful automated test. Avoid test frameworks, fixtures, and helper layers that add more complexity than the behavior under test.
