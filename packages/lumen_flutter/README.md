@@ -73,7 +73,40 @@ Use `LumenThemeData.light(colors: ...)` or `LumenThemeData.dark(colors: ...)` to
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
 - `LumenBreadcrumb` — responsive hierarchy navigation
 - `LumenNavigationMenu` — composable horizontal or vertical navigation destinations
-- `LumenContextMenu` — pointer, touch, and keyboard context actions
+- 
+
+```dart
+LumenMenubar(
+  menus: [
+    LumenMenubarMenu(
+      label: const Text('File'),
+      items: [
+        LumenMenubarItem(
+          label: const Text('New project'),
+          shortcut: const Text('Ctrl+N'),
+          onSelected: createProject,
+        ),
+        LumenMenubarItem(
+          label: const Text('Delete project'),
+          destructive: true,
+          onSelected: deleteProject,
+        ),
+      ],
+    ),
+    LumenMenubarMenu(
+      label: const Text('Edit'),
+      items: [
+        LumenMenubarItem(label: const Text('Undo'), onSelected: undo),
+        LumenMenubarItem(label: const Text('Redo'), onSelected: redo),
+      ],
+    ),
+  ],
+)
+```
+
+Use Left/Right to move between top-level menus, Down/Enter/Space to open a menu, Up/Down to move through its actions, and Escape to close and restore focus. Disabled menu actions are skipped. The menubar does not own application commands or routing.
+
+`LumenContextMenu` — pointer, touch, and keyboard context actions
 - `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
 - `LumenProgress` — accessible determinate and indeterminate linear progress
@@ -225,7 +258,7 @@ LumenProgress(
 - `LumenToggleGroup` — layout for related toggle controls
 - `LumenSlider` — keyboard- and screen-reader-accessible range input
 - `LumenSelect<T>`, `LumenCombobox<T>`, `LumenDropdownMenu<T>`
-- `LumenBreadcrumb`, `LumenPagination`, `LumenNavigationMenu`, `LumenContextMenu`, `LumenResizable`
+- `LumenBreadcrumb`, `LumenPagination`, `LumenNavigationMenu`, `LumenMenubar`, `LumenContextMenu`, `LumenResizable`
 
 
 A toggle is a two-state button rather than a switch: use it for toolbar actions and view modes. A toggle group only arranges its children; it does not own selection state or impose a single-/multi-select policy. `LumenSlider` is controlled through `value` and `onChanged`, supports optional discrete `divisions`, arrow-key increments, and Home/End boundaries.

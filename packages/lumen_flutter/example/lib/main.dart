@@ -498,6 +498,48 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       ],
                                     ),
                                     SizedBox(height: theme.spacing.md),
+                                    LumenMenubar(
+                                      menus: [
+                                        LumenMenubarMenu(
+                                          label: const Text('File'),
+                                          items: [
+                                            LumenMenubarItem(
+                                              label: const Text('New project'),
+                                              shortcut: const Text('Ctrl+N'),
+                                              onSelected: () {},
+                                            ),
+                                            LumenMenubarItem(
+                                              label: const Text('Delete project'),
+                                              destructive: true,
+                                              onSelected: () {},
+                                            ),
+                                          ],
+                                        ),
+                                        LumenMenubarMenu(
+                                          label: const Text('Edit'),
+                                          items: [
+                                            LumenMenubarItem(
+                                              label: const Text('Undo'),
+                                              onSelected: () {},
+                                            ),
+                                            LumenMenubarItem(
+                                              label: const Text('Redo'),
+                                              onSelected: () {},
+                                            ),
+                                          ],
+                                        ),
+                                        LumenMenubarMenu(
+                                          label: const Text('View'),
+                                          items: [
+                                            LumenMenubarItem(
+                                              label: const Text('Appearance'),
+                                              onSelected: () {},
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: theme.spacing.md),
                                     LumenPagination(
                                       page: _page,
                                       pageCount: 24,

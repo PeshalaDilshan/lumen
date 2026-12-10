@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Add `LumenMenubar` with top-level menu switching, keyboard navigation, focus restoration, and composable command items.
+
 - Add `LumenHoverCard` for delayed, interactive hover and keyboard-focus previews.
 
 - Add configurable route labels to dialog and sheet semantics for clearer assistive-technology announcements.
