@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_control_focus.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../foundation/lumen_theme_data.dart';
 import '../../materials/lumen_material_definition.dart';
 import '../../rendering/lumen_surface.dart';
 
@@ -29,10 +30,9 @@ class LumenCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = LumenTheme.of(context);
     if (onTap == null) {
       // Static cards do not need focus, hover, pointer or gesture machinery.
-      return _buildSurface(theme, hovered: false);
+      return _buildSurface(LumenTheme.of(context), hovered: false);
     }
     return _InteractiveLumenCard(card: this);
   }
