@@ -343,8 +343,10 @@ If changing workflow boundaries or triggers, update this file and repository doc
 
 ## 14. Git and change management
 
+- `beta` is the sole development branch. All development work, fixes, refactors, experiments, and routine updates must be made directly on `beta`.
+- Do not create new branches for development, and do not create feature, fix, chore, or release branches. Do not switch to or continue work on another development branch; return to `beta` before making changes.
+- Keep `main` as the stable branch. Do not commit directly to `main` unless explicitly instructed.
 - Inspect the current branch and working tree before editing.
-- Do not commit directly to `main` unless explicitly instructed.
 - Do not force-push, rewrite history, merge, or delete branches unless explicitly requested.
 - Keep changes scoped to the requested task.
 - Preserve unrelated user changes.
