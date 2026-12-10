@@ -450,6 +450,7 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   alternatingRows: true,
                                   onRowTap: (index) {},
                                 ),
+                              ),
                               SizedBox(height: theme.spacing.lg),
                               _Section(
                                 title: 'Resizable panels',

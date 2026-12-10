@@ -12,7 +12,6 @@ class LumenGlassLighting {
     this.shadowBlurRadius = 20,
     this.shadowOffset = const Offset(0, 8),
   })  : assert(highlightOpacity >= 0 && highlightOpacity <= 1),
-        assert(lightDirection.dx != 0 || lightDirection.dy != 0),
         assert(edgeWidth > 0 && edgeWidth <= 0.5),
         assert(shadowOpacity >= 0 && shadowOpacity <= 1),
         assert(shadowBlurRadius >= 0);

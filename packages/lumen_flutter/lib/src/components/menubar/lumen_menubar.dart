@@ -1,7 +1,9 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_overlay_surface.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../foundation/lumen_theme_data.dart';
 import '../selection/lumen_menu_item.dart';
 
 /// An action displayed inside a [LumenMenubarMenu].
@@ -185,7 +187,6 @@ class _LumenMenubarState extends State<LumenMenubar> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = LumenTheme.of(context);
     return Semantics(
       container: true,
       explicitChildNodes: true,
