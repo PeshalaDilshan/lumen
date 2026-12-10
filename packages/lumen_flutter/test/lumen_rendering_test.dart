@@ -3,6 +3,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
 void main() {
+  group('LumenRenderingCapabilities', () {
+    test('reports feature sets and keeps them immutable', () {
+      final capabilities = LumenRenderingCapabilities(
+        features: {
+          LumenRenderingFeature.backdropBlur,
+          LumenRenderingFeature.lighting,
+        },
+      );
+
+      expect(capabilities.supports(LumenRenderingFeature.lighting), isTrue);
+      expect(
+        capabilities.supportsAll([
+          LumenRenderingFeature.backdropBlur,
+          LumenRenderingFeature.lighting,
+        ]),
+        isTrue,
+      );
+      expect(
+        capabilities.supportsAll([
+          LumenRenderingFeature.backdropBlur,
+          LumenRenderingFeature.refraction,
+        ]),
+        isFalse,
+      );
+      expect(
+        () => capabilities.features.add(LumenRenderingFeature.refraction),
+        throwsUnsupportedError,
+      );
+    });
+  });
+
   group('Lumen material definitions', () {
     test('defaults to a core solid material', () {
       const material = LumenMaterialDefinition();
