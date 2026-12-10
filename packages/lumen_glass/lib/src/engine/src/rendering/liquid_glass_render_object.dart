@@ -7,7 +7,8 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/rendering.dart';
 import 'package:lumen_glass/src/engine/lumen_glass.dart';
 import 'package:lumen_glass/src/engine/src/glass_shadow.dart';
