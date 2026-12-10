@@ -1,0 +1,70 @@
+name: Lumen Glass Validation
+
+on:
+  push:
+    branches: [beta]
+    paths:
+      - "packages/lumen_flutter/**"
+      - "packages/lumen_glass/**"
+      - ".github/workflows/flutter-glass.yml"
+  pull_request:
+    branches: [beta, main]
+    paths:
+      - "packages/lumen_flutter/**"
+      - "packages/lumen_glass/**"
+      - ".github/workflows/flutter-glass.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-glass:
+    name: Validate Lumen Glass and web example
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+
+      - name: Resolve package dependencies
+        working-directory: packages/lumen_glass
+        run: flutter pub get
+
+      - name: Analyze package
+        working-directory: packages/lumen_glass
+        run: dart analyze
+
+      - name: Run package tests
+        working-directory: packages/lumen_glass
+        run: flutter test
+
+      - name: Validate publish archive
+        working-directory: packages/lumen_glass
+        run: dart pub publish --dry-run
+
+      - name: Resolve example dependencies
+        working-directory: packages/lumen_glass/example
+        run: flutter pub get
+
+      - name: Check example formatting
+        working-directory: packages/lumen_glass/example
+        run: dart format --output=none --set-exit-if-changed lib
+
+      - name: Analyze example
+        working-directory: packages/lumen_glass/example
+        run: dart analyze
+
+      - name: Configure web target
+        working-directory: packages/lumen_glass/example
+        run: flutter create . --platforms=web
+
+      - name: Build web fallback
+        working-directory: packages/lumen_glass/example
+        run: flutter build web --release

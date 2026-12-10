@@ -1,0 +1,58 @@
+name: Lumen Glass Native Builds
+
+on:
+  push:
+    branches: [beta]
+    paths:
+      - "packages/lumen_glass/**"
+      - ".github/workflows/flutter-glass-native.yml"
+  pull_request:
+    branches: [beta, main]
+    paths:
+      - "packages/lumen_glass/**"
+      - ".github/workflows/flutter-glass-native.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-glass-native:
+    name: Build Lumen Glass (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          - platform: ios
+            runner: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+
+      - name: Configure native target
+        working-directory: packages/lumen_glass/example
+        run: flutter create . --platforms=${{ matrix.platform }}
+
+      - name: Resolve example dependencies
+        working-directory: packages/lumen_glass/example
+        run: flutter pub get
+
+      - name: Build native release
+        working-directory: packages/lumen_glass/example
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "ios" ]; then
+            flutter build ios --simulator --no-codesign
+          else
+            flutter build apk --release
+          fi
