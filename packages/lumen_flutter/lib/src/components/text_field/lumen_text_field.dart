@@ -196,7 +196,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
                         ),
                         cursorColor: colors.focus,
                         backgroundCursorColor: colors.mutedForeground,
-                        selectionColor: colors.focus.withOpacity(0.25),
+                        selectionColor: colors.focus.withValues(alpha: 0.25),
                         keyboardType: widget.keyboardType,
                         textInputAction: widget.textInputAction,
                         obscureText: widget.obscureText,

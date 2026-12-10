@@ -132,7 +132,7 @@ class LumenSheet extends StatelessWidget {
                         margin: EdgeInsets.only(bottom: theme.spacing.md),
                         decoration: BoxDecoration(
                           color:
-                              theme.colors.mutedForeground.withOpacity(0.4),
+                              theme.colors.mutedForeground.withValues(alpha: 0.4),
                           borderRadius: BorderRadius.circular(99),
                         ),
                       ),

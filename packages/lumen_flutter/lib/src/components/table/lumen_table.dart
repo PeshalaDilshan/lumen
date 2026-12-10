@@ -210,7 +210,7 @@ class LumenTable extends StatelessWidget {
                           background: selected.contains(rowIndex)
                               ? theme.colors.accent
                               : alternatingRows && rowIndex.isOdd
-                                  ? theme.colors.muted.withOpacity(0.45)
+                                  ? theme.colors.muted.withValues(alpha: 0.45)
                                   : theme.colors.surface,
                           onTap: onRowTap == null
                               ? null
@@ -263,7 +263,7 @@ class LumenTable extends StatelessWidget {
     );
 
     if (!canSort) return label;
-    final activate = () => _requestSort(index);
+    void activate() => _requestSort(index);
     return Semantics(
       button: true,
       enabled: true,

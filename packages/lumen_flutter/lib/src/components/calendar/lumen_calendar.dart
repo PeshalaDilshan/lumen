@@ -292,7 +292,7 @@ class _CalendarDay extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final foreground = !enabled
-        ? theme.colors.mutedForeground.withOpacity(0.4)
+        ? theme.colors.mutedForeground.withValues(alpha: 0.4)
         : selected
             ? theme.colors.primaryForeground
             : inVisibleMonth
