@@ -1,26 +1,33 @@
 # Lumen Glass
 
-Optional Liquid Glass rendering capabilities for the Lumen Flutter UI library.
+Lumen Glass is Lumen's native Liquid Glass rendering engine. The rendering
+pipeline, geometry passes, shader programs, fallback renderer, and composition
+widgets live inside this package. It does **not** depend on or import the
+upstream `liquid_glass_renderer` package at runtime.
 
-Lumen Glass is a rendering extension, not a second component library. All UI
-components remain in `lumen_flutter`; this package supplies the renderer,
-shared glass layers, shape blending, and material configuration.
+The implementation is derived from
+[flutter_liquid_glass](https://github.com/whynotmake-it/flutter_liquid_glass),
+specifically its `liquid_glass_renderer` package. The original project is
+licensed under Apache-2.0. Its license and required third-party notices are
+retained under `licenses/`. The engine sources and shaders are being adapted
+inside Lumen rather than linked as a separate package.
 
-## Install
+## Architecture
+
+- `lumen_flutter` owns the design system, components, themes, and renderer
+  contract.
+- `lumen_glass` owns the glass engine: Flutter GPU geometry rendering,
+  fragment shaders, SDF geometry, appearance composition, backdrop capture,
+  fake-glass fallback, and GPU resource lifecycle.
+- No upstream package import or package dependency is used by the renderer.
+
+## Install and configure
 
 ```yaml
 dependencies:
   lumen_flutter: ^0.1.0
   lumen_glass: ^0.1.0
 ```
-
-The renderer is built on
-[liquid_glass_renderer](https://pub.dev/packages/liquid_glass_renderer),
-which provides the GPU geometry pipeline, refraction, tint, frost, directional
-glint, shape composition, and a FakeGlass fallback. The upstream package is
-Apache-2.0 licensed and remains a separately maintained dependency.
-
-## Configure the renderer
 
 ```dart
 final theme = LumenThemeData.light(
@@ -29,62 +36,28 @@ final theme = LumenThemeData.light(
 );
 ```
 
-Existing Lumen components continue to use the standard surface-renderer
-contract. When no glass renderer is configured, they retain their ordinary
-core rendering.
-
-## Share a backdrop layer
-
-Wrap sibling glass components in one layer. This lets them share optical
-settings and a backdrop sample rather than creating a separate capture for
-every surface.
+## Shared glass composition
 
 ```dart
 LumenGlassLayer(
   settings: LiquidGlassSettings.ios27Regular(
     brightness: MediaQuery.platformBrightnessOf(context),
   ),
-  child: Row(
-    children: [
-      LumenCard(child: Text('One')),
-      LumenButton(child: Text('Two'), onPressed: () {}),
-    ],
-  ),
-)
-```
-
-Use `LumenGlassBlendGroup` for shapes that should melt together. Use
-`LumenGlassCapture` only for nested glass-on-glass compositions; it bounds
-the extra backdrop capture. Multiple independent captures can be expensive.
-
-```dart
-LumenGlassLayer(
   child: LumenGlassBlendGroup(
     blend: 20,
     child: Row(
       children: [
-        LiquidGlass.grouped(
-          shape: const LiquidOval(),
-          child: const SizedBox.square(dimension: 48),
-        ),
-        LiquidGlass.grouped(
-          shape: const LiquidRoundedSuperellipse(borderRadius: 24),
-          child: const SizedBox(width: 140, height: 48),
-        ),
+        LumenCard(child: Text('One')),
+        LumenButton(child: Text('Two'), onPressed: () {}),
       ],
     ),
   ),
 )
 ```
 
-The upstream widget types are selectively exported for advanced composition.
-The Lumen-prefixed layer, blend-group, capture, and visibility widgets provide
-stable integration points for Lumen applications.
-
-The adapter currently maps material blur, tint, refraction strength and
-dispersion, edge intensity, and exterior shadows into the upstream renderer.
-Custom light-direction vectors and arbitrary backdrop blend modes are not
-wired through yet, and the renderer does not advertise those as capabilities.
+Use `LumenGlassCapture` for bounded nested glass-on-glass scenes and
+`LumenGlassVisibility` to control the visibility of a glass subtree without
+removing its layout. Advanced shape primitives are exported from Lumen Glass.
 
 ## Startup precache
 
@@ -96,30 +69,31 @@ Future<void> main() async {
 }
 ```
 
-Precache trades startup time for fewer fallback frames on first use. It does
-not remove all first-use GPU work.
+Precache reduces initial fallback frames; it does not eliminate first-use GPU
+work.
 
-## Platform behavior
+## Rendering and fallback
 
-Full glass requires Impeller and Flutter GPU. The upstream renderer falls back
-to FakeGlass when those capabilities are unavailable, including Skia and web.
-The fallback retains blur, tint, glint, border, inner shadow, visibility and
-exterior shadows, but does not provide geometric refraction or dispersion.
-Flutter GPU is still an evolving API; profile real screens on physical devices
-before shipping.
+Full geometry refraction requires Flutter GPU and Impeller on supported native
+targets. The engine uses its in-package FakeGlass renderer when real GPU
+rendering is unavailable, including web and unsupported backends. The fallback
+retains a glass-like appearance with blur, tint, glints, borders, and shadows,
+but not geometric refraction or dispersion.
 
-## Performance rules
+Flutter GPU is evolving. Profile on physical iOS and Android devices and verify
+web/Skia fallback behavior before release.
 
-- Prefer one shared layer for sibling glass surfaces.
-- Keep layers and captures tightly bounded.
-- Do not share a backdrop group across overlapping surfaces that must see one
-  another.
-- Keep blend-group geometry mostly static.
-- Use an opaque surface instead of glass on low-power or low-end devices when
-  backdrop sampling is too expensive.
+## Performance guidance
 
-## Compatibility
+- Put sibling glass surfaces in one shared `LumenGlassLayer`.
+- Keep backdrop captures tightly bounded.
+- Avoid nested captures unless the composition requires them.
+- Keep blended shape geometry stable where possible.
+- Prefer an opaque material on low-power devices when backdrop sampling is
+  expensive.
 
-The current renderer integration requires Flutter 3.47 or newer, matching the
-upstream GPU renderer requirement. The core `lumen_flutter` package remains
-independent of this optional extension.
+## Upstream and third-party notices
+
+See `licenses/liquid_glass_renderer/LICENSE` and
+`licenses/third_party/` for the preserved license texts. Lumen's integration
+and adaptations are maintained in this repository.

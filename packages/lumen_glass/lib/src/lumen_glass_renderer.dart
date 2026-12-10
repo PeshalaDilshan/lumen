@@ -1,12 +1,12 @@
 import 'package:flutter/widgets.dart';
-import 'package:liquid_glass_renderer/liquid_glass_renderer.dart' as liquid;
 import 'package:lumen_flutter/lumen_flutter.dart';
 
 import 'compositing/lumen_glass_compositing.dart';
+import 'engine/liquid_glass_renderer.dart' as liquid;
 import 'lighting/lumen_glass_lighting.dart';
 import 'refraction/lumen_glass_refraction.dart';
 
-/// Liquid Glass surface renderer backed by the dedicated GPU renderer.
+/// Lumen surface renderer backed by Lumen's in-package Liquid Glass engine.
 class LumenGlassRenderer implements LumenSurfaceRenderer {
   const LumenGlassRenderer({
     this.lighting = const LumenGlassLighting(),
@@ -28,15 +28,17 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
       LumenRenderingFeature.lighting,
       LumenRenderingFeature.shaders,
     };
-    if (refraction.isEnabled) features.add(LumenRenderingFeature.refraction);
-    // The upstream geometry renderer currently owns its blend pipeline and
-    // does not expose arbitrary BackdropFilter blend-mode overrides.
+    if (refraction.isEnabled) {
+      features.add(LumenRenderingFeature.refraction);
+    }
     return LumenRenderingCapabilities(features: features);
   }
 
   @override
-  bool canRender(LumenMaterialDefinition material, LumenRenderingContext context) =>
-      material.type == LumenMaterialType.glass;
+  bool canRender(
+    LumenMaterialDefinition material,
+    LumenRenderingContext context,
+  ) => material.type == LumenMaterialType.glass;
 
   @override
   Widget buildSurface({
@@ -69,7 +71,7 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
       shape: liquid.LiquidRoundedRectangle(borderRadius: radius.topLeft.x),
       settings: liquid.LiquidGlassSettings(
         frost: blur,
-        refractionHeight: 20,
+        refractionHeight: 20 + (refraction.opticalDepth * 20),
         refractionAmount: refraction.isEnabled
             ? 60 * (refraction.strength / 0.018)
             : 0,

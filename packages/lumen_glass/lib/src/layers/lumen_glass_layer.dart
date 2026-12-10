@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
-import 'package:liquid_glass_renderer/liquid_glass_renderer.dart' as liquid;
 
-/// Shared rendering layer for sibling Lumen glass surfaces.
+import '../engine/liquid_glass_renderer.dart' as liquid;
+
+/// Shared render scope for sibling Lumen glass surfaces.
 class LumenGlassLayer extends StatelessWidget {
   const LumenGlassLayer({
     required this.child,
@@ -78,5 +79,5 @@ class LumenGlassVisibility extends StatelessWidget {
       );
 }
 
-/// Preloads shaders and GPU resources before the first glass surface mounts.
+/// Preloads shader programs and GPU resources before the first glass surface.
 Future<void> precacheLumenGlass() => liquid.LiquidGlass.precache();

@@ -1,20 +1,29 @@
-/// Optional Liquid Glass rendering capabilities for Lumen.
+/// Liquid Glass rendering engine and optional surface integration for Lumen.
 library;
 
-export 'package:liquid_glass_renderer/liquid_glass_renderer.dart'
+export 'src/engine/liquid_glass_renderer.dart'
     show
         FakeGlass,
         GlassGlow,
         GlassGlowLayer,
+        GestureMode,
+        LgrLogs,
         LiquidGlass,
         LiquidGlassAppearance,
+        LiquidGlassBlendGroup,
+        LiquidGlassCapture,
         LiquidGlassColorModel,
+        LiquidGlassLayer,
         LiquidGlassSettings,
+        LiquidGlassVisibility,
         LiquidOval,
         LiquidRoundedRectangle,
         LiquidRoundedSuperellipse,
         LiquidShape,
-        LiquidStretch;
+        LiquidStretch,
+        OffsetResistanceExtension,
+        RawLiquidStretch;
+export 'src/engine/src/precache.dart' show precacheLiquidGlass;
 
 export 'src/compositing/lumen_glass_compositing.dart';
 export 'src/layers/lumen_glass_layer.dart';

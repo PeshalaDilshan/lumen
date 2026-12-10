@@ -1,5 +1,5 @@
 name: lumen_glass
-description: Optional Liquid Glass rendering engine for the Lumen Flutter UI library.
+description: Native Liquid Glass rendering engine and UI integration for the Lumen Flutter UI library.
 version: 0.1.0
 homepage: https://github.com/PeshalaDilshan/lumen
 repository: https://github.com/PeshalaDilshan/lumen
@@ -17,8 +17,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_gpu:
+    sdk: flutter
   lumen_flutter: ^0.1.0
-  liquid_glass_renderer: 1.0.0-dev.3
+  equatable: ^2.1.0
+  flutter_gpu_shaders: ^0.5.2
+  flutter_shaders: ^0.1.3
+  hooks: ^2.0.2
+  logging: ^1.3.0
+  meta: ^1.16.0
+  motor: ^1.0.1
+  vector_math: ^2.1.4
 
 dev_dependencies:
   flutter_test:
@@ -28,3 +37,5 @@ flutter:
   shaders:
     - shaders/glass_edge_highlight.frag
     - shaders/glass_refraction.frag
+  assets:
+    - build/shaderbundles/
