@@ -1,3 +1,5 @@
+import 'dart:ui' show ImageFilter;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/lumen_theme.dart';
@@ -38,8 +40,10 @@ class LumenSurface extends StatelessWidget {
       // absent. Use a stable, mostly opaque core surface rather than silently
       // rendering a transparent box.
       final isGlass = resolvedMaterial.type == LumenMaterialType.glass;
+      final hasTintedFallback =
+          isGlass || resolvedMaterial.type == LumenMaterialType.translucent;
       final fallbackColor = resolvedMaterial.color ??
-          (isGlass
+          (hasTintedFallback
               ? theme?.colors.surface ?? const Color(0xFFF7F8FC)
               : null);
       final fallbackOpacity = isGlass && resolvedMaterial.opacity < 0.72
@@ -53,6 +57,16 @@ class LumenSurface extends StatelessWidget {
               : null);
 
       Widget content = child;
+      final blurSigma = resolvedMaterial.blurSigma;
+      if (!isGlass && blurSigma != null && blurSigma > 0) {
+        content = BackdropFilter(
+          filter: ImageFilter.blur(
+            sigmaX: blurSigma,
+            sigmaY: blurSigma,
+          ),
+          child: content,
+        );
+      }
       if (resolvedMaterial.clipContent &&
           resolvedMaterial.borderRadius != null) {
         content = ClipRRect(
