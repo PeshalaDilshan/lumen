@@ -28,7 +28,8 @@ class LumenSurface extends StatelessWidget {
       <= 2 => theme?.shadows.level2 ?? const <BoxShadow>[],
       _ => theme?.shadows.level3 ?? const <BoxShadow>[],
     };
-    final resolvedMaterial = material.shadows.isEmpty
+    final resolvedMaterial = material.shadows.isEmpty &&
+            elevationShadows.isNotEmpty
         ? material.copyWith(shadows: elevationShadows)
         : material;
 
@@ -52,7 +53,8 @@ class LumenSurface extends StatelessWidget {
               : null);
 
       Widget content = child;
-      if (resolvedMaterial.clipContent && resolvedMaterial.borderRadius != null) {
+      if (resolvedMaterial.clipContent &&
+          resolvedMaterial.borderRadius != null) {
         content = ClipRRect(
           borderRadius: resolvedMaterial.borderRadius!,
           child: content,
