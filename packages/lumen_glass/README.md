@@ -14,12 +14,17 @@ inside Lumen rather than linked as a separate package.
 
 ## Architecture
 
-- `lumen_flutter` owns the design system, components, themes, and renderer
-  contract.
-- `lumen_glass` owns the glass engine: Flutter GPU geometry rendering,
-  fragment shaders, SDF geometry, appearance composition, backdrop capture,
-  fake-glass fallback, and GPU resource lifecycle.
+- `lumen_flutter` owns the design system, components, themes, neutral material
+  descriptions, and renderer contracts.
+- `lumen_glass` owns glass configuration, rendering, geometry, shaders,
+  compositing, capture, fallback behavior, and GPU resource lifecycle.
+- The vendored implementation is private infrastructure; Lumen-owned APIs are
+  the intended application-facing boundary. The current vendor-derived exports
+  and wrapper signatures are transitional and will be migrated in stages.
 - No upstream package import or package dependency is used by the renderer.
+
+See [Engine Architecture](ENGINE_ARCHITECTURE.md) for ownership rules, subsystem
+boundaries, capability requirements, fallback policy, and the migration plan.
 
 ## Install and configure
 
