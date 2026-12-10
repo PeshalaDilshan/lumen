@@ -39,10 +39,11 @@ final class LumenGlassAppearance {
     Brightness? brightness,
     Color? tint,
     double? visibility,
+    bool clearBrightness = false,
   }) {
     return LumenGlassAppearance(
       variant: variant ?? this.variant,
-      brightness: brightness ?? this.brightness,
+      brightness: clearBrightness ? null : brightness ?? this.brightness,
       tint: tint ?? this.tint,
       visibility: visibility ?? this.visibility,
     );
