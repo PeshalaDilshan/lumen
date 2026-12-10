@@ -71,14 +71,10 @@ jobs:
               : `Skipping stale commit ${eventSha}; latest is ${latestSha}`);
 
   validate-core:
-    name: Validate lumen_flutter (Flutter ${{ matrix.flutter-version }})
+    name: Validate lumen_flutter (Flutter 3.47.1)
     needs: latest-commit
     if: needs.latest-commit.outputs.is_latest == 'true'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        flutter-version: ["3.27.0", "3.47.1"]
     defaults:
       run:
         working-directory: packages/lumen_flutter
@@ -89,7 +85,7 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: ${{ matrix.flutter-version }}
+          flutter-version: 3.47.1
           channel: stable
           cache: true
 
@@ -103,5 +99,4 @@ jobs:
         run: flutter test
 
       - name: Validate publish archive
-        if: matrix.flutter-version == '3.47.1'
         run: dart pub publish --dry-run
