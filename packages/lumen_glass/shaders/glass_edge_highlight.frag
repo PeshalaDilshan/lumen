@@ -17,11 +17,12 @@ void main() {
   float bottom = 1.0 - uv.y;
   float edgeDistance = min(min(left, right), min(top, bottom));
 
+  // Outward normals in Flutter's top-left-origin coordinate system.
   vec2 edgeNormal = vec2(0.0);
-  if (edgeDistance == left) edgeNormal = vec2(1.0, 0.0);
-  else if (edgeDistance == right) edgeNormal = vec2(-1.0, 0.0);
-  else if (edgeDistance == top) edgeNormal = vec2(0.0, 1.0);
-  else edgeNormal = vec2(0.0, -1.0);
+  if (edgeDistance == left) edgeNormal = vec2(-1.0, 0.0);
+  else if (edgeDistance == right) edgeNormal = vec2(1.0, 0.0);
+  else if (edgeDistance == top) edgeNormal = vec2(0.0, -1.0);
+  else edgeNormal = vec2(0.0, 1.0);
 
   float edgeMask = 1.0 - smoothstep(
     0.0, max(uEdgeWidth, 0.001), edgeDistance
