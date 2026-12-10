@@ -51,6 +51,8 @@ class LumenMaterialDefinition {
   /// zero explicitly disables blur.
   final double? blurSigma;
 
+  /// Theme elevation tier: 0 is flat, up to 1 uses level 1, up to 2 uses
+  /// level 2, and larger values use level 3. Explicit [shadows] take priority.
   final double elevation;
   final BorderRadius? borderRadius;
   final Border? border;
