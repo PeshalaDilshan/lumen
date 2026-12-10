@@ -1,5 +1,6 @@
 import 'package:flutter/painting.dart';
 
+import '../rendering/surface_renderer.dart';
 import 'lumen_breakpoints.dart';
 import 'lumen_color_scheme.dart';
 import 'lumen_motion.dart';
@@ -28,6 +29,7 @@ class LumenThemeData {
     this.breakpoints = const LumenBreakpoints(),
     this.motionDuration = const Duration(milliseconds: 180),
     this.reduceMotion = false,
+    this.surfaceRenderer,
   });
 
   final LumenStyle style;
@@ -42,6 +44,11 @@ class LumenThemeData {
   final Duration motionDuration;
   final bool reduceMotion;
 
+  /// Optional renderer supplied by an extension such as lumen_glass.
+  ///
+  /// Core remains fully functional when this is null.
+  final LumenSurfaceRenderer? surfaceRenderer;
+
   bool get isDark => brightness == LumenBrightness.dark;
 
   Duration get effectiveMotionDuration =>
@@ -50,22 +57,26 @@ class LumenThemeData {
   factory LumenThemeData.light({
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     return LumenThemeData.fromStyle(
       style: style,
       brightness: LumenBrightness.light,
       colors: colors,
+      surfaceRenderer: surfaceRenderer,
     );
   }
 
   factory LumenThemeData.dark({
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     return LumenThemeData.fromStyle(
       style: style,
       brightness: LumenBrightness.dark,
       colors: colors,
+      surfaceRenderer: surfaceRenderer,
     );
   }
 
@@ -80,6 +91,7 @@ class LumenThemeData {
     LumenBreakpoints breakpoints = const LumenBreakpoints(),
     Duration motionDuration = const Duration(milliseconds: 180),
     bool reduceMotion = false,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     final base = brightness == LumenBrightness.dark
         ? LumenColorScheme.dark
@@ -97,6 +109,7 @@ class LumenThemeData {
       breakpoints: breakpoints,
       motionDuration: motionDuration,
       reduceMotion: reduceMotion,
+      surfaceRenderer: surfaceRenderer,
     );
   }
 
@@ -112,6 +125,7 @@ class LumenThemeData {
     LumenBreakpoints? breakpoints,
     Duration? motionDuration,
     bool? reduceMotion,
+    LumenSurfaceRenderer? surfaceRenderer,
   }) {
     return LumenThemeData(
       style: style ?? this.style,
@@ -125,6 +139,7 @@ class LumenThemeData {
       breakpoints: breakpoints ?? this.breakpoints,
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
+      surfaceRenderer: surfaceRenderer ?? this.surfaceRenderer,
     );
   }
 

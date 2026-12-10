@@ -1,0 +1,98 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lumen_flutter/lumen_flutter.dart';
+
+void main() {
+  group('Lumen material definitions', () {
+    test('defaults to a core solid material', () {
+      const material = LumenMaterialDefinition();
+
+      expect(material.type, LumenMaterialType.solid);
+      expect(material.opacity, 1);
+      expect(material.blurSigma, 0);
+      expect(material.clipContent, isTrue);
+    });
+
+    test('copyWith preserves unspecified values', () {
+      const material = LumenMaterialDefinition(
+        type: LumenMaterialType.glass,
+        blurSigma: 12,
+        opacity: 0.7,
+      );
+
+      final updated = material.copyWith(blurSigma: 20);
+
+      expect(updated.type, LumenMaterialType.glass);
+      expect(updated.blurSigma, 20);
+      expect(updated.opacity, 0.7);
+    });
+  });
+
+  group('LumenSurface', () {
+    testWidgets('renders its child with the core fallback', (tester) async {
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(),
+          home: const LumenSurface(
+            material: LumenMaterialDefinition(),
+            child: Text('Surface content'),
+          ),
+        ),
+      );
+
+      expect(find.text('Surface content'), findsOneWidget);
+      expect(find.byType(DecoratedBox), findsOneWidget);
+    });
+
+    testWidgets('uses a registered glass renderer', (tester) async {
+      const renderer = _TestGlassRenderer();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(surfaceRenderer: renderer),
+          home: const LumenSurface(
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+            child: Text('Glass content'),
+          ),
+        ),
+      );
+
+      expect(find.text('Glass content'), findsOneWidget);
+      expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
+    });
+  });
+}
+
+class _TestGlassRenderer implements LumenSurfaceRenderer {
+  const _TestGlassRenderer();
+
+  @override
+  String get id => 'test';
+
+  @override
+  LumenRenderingCapabilities get capabilities =>
+      LumenRenderingCapabilities();
+
+  @override
+  bool canRender(
+    LumenMaterialDefinition material,
+    LumenRenderingContext context,
+  ) =>
+      material.type == LumenMaterialType.glass;
+
+  @override
+  Widget buildSurface({
+    required BuildContext context,
+    required LumenMaterialDefinition material,
+    required LumenRenderingContext renderingContext,
+    required Widget child,
+  }) {
+    return ColoredBox(
+      key: const ValueKey('test-glass-renderer'),
+      color: const Color(0x22000000),
+      child: child,
+    );
+  }
+}
