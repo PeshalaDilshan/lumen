@@ -375,21 +375,25 @@ class _LumenTextSelectionControls extends TextSelectionControls
     return SizedBox(
       width: 18,
       height: 24,
-      child: Stack(
-        alignment: Alignment.topCenter,
-        children: [
-          Container(width: 2, height: 16, color: color),
-          Positioned(
-            bottom: 0,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: color,
-                shape: BoxShape.circle,
+      child: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: onTap,
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            Container(width: 2, height: 16, color: color),
+            Positioned(
+              bottom: 0,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color,
+                  shape: BoxShape.circle,
+                ),
+                child: const SizedBox.square(dimension: 8),
               ),
-              child: const SizedBox.square(dimension: 8),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
