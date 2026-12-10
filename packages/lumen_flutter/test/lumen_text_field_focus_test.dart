@@ -25,4 +25,17 @@ void main() {
 
     expect(focusNode.hasFocus, isTrue);
   });
+
+  testWidgets('text field provides selection handles and a context menu',
+      (tester) async {
+    await tester.pumpWidget(
+      LumenApp(
+        theme: LumenThemeData.light(),
+        home: const Center(child: LumenTextField()),
+      ),
+    );
+
+    final editable = tester.widget<EditableText>(find.byType(EditableText));
+    expect(editable.selectionControls, isNotNull);
+  });
 }
