@@ -85,6 +85,26 @@ void main() {
       expect(find.byType(DecoratedBox), findsOneWidget);
     });
 
+    testWidgets('uses theme elevation shadows in the core fallback',
+        (tester) async {
+      final theme = LumenThemeData.light();
+
+      await tester.pumpWidget(
+        LumenApp(
+          theme: theme,
+          home: const LumenSurface(
+            material: LumenMaterialDefinition(elevation: 2),
+            child: Text('Elevated surface'),
+          ),
+        ),
+      );
+
+      final decoration = tester
+          .widget<DecoratedBox>(find.byType(DecoratedBox))
+          .decoration as BoxDecoration;
+      expect(decoration.boxShadow, theme.shadows.level2);
+    });
+
     testWidgets('glass remains visible when no renderer is installed',
         (tester) async {
       await tester.pumpWidget(
@@ -147,6 +167,7 @@ void main() {
       );
 
       expect(renderer.surfaceSize, const Size(120, 60));
+      expect(renderer.material?.shadows, isNotEmpty);
     });
 
     test('theme copyWith can clear its optional renderer and material', () {
@@ -402,6 +423,7 @@ class _TestGlassRenderer implements LumenSurfaceRenderer {
 
 class _SurfaceSizeRenderer implements LumenSurfaceRenderer {
   Size? surfaceSize;
+  LumenMaterialDefinition? material;
 
   @override
   String get id => 'surface_size_test';
@@ -425,6 +447,7 @@ class _SurfaceSizeRenderer implements LumenSurfaceRenderer {
     required Widget child,
   }) {
     surfaceSize = renderingContext.surfaceSize;
+    this.material = material;
     return child;
   }
 }
