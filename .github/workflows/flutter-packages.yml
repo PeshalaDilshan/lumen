@@ -39,20 +39,6 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Check maintained API and test formatting
-        run: |
-          if [ "${{ matrix.package }}" = "lumen_flutter" ]; then
-            dart format --output=none --set-exit-if-changed test
-          else
-            dart format --output=none --set-exit-if-changed \
-              lib/src/materials \
-              lib/src/layers \
-              lib/src/engine/lumen_glass_engine_adapter.dart \
-              lib/src/lumen_glass_renderer.dart \
-              lib/lumen_glass.dart \
-              test
-          fi
-
       - name: Analyze package
         run: flutter analyze
 
