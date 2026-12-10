@@ -60,7 +60,7 @@ class LumenGlassCapture extends StatelessWidget {
       liquid.LiquidGlassCapture(bleed: bleed, child: child);
 }
 
-/// Animates glass materialization while retaining the subtree's layout.
+/// Controls materialization of a glass subtree while retaining its layout.
 class LumenGlassVisibility extends StatelessWidget {
   const LumenGlassVisibility({
     required this.visibility,
