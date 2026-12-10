@@ -2,7 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 import 'package:lumen_glass/lumen_glass.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await precacheLumenGlass();
   runApp(const LumenGlassExampleApp());
 }
 
@@ -25,8 +27,6 @@ class LumenGlassShowcase extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = LumenTheme.of(context).colors;
-
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(

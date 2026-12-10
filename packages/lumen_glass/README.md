@@ -141,6 +141,20 @@ Flutter GPU is unavailable. See Flutter's
 [Impeller documentation](https://docs.flutter.dev/perf/impeller) for backend
 availability and platform differences.
 
+## Run the example
+
+From the repository root:
+
+```sh
+cd packages/lumen_glass/example
+flutter pub get
+flutter run
+```
+
+The example app demonstrates Regular navigation glass, a selectively tinted
+control and Clear glass over dimmed media. It awaits shader precaching before
+mounting its first screen.
+
 ## Upstream and third-party notices
 
 The rendering implementation is derived from

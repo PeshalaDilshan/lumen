@@ -179,6 +179,39 @@ void main() {
       );
     });
 
+    testWidgets('renders a Clear surface inside a Lumen Glass layer',
+        (tester) async {
+      const renderer = LumenGlassRenderer();
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.dark(surfaceRenderer: renderer),
+          home: Stack(
+            children: [
+              const Positioned.fill(
+                child: ColoredBox(color: Color(0xFF253F68)),
+              ),
+              LumenGlassLayer(
+                settings: const LumenGlassSettings(
+                  variant: LumenGlassVariant.clear,
+                ),
+                forceFallback: true,
+                child: Center(
+                  child: LumenSurface(
+                    material: LumenGlassMaterial.clear.toDefinition(),
+                    child: const Text('Clear layer content'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+
+      await tester.pumpAndSettle();
+      expect(find.text('Clear layer content'), findsOneWidget);
+      expect(find.byType(BackdropFilter), findsOneWidget);
+    });
+
     testWidgets('renders a glass surface with a fallback backdrop filter',
         (tester) async {
       const renderer = LumenGlassRenderer();
