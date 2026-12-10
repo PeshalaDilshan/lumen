@@ -181,8 +181,8 @@ void main() {
       final decoration = tester
           .widget<DecoratedBox>(find.byType(DecoratedBox))
           .decoration as BoxDecoration;
-      expect(decoration.color?.opacity, 0.5);
-      expect(decoration.color?.red, theme.colors.surface.red);
+      expect(decoration.color?.a, closeTo(0.5, 1 / 255));
+      expect(decoration.color?.r, theme.colors.surface.r);
     });
 
     testWidgets('uses a registered glass renderer', (tester) async {
