@@ -13,7 +13,7 @@ adapter. Application code configures glass through Lumen-owned public APIs.
 
 Lumen Glass requires Dart `>=3.12.0` and Flutter `>=3.47.0`. It depends on
 `lumen_flutter` and Flutter GPU-related packages. The core package does not
-depend on Lumen Glass.
+depend on Lumen Glass. The core package supports Flutter `>=3.27.0`.
 
 For local monorepo development, use the repository's workspace setup. For a
 future hosted release, the declared package dependency is:
@@ -98,8 +98,52 @@ supports the interaction. It is opt-in and respects reduced-motion settings.
 Avoid applying interactive movement to static decorative surfaces.
 
 The GPU geometry path uses continuous superellipse corners with uniform corner
-radii. Asymmetric per-corner radii are not currently supported by the geometry
-renderer.
+radii. Asymmetric per-corner radii are not supported by the geometry renderer;
+those materials use Lumen's opaque core fallback so sheets and other asymmetric
+surfaces retain their intended shape without a debug assertion.
+
+## Flutter GPU setup
+
+The normal fallback path does not require Flutter GPU. To enable the native
+geometry path, opt in at build/run time and in each platform host.
+
+**Flutter CLI:**
+
+```sh
+flutter run --enable-flutter-gpu
+```
+
+**iOS** — add this key to the app's `ios/Runner/Info.plist`:
+
+```xml
+<key>FLTEnableFlutterGPU</key>
+<true/>
+```
+
+**Android** — add this metadata inside the `<application>` element in
+`android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<meta-data
+    android:name="io.flutter.embedding.android.EnableFlutterGPU"
+    android:value="true" />
+```
+
+These opt-ins do not guarantee that a device/backend supports the GPU geometry
+path. The renderer reports native refraction only after the required shader
+resources have initialized; otherwise it uses the fallback.
+
+**Device validation checklist:**
+
+1. Run on a physical Android device and a physical iPhone with the GPU opt-in.
+2. Confirm the app starts and the glass surface renders without shader errors.
+3. Confirm a supported surface exhibits refraction and an unsupported device
+   still renders the fallback.
+4. Repeat with the opt-in disabled to verify the ordinary fallback path.
+5. Profile frame times and memory on a low-end Android device before enabling
+   glass broadly.
+
+CI builds do not replace this physical-device validation.
 
 ## Accessibility and fallback
 
@@ -113,6 +157,9 @@ renderer.
   refraction or dispersion.
 - Capability reporting is conservative: full refraction is advertised only
   when the required Flutter GPU geometry resources have initialized.
+- Glass cannot guarantee a fixed text-contrast ratio over arbitrary moving
+  content. Prefer Regular or reduced-transparency mode for text-heavy surfaces,
+  and validate actual foreground/background pairs on representative media.
 
 ## Performance and platform behavior
 
