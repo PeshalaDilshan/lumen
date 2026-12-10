@@ -25,15 +25,11 @@ permissions:
 
 jobs:
   latest-commit:
-    name: Wait for latest commit
+    name: Check latest commit
     runs-on: ubuntu-latest
     outputs:
       is_latest: ${{ steps.check.outputs.is_latest }}
     steps:
-      - name: Debounce rapid updates
-        if: github.event_name != 'workflow_dispatch'
-        run: sleep 45
-
       - name: Check whether this is still the latest commit
         id: check
         uses: actions/github-script@v7
