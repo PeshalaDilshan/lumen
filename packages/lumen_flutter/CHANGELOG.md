@@ -1,6 +1,6 @@
 ## Unreleased
 
-- Raise the minimum supported Flutter version to 3.47.0; CI validates the package on Flutter 3.47.1 stable.
+- Raise the minimum supported Flutter version to 3.47.1; CI validates the package on Flutter 3.47.1 stable.
 
 - Add renderer-neutral material, surface, renderer, context, and capability contracts so optional rendering extensions can integrate without coupling core to a specific renderer.
 
