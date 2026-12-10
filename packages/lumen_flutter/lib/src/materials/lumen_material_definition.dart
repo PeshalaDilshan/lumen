@@ -21,20 +21,24 @@ class LumenMaterialDefinition {
     this.type = LumenMaterialType.solid,
     this.color,
     this.opacity = 1,
-    this.blurSigma = 0,
+    this.blurSigma,
     this.elevation = 0,
     this.borderRadius,
     this.border,
     this.shadows = const <BoxShadow>[],
     this.clipContent = true,
   })  : assert(opacity >= 0 && opacity <= 1),
-        assert(blurSigma >= 0),
+        assert(blurSigma == null || blurSigma >= 0),
         assert(elevation >= 0);
 
   final LumenMaterialType type;
   final Color? color;
   final double opacity;
-  final double blurSigma;
+
+  /// Backdrop blur amount. Null delegates to the active renderer's default;
+  /// zero explicitly disables blur.
+  final double? blurSigma;
+
   final double elevation;
   final BorderRadius? borderRadius;
   final Border? border;

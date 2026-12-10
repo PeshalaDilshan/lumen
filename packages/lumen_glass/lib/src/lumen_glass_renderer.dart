@@ -44,9 +44,8 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     required Widget child,
   }) {
     final radius = material.borderRadius ?? BorderRadius.zero;
-    final blur = renderingContext.reduceMotion
-        ? 0.0
-        : (material.blurSigma > 0 ? material.blurSigma : defaultBlurSigma);
+    final requestedBlur = material.blurSigma ?? defaultBlurSigma;
+    final blur = renderingContext.reduceMotion ? 0.0 : requestedBlur;
     final tint = material.color ??
         (renderingContext.isDark
             ? const Color(0xFF20232B)

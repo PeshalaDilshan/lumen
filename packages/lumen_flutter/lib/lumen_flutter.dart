@@ -58,6 +58,7 @@ export 'src/foundation/lumen_theme_data.dart';
 export 'src/foundation/lumen_typography.dart';
 
 export 'src/materials/lumen_material_definition.dart';
+export 'src/rendering/lumen_surface.dart';
 export 'src/rendering/rendering_capabilities.dart';
 export 'src/rendering/rendering_context.dart';
 export 'src/rendering/surface_renderer.dart';

@@ -14,13 +14,15 @@ class LumenRenderingContext {
   factory LumenRenderingContext.fromContext(
     BuildContext context, {
     Size? surfaceSize,
+    Brightness? brightness,
+    bool? reduceMotion,
   }) {
     final mediaQuery = MediaQuery.maybeOf(context);
     return LumenRenderingContext(
-      brightness: mediaQuery?.platformBrightness ?? Brightness.light,
+      brightness: brightness ?? mediaQuery?.platformBrightness ?? Brightness.light,
       textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
       devicePixelRatio: View.of(context).devicePixelRatio,
-      reduceMotion: mediaQuery?.disableAnimations ?? false,
+      reduceMotion: reduceMotion ?? mediaQuery?.disableAnimations ?? false,
       highContrast: mediaQuery?.highContrast ?? false,
       surfaceSize: surfaceSize,
     );

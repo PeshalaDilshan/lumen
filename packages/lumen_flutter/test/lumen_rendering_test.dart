@@ -9,7 +9,7 @@ void main() {
 
       expect(material.type, LumenMaterialType.solid);
       expect(material.opacity, 1);
-      expect(material.blurSigma, 0);
+      expect(material.blurSigma, isNull);
       expect(material.clipContent, isTrue);
     });
 
