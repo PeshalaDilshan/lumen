@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Make `LumenTextField` focus across its padded hit area and provide Flutter-native selection handles and an accessible context menu without Material or Cupertino imports.
+- Keep select triggers keyboard-operable with visible focus feedback and semantic labels; add contrast regression coverage for default control colors.
+
 - Raise the minimum supported Flutter version to 3.47.1; CI validates the package on Flutter 3.47.1 stable.
 
 - Add renderer-neutral material, surface, renderer, context, and capability contracts so optional rendering extensions can integrate without coupling core to a specific renderer.
