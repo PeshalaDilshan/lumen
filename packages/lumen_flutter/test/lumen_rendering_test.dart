@@ -59,6 +59,28 @@ void main() {
       expect(find.byType(DecoratedBox), findsOneWidget);
     });
 
+    testWidgets('glass remains visible when no renderer is installed',
+        (tester) async {
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(),
+          home: const LumenSurface(
+            material: LumenMaterialDefinition(
+              type: LumenMaterialType.glass,
+            ),
+            child: Text('Fallback glass content'),
+          ),
+        ),
+      );
+
+      expect(find.text('Fallback glass content'), findsOneWidget);
+      final decoration = tester
+          .widget<DecoratedBox>(find.byType(DecoratedBox))
+          .decoration as BoxDecoration;
+      expect(decoration.color, isNotNull);
+      expect(decoration.border, isNotNull);
+    });
+
     testWidgets('uses a registered glass renderer', (tester) async {
       const renderer = _TestGlassRenderer();
 

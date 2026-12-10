@@ -56,6 +56,7 @@ class LumenGlassLayer extends StatelessWidget {
 
     return LumenGlassRenderScope(
       settings: resolvedSettings,
+      requestedVariant: settings.variant,
       brightness: brightness,
       child: LumenGlassEngineAdapter.buildLayer(
         settings: resolvedSettings,

@@ -32,21 +32,21 @@ final class LumenGlassAccessibility {
     if (reduceTransparency) {
       return settings.copyWith(
         variant: LumenGlassVariant.regular,
-        blurSigma: math.max(settings.blurSigma ?? 18, 18),
-        tintAmount: math.max(settings.tintAmount ?? 0, 0.85),
-        contourStrength: math.max(settings.contourStrength ?? 0, 0.9),
+        blurSigma: math.max(settings.blurSigma ?? 18, 18).toDouble(),
+        tintAmount: math.max(settings.tintAmount ?? 0, 0.85).toDouble(),
+        contourStrength: math.max(settings.contourStrength ?? 0, 0.9).toDouble(),
         contourDirectionality: 1,
         bevelShadowStrength: math.max(
           settings.bevelShadowStrength ?? 0,
           0.08,
-        ),
+        ).toDouble(),
       );
     }
 
     if (highContrast || forceHighContrast) {
       return settings.copyWith(
-        tintAmount: math.max(settings.tintAmount ?? 0, 0.45),
-        contourStrength: math.max(settings.contourStrength ?? 0, 0.85),
+        tintAmount: math.max(settings.tintAmount ?? 0, 0.45).toDouble(),
+        contourStrength: math.max(settings.contourStrength ?? 0, 0.85).toDouble(),
         contourDirectionality: 1,
       );
     }

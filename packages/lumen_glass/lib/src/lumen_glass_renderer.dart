@@ -62,7 +62,8 @@ class LumenGlassRenderer implements LumenSurfaceRenderer {
     final layerScope = LumenGlassRenderScope.maybeOf(context);
 
     assert(
-      layerScope == null || layerScope.settings.variant == requestedVariant,
+      layerScope == null ||
+          layerScope.requestedVariant == requestedVariant,
       'A LumenGlassLayer uses one glass variant. Keep Regular and Clear '
       'surfaces in separate layers.',
     );

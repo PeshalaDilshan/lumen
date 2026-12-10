@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
@@ -22,8 +23,8 @@ final class LumenGlassMaterialData implements LumenMaterialExtensionData {
 final class LumenGlassMaterial {
   const LumenGlassMaterial({
     this.variant = LumenGlassVariant.regular,
-    this.tint,
-    this.tintOpacity = 0.18,
+    this.tint = const Color(0xFFF7F8FC),
+    this.tintOpacity = 0.12,
     this.blurSigma,
     this.borderColor,
     this.borderOpacity = 0.18,
@@ -38,7 +39,11 @@ final class LumenGlassMaterial {
   static const regular = LumenGlassMaterial();
 
   /// Clear glass for media-rich backgrounds and high-contrast foregrounds.
-  static const clear = LumenGlassMaterial(variant: LumenGlassVariant.clear);
+  static const clear = LumenGlassMaterial(
+    variant: LumenGlassVariant.clear,
+    tint: null,
+    tintOpacity: 0,
+  );
 
   /// More diffused Regular glass for prominent floating controls and menus.
   static const frosted = LumenGlassMaterial(
