@@ -140,7 +140,9 @@ class LumenThemeData {
     bool? reduceMotion,
     LumenSurfaceRenderer? surfaceRenderer,
     LumenMaterialDefinition? surfaceMaterial,
+    /// Removes the configured optional surface renderer.
     bool clearSurfaceRenderer = false,
+    /// Removes the theme's default component surface material.
     bool clearSurfaceMaterial = false,
   }) {
     return LumenThemeData(
@@ -155,8 +157,12 @@ class LumenThemeData {
       breakpoints: breakpoints ?? this.breakpoints,
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
-      surfaceRenderer: clearSurfaceRenderer ? null : surfaceRenderer ?? this.surfaceRenderer,
-      surfaceMaterial: clearSurfaceMaterial ? null : surfaceMaterial ?? this.surfaceMaterial,
+      surfaceRenderer: clearSurfaceRenderer
+          ? null
+          : surfaceRenderer ?? this.surfaceRenderer,
+      surfaceMaterial: clearSurfaceMaterial
+          ? null
+          : surfaceMaterial ?? this.surfaceMaterial,
     );
   }
 
