@@ -85,18 +85,20 @@ void main() {
 
   testWidgets('select opens with keyboard and exposes its label',
       (tester) async {
-    final semanticsHandle = tester.ensureSemantics();
-    addTearDown(semanticsHandle.dispose);
-
     await tester.pumpWidget(themed(
       LumenSelect<String>(options: options, onChanged: (_) {}),
     ));
 
-    final semantics = tester.getSemantics(
-      find.bySemanticsLabel('Select an option'),
-    );
-    expect(semantics.label, 'Select an option');
-    expect(semantics.getSemanticsData().flagsCollection.isButton, isTrue);
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      final semantics = tester.getSemantics(
+        find.bySemanticsLabel('Select an option'),
+      );
+      expect(semantics.label, 'Select an option');
+      expect(semantics.getSemanticsData().flagsCollection.isButton, isTrue);
+    } finally {
+      semanticsHandle.dispose();
+    }
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
