@@ -34,6 +34,7 @@ final class LumenGlassAppearance {
   /// Materialization multiplier for the glass surface.
   final double visibility;
 
+  /// Creates a copy. Set [clearBrightness] to restore theme/platform resolution.
   LumenGlassAppearance copyWith({
     LumenGlassVariant? variant,
     Brightness? brightness,
