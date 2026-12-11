@@ -77,13 +77,16 @@ class LumenGlassNavigationBar extends StatelessWidget {
       final selectedSurface = selected
           ? LumenGlassMaterial(
               variant: variant,
-              tint: theme.isDark ? theme.colors.background : theme.colors.foreground,
+              tint: theme.isDark
+                  ? theme.colors.background
+                  : theme.colors.foreground,
               tintOpacity: theme.isDark ? 0.30 : 0.12,
               borderRadius: radius,
             ).toDefinition()
           : null;
 
       if (index > 0) children.add(SizedBox(width: spacing));
+
       final button = LumenButton(
         onPressed: enabled ? () => onDestinationSelected!(index) : null,
         variant: LumenButtonVariant.ghost,
@@ -92,25 +95,39 @@ class LumenGlassNavigationBar extends StatelessWidget {
           type: LumenMaterialType.solid,
           color: Color(0x00000000),
           opacity: 0,
+          border: Border.fromBorderSide(
+            BorderSide(color: Color(0x00000000)),
+          ),
+          borderRadius: BorderRadius.all(Radius.circular(999)),
           clipContent: false,
         ),
         child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconTheme(
-                  data: IconThemeData(color: foreground, size: 22),
-                  child: ExcludeSemantics(child: destination.icon),
-                ),
-                const SizedBox(height: 4),
-                DefaultTextStyle(
-                  style: theme.typography.label.copyWith(color: foreground),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  child: destination.label,
-                ),
-              ],
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            IconTheme(
+              data: IconThemeData(color: foreground, size: 22),
+              child: ExcludeSemantics(child: destination.icon),
             ),
-          ),
+            const SizedBox(height: 4),
+            DefaultTextStyle(
+              style: theme.typography.label.copyWith(color: foreground),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              child: destination.label,
+            ),
+          ],
+        ),
+      );
+
+      children.add(
+        Semantics(
+          label: destination.semanticLabel,
+          selected: selected,
+          inMutuallyExclusiveGroup: true,
+          enabled: enabled,
+          child: selectedSurface == null
+              ? button
+              : LumenSurface(material: selectedSurface, child: button),
         ),
       );
     }

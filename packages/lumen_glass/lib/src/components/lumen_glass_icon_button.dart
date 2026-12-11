@@ -58,27 +58,26 @@ class LumenGlassIconButton extends StatelessWidget {
             autofocus: autofocus,
             variant: LumenButtonVariant.ghost,
             size: LumenButtonSize.small,
-            material: const LumenMaterialDefinition(
+            material: LumenMaterialDefinition(
               type: LumenMaterialType.solid,
-              color: Color(0x00000000),
+              color: const Color(0x00000000),
               opacity: 0,
+              border: const Border.fromBorderSide(
+                BorderSide(color: Color(0x00000000)),
+              ),
+              borderRadius: radius,
               clipContent: false,
             ),
-            child: SizedBox.square(
-            dimension: 24,
-            child: ExcludeSemantics(
-              child: IconTheme(
-                data: IconThemeData(
-                  color: onPressed == null
-                      ? theme.colors.mutedForeground
-                      : theme.colors.foreground,
-                  size: 24,
+            child: const SizedBox.square(
+              dimension: 24,
+              child: ExcludeSemantics(
+                child: IconTheme(
+                  data: IconThemeData(size: 24),
+                  child: SizedBox.shrink(),
                 ),
-                child: icon,
               ),
             ),
           ),
-        ),
         ),
       ),
     );
