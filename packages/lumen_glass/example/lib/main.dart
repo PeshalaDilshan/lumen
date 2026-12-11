@@ -110,9 +110,11 @@ class LumenGlassShowcase extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 36),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                    Wrap(
+                      spacing: 16,
+                      runSpacing: 16,
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         LumenGlassFloatingControls(
                           children: [

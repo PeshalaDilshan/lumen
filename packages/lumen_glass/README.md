@@ -63,6 +63,10 @@ The public package barrel exports these Lumen-owned APIs:
 - `LumenGlassInteraction`
 - `LumenGlassDimming`
 - `LumenGlassAccessibility`
+- `LumenGlassNavigationBar` and `LumenGlassNavigationDestination`
+- `LumenGlassIconButton`
+- `LumenGlassFloatingControls`
+- `LumenGlassToolbar`
 
 The vendored engine and its implementation types are private. Applications
 should not import internal engine files or depend on upstream renderer types.
@@ -130,7 +134,7 @@ LumenGlassLayer(
 - `LumenGlassNavigationBar` is horizontally scrollable when its destinations
   exceed the available width. Selection remains controlled by the caller.
 - `LumenGlassIconButton` requires an accessible `tooltip`, has a circular
-  target of at least 44 logical pixels, and accepts a nullable callback to
+  target of at least 48 logical pixels, and accepts a nullable callback to
   disable the action.
 - `LumenGlassFloatingControls` arranges independent controls and wraps them
   when the available width is insufficient.

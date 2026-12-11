@@ -1,6 +1,6 @@
 # Liquid Glass Navigation Components Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Add four reusable Apple-style floating navigation and control widgets to the public `lumen_glass` registry, matching the supplied visual references.
 
@@ -44,11 +44,11 @@
 - Consumes: `LumenGlassLayer`, `LumenGlassBlendGroup`, `LumenGlassMaterial`, `LumenGlassInteraction`, `LumenButton`, and `LumenButtonGroup`.
 - Produces: `LumenGlassNavigationDestination`, `LumenGlassNavigationBar`, `LumenGlassIconButton`, `LumenGlassFloatingControls`, and `LumenGlassToolbar`.
 
-- [ ] Write widget tests for controlled selection, destination activation, disabled controls, semantics, minimum tap targets, and constrained layout.
-- [ ] Run the new test file and confirm the expected missing-widget failures.
-- [ ] Implement the four widgets using existing renderer and core button primitives; do not add dependencies.
-- [ ] Export the widgets from the public package barrel.
-- [ ] Run formatting, analysis, and the complete Glass test suite.
+- [x] Write widget tests for controlled selection, destination activation, disabled controls, semantics, minimum tap targets, and constrained layout.
+- [x] Run the new test file and confirm the expected missing-widget failures.
+- [x] Implement the four widgets using existing renderer and core button primitives; do not add dependencies.
+- [x] Export the widgets from the public package barrel.
+- [x] Run formatting, analysis, and the complete Glass test suite.
 
 ### Task 2: Showcase and documentation
 
@@ -61,7 +61,7 @@
 - Consumes: public widget APIs from Task 1.
 - Produces: a runnable showcase with the reference-style segmented floating navigation, circular controls, and grouped toolbar; concise usage documentation.
 
-- [ ] Replace the generic navigation demo with the reference-style floating navigation and controls over media-rich backdrops.
-- [ ] Document controlled selection, action callbacks, optical variants, responsive behavior, and accessibility.
-- [ ] Add a changelog entry.
-- [ ] Run example formatting, analysis, and web fallback build.
+- [x] Replace the generic navigation demo with the reference-style floating navigation and controls over media-rich backdrops.
+- [x] Document controlled selection, action callbacks, optical variants, responsive behavior, and accessibility.
+- [x] Add a changelog entry.
+- [x] Run example formatting, analysis, and web fallback build.

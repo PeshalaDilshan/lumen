@@ -135,7 +135,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('icon button exposes its tooltip and keeps a 44px target',
+  testWidgets('icon button exposes its tooltip and uses a 56px circular target',
       (tester) async {
     var activations = 0;
 
