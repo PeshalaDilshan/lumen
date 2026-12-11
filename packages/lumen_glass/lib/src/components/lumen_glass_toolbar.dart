@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
+import '../layers/lumen_glass_interaction.dart';
 import '../layers/lumen_glass_layer.dart';
 import '../materials/lumen_glass_appearance.dart';
 import '../materials/lumen_glass_material.dart';
@@ -44,22 +45,24 @@ class LumenGlassToolbar extends StatelessWidget {
       actions.add(children[index]);
     }
 
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      label: semanticLabel,
-      child: LumenGlassBlendGroup(
-        blend: 16,
-        child: LumenSurface(
-          material: material,
-          child: Padding(
-            padding: padding,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: actions,
+    return LumenGlassInteraction(
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: semanticLabel,
+        child: LumenGlassBlendGroup(
+          blend: 16,
+          child: LumenSurface(
+            material: material,
+            child: Padding(
+              padding: padding,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: actions,
+                ),
               ),
             ),
           ),

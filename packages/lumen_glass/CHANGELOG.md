@@ -2,6 +2,10 @@
 
 All notable changes to `lumen_glass` are documented here.
 
+## Unreleased
+
+- Refine floating glass controls with animated navigation selection and restrained touch-responsive motion.
+
 ## 0.1.0
 
 - Add floating glass navigation, circular icon actions, responsive floating

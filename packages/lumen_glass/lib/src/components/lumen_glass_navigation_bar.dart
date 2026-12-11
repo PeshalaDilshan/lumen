@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
+import '../layers/lumen_glass_interaction.dart';
 import '../layers/lumen_glass_layer.dart';
 import '../materials/lumen_glass_appearance.dart';
 import '../materials/lumen_glass_material.dart';
@@ -128,29 +129,60 @@ class LumenGlassNavigationBar extends StatelessWidget {
           selected: selected,
           inMutuallyExclusiveGroup: true,
           enabled: enabled,
-          child: selectedSurface == null
-              ? button
-              : LumenSurface(material: selectedSurface, child: button),
+          child: Stack(
+            fit: StackFit.passthrough,
+            children: [
+              Positioned.fill(
+                child: AnimatedSwitcher(
+                  duration: theme.effectiveMotionDuration,
+                  switchInCurve: theme.motion.standard,
+                  switchOutCurve: theme.motion.standard,
+                  transitionBuilder: (child, animation) => FadeTransition(
+                    opacity: animation,
+                    child: ScaleTransition(
+                      scale: Tween<double>(begin: 0.94, end: 1).animate(
+                        CurvedAnimation(
+                          parent: animation,
+                          curve: theme.motion.standard,
+                        ),
+                      ),
+                      child: child,
+                    ),
+                  ),
+                  child: selectedSurface == null
+                      ? SizedBox.shrink(key: ValueKey('unselected-$index'))
+                      : LumenSurface(
+                          key: ValueKey('selected-$index'),
+                          material: selectedSurface,
+                          child: const SizedBox.expand(),
+                        ),
+                ),
+              ),
+              button,
+            ],
+          ),
         ),
       );
     }
 
-    return Semantics(
-      container: true,
-      explicitChildNodes: true,
-      label: semanticLabel,
-      child: LumenGlassBlendGroup(
-        blend: 16,
-        child: LumenSurface(
-          material: surface,
-          child: Padding(
-            padding: padding,
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: children,
+    return LumenGlassInteraction(
+      child: Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: semanticLabel,
+        child: LumenGlassBlendGroup(
+          blend: 16,
+          child: LumenSurface(
+            material: surface,
+            child: Padding(
+              padding: padding,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: children,
+                ),
               ),
             ),
           ),

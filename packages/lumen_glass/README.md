@@ -132,7 +132,8 @@ LumenGlassLayer(
 ```
 
 - `LumenGlassNavigationBar` is horizontally scrollable when its destinations
-  exceed the available width. Selection remains controlled by the caller.
+  exceed the available width. Selection remains controlled by the caller; its
+  selected glass capsule transitions with a restrained fade-and-scale motion.
 - `LumenGlassIconButton` requires an accessible `tooltip`, has a circular
   target of at least 48 logical pixels, and accepts a nullable callback to
   disable the action.
@@ -169,9 +170,11 @@ Use `LumenGlassMaterial.regular`, `LumenGlassMaterial.clear`,
 surface intent. Custom material definitions can provide supported tint,
 blur, border, radius, clipping, and shadow values.
 
-Wrap a control in `LumenGlassInteraction` only when touch-responsive stretch
-supports the interaction. It is opt-in and respects reduced-motion settings.
-Avoid applying interactive movement to static decorative surfaces.
+Navigation bars, toolbars, and circular action buttons include restrained
+pointer-driven stretch and scale feedback through `LumenGlassInteraction`.
+The effect automatically respects Lumen and platform reduced-motion settings.
+Use the interaction wrapper for other controls only when touch-responsive
+movement supports the interaction; avoid applying it to static surfaces.
 
 The GPU geometry path uses continuous superellipse corners with uniform corner
 radii. Asymmetric per-corner radii are not supported by the geometry renderer;

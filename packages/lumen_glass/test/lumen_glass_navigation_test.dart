@@ -43,6 +43,39 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
   });
 
+
+  testWidgets('navigation selection uses an animated glass indicator',
+      (tester) async {
+    await tester.pumpWidget(
+      LumenApp(
+        theme: LumenThemeData.dark(),
+        home: Center(
+          child: LumenGlassLayer(
+            forceFallback: true,
+            child: LumenGlassNavigationBar(
+              selectedIndex: 0,
+              onDestinationSelected: (_) {},
+              destinations: const [
+                LumenGlassNavigationDestination(
+                  icon: SizedBox(width: 20, height: 20),
+                  label: Text('Home'),
+                ),
+                LumenGlassNavigationDestination(
+                  icon: SizedBox(width: 20, height: 20),
+                  label: Text('Library'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byType(AnimatedSwitcher), findsNWidgets(2));
+    expect(find.byKey(const ValueKey('selected-0')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('disabled navigation destinations cannot activate',
       (tester) async {
     var activations = 0;

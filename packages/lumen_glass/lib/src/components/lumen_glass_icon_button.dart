@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
+import '../layers/lumen_glass_interaction.dart';
 import '../materials/lumen_glass_appearance.dart';
 import '../materials/lumen_glass_material.dart';
 
@@ -59,29 +60,31 @@ class LumenGlassIconButton extends StatelessWidget {
             clipContent: false,
           );
 
-    return Semantics(
-      label: tooltip,
-      child: SizedBox.square(
-        dimension: size,
-        child: LumenSurface(
-          material: material,
-          child: LumenButton(
-            onPressed: onPressed,
-            autofocus: autofocus,
-            variant: LumenButtonVariant.ghost,
-            size: LumenButtonSize.small,
-            material: buttonMaterial,
-            child: SizedBox.square(
-              dimension: 24,
-              child: ExcludeSemantics(
-                child: IconTheme(
-                  data: IconThemeData(
-                    color: onPressed == null
-                        ? theme.colors.mutedForeground
-                        : theme.colors.foreground,
-                    size: 24,
+    return LumenGlassInteraction(
+      child: Semantics(
+        label: tooltip,
+        child: SizedBox.square(
+          dimension: size,
+          child: LumenSurface(
+            material: material,
+            child: LumenButton(
+              onPressed: onPressed,
+              autofocus: autofocus,
+              variant: LumenButtonVariant.ghost,
+              size: LumenButtonSize.small,
+              material: buttonMaterial,
+              child: SizedBox.square(
+                dimension: 24,
+                child: ExcludeSemantics(
+                  child: IconTheme(
+                    data: IconThemeData(
+                      color: onPressed == null
+                          ? theme.colors.mutedForeground
+                          : theme.colors.foreground,
+                      size: 24,
+                    ),
+                    child: icon,
                   ),
-                  child: icon,
                 ),
               ),
             ),
