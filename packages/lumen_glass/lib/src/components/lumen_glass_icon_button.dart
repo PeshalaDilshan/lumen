@@ -51,13 +51,20 @@ class LumenGlassIconButton extends StatelessWidget {
       label: tooltip,
       child: SizedBox.square(
         dimension: size,
-        child: LumenButton(
-          onPressed: onPressed,
-          autofocus: autofocus,
-          variant: LumenButtonVariant.ghost,
-          size: LumenButtonSize.small,
+        child: LumenSurface(
           material: material,
-          child: SizedBox.square(
+          child: LumenButton(
+            onPressed: onPressed,
+            autofocus: autofocus,
+            variant: LumenButtonVariant.ghost,
+            size: LumenButtonSize.small,
+            material: const LumenMaterialDefinition(
+              type: LumenMaterialType.solid,
+              color: Color(0x00000000),
+              opacity: 0,
+              clipContent: false,
+            ),
+            child: SizedBox.square(
             dimension: 24,
             child: ExcludeSemantics(
               child: IconTheme(
@@ -71,6 +78,7 @@ class LumenGlassIconButton extends StatelessWidget {
               ),
             ),
           ),
+        ),
         ),
       ),
     );

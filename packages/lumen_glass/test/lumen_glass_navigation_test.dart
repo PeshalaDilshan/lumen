@@ -158,6 +158,14 @@ void main() {
     expect(size.width, 56);
     expect(size.height, 56);
     expect(find.bySemanticsLabel('Back'), findsOneWidget);
+    final glassSurface = tester.widget<LumenSurface>(
+      find.descendant(
+        of: find.byType(LumenGlassIconButton),
+        matching: find.byType(LumenSurface),
+      ).first,
+    );
+    expect(glassSurface.material.type, LumenMaterialType.glass);
+    expect(glassSurface.material.color, LumenThemeData.dark().colors.surface);
 
     await tester.tap(find.byKey(const ValueKey('back-control')));
     expect(activations, 1);

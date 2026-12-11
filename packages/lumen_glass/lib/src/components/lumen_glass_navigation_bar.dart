@@ -84,20 +84,17 @@ class LumenGlassNavigationBar extends StatelessWidget {
           : null;
 
       if (index > 0) children.add(SizedBox(width: spacing));
-      children.add(
-        Semantics(
-          label: destination.semanticLabel,
-          selected: selected,
-          inMutuallyExclusiveGroup: true,
-          enabled: enabled,
-          child: LumenButton(
-            onPressed: enabled
-                ? () => onDestinationSelected!(index)
-                : null,
-            variant: LumenButtonVariant.ghost,
-            size: LumenButtonSize.small,
-            material: selectedSurface,
-            child: Column(
+      final button = LumenButton(
+        onPressed: enabled ? () => onDestinationSelected!(index) : null,
+        variant: LumenButtonVariant.ghost,
+        size: LumenButtonSize.small,
+        material: const LumenMaterialDefinition(
+          type: LumenMaterialType.solid,
+          color: Color(0x00000000),
+          opacity: 0,
+          clipContent: false,
+        ),
+        child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconTheme(
