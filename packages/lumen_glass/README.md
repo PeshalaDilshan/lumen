@@ -67,6 +67,78 @@ The public package barrel exports these Lumen-owned APIs:
 The vendored engine and its implementation types are private. Applications
 should not import internal engine files or depend on upstream renderer types.
 
+## Floating navigation and controls
+
+Use the navigation bar for a selected destination within a floating pill. Its
+selection is controlled by the application; it does not own routing or
+navigation state.
+
+```dart
+LumenGlassLayer(
+  child: Column(
+    children: [
+      LumenGlassNavigationBar(
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (index) => setState(() {
+          selectedIndex = index;
+        }),
+        destinations: const [
+          LumenGlassNavigationDestination(
+            icon: Icon(Icons.home),
+            label: Text('Home'),
+          ),
+          LumenGlassNavigationDestination(
+            icon: Icon(Icons.library_music),
+            label: Text('Library'),
+          ),
+        ],
+      ),
+      LumenGlassFloatingControls(
+        children: [
+          LumenGlassIconButton(
+            icon: const Icon(Icons.arrow_back),
+            tooltip: 'Back',
+            onPressed: () {},
+          ),
+          LumenGlassIconButton(
+            icon: const Icon(Icons.visibility),
+            tooltip: 'Preview',
+            onPressed: () {},
+          ),
+        ],
+      ),
+      LumenGlassToolbar(
+        semanticLabel: 'Media actions',
+        children: [
+          LumenButton(
+            onPressed: () {},
+            variant: LumenButtonVariant.ghost,
+            child: const Icon(Icons.share),
+          ),
+          LumenButton(
+            onPressed: () {},
+            variant: LumenButtonVariant.ghost,
+            child: const Icon(Icons.more_horiz),
+          ),
+        ],
+      ),
+    ],
+  ),
+)
+```
+
+- `LumenGlassNavigationBar` is horizontally scrollable when its destinations
+  exceed the available width. Selection remains controlled by the caller.
+- `LumenGlassIconButton` requires an accessible `tooltip`, has a circular
+  target of at least 44 logical pixels, and accepts a nullable callback to
+  disable the action.
+- `LumenGlassFloatingControls` arranges independent controls and wraps them
+  when the available width is insufficient.
+- `LumenGlassToolbar` supplies one shared pill-shaped surface; its children
+  keep ownership of their own action state and behavior.
+- Keep sibling controls inside one `LumenGlassLayer` where possible so they
+  share the same optical variant and backdrop capture.
+
 ## Regular and Clear
 
 **Regular** is the general-purpose adaptive profile for navigation, controls,

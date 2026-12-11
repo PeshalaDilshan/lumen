@@ -4,6 +4,11 @@ All notable changes to `lumen_glass` are documented here.
 
 ## 0.1.0
 
+- Add floating glass navigation, circular icon actions, responsive floating
+  control groups, and shared pill-shaped toolbars.
+- Keep navigation selection controlled and preserve Lumen button keyboard,
+  disabled, and semantic behavior.
+
 - Add `LumenGlassContrast`, an opaque content plate that selects inherited text and icon colors meeting the 4.5:1 WCAG AA target.
 - Add contrast regression tests for custom light, dark, and mid-tone surface colors.
 - Document why translucent glass alone cannot guarantee contrast over arbitrary moving content.

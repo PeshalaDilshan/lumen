@@ -2,6 +2,17 @@ import 'package:flutter/widgets.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 import 'package:lumen_glass/lumen_glass.dart';
 
+const _homeIcon = IconData(0xe88a, fontFamily: 'MaterialIcons');
+const _appsIcon = IconData(0xe5c3, fontFamily: 'MaterialIcons');
+const _radioIcon = IconData(0xe03e, fontFamily: 'MaterialIcons');
+const _libraryIcon = IconData(0xe030, fontFamily: 'MaterialIcons');
+const _searchIcon = IconData(0xe8b6, fontFamily: 'MaterialIcons');
+const _backIcon = IconData(0xe5c4, fontFamily: 'MaterialIcons');
+const _visibilityIcon = IconData(0xe8f4, fontFamily: 'MaterialIcons');
+const _shareIcon = IconData(0xe80d, fontFamily: 'MaterialIcons');
+const _moreIcon = IconData(0xe5d3, fontFamily: 'MaterialIcons');
+const _tuneIcon = IconData(0xe8b8, fontFamily: 'MaterialIcons');
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await precacheLumenGlass();
@@ -27,15 +38,17 @@ class LumenGlassShowcase extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
     return DecoratedBox(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            Color(0xFF10152D),
-            Color(0xFF253F68),
-            Color(0xFF6A477A),
+            Color(0xFF071321),
+            Color(0xFF183B5B),
+            Color(0xFF754B79),
+            Color(0xFF17233C),
           ],
         ),
       ),
@@ -47,93 +60,129 @@ class LumenGlassShowcase extends StatelessWidget {
             children: [
               Text(
                 'Lumen Glass',
-                style: LumenTheme.of(context).typography.display.copyWith(
-                      color: const Color(0xFFFFFFFF),
-                    ),
+                style: theme.typography.display.copyWith(
+                  color: const Color(0xFFFFFFFF),
+                ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Adaptive materials for functional interface chrome.',
-                style: LumenTheme.of(context).typography.body.copyWith(
-                      color: const Color(0xFFDCE5FA),
-                    ),
+                'Floating navigation and controls over rich media.',
+                style: theme.typography.body.copyWith(
+                  color: const Color(0xFFDCE5FA),
+                ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 32),
               LumenGlassLayer(
                 settings: const LumenGlassSettings(),
-                child: LumenNavigationMenu(
-                  material: LumenGlassMaterial.regular.toDefinition(),
-                  items: const [
-                    LumenNavigationMenuItem(
-                      label: Text('Discover'),
-                      selected: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    LumenGlassNavigationBar(
+                      selectedIndex: 0,
+                      onDestinationSelected: (_) {},
+                      destinations: const [
+                        LumenGlassNavigationDestination(
+                          icon: Icon(_homeIcon),
+                          label: Text('Home'),
+                        ),
+                        LumenGlassNavigationDestination(
+                          icon: Icon(_appsIcon),
+                          label: Text('New'),
+                        ),
+                        LumenGlassNavigationDestination(
+                          icon: Icon(_radioIcon),
+                          label: Text('Radio'),
+                        ),
+                        LumenGlassNavigationDestination(
+                          icon: Icon(_libraryIcon),
+                          label: Text('Library'),
+                        ),
+                      ],
                     ),
-                    LumenNavigationMenuItem(label: Text('Library')),
-                    LumenNavigationMenuItem(label: Text('Search')),
+                    const SizedBox(height: 20),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: LumenGlassIconButton(
+                        icon: const Icon(_searchIcon),
+                        tooltip: 'Search',
+                        onPressed: () {},
+                        size: 64,
+                      ),
+                    ),
+                    const SizedBox(height: 36),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        LumenGlassFloatingControls(
+                          children: [
+                            LumenGlassIconButton(
+                              icon: const Icon(_backIcon),
+                              tooltip: 'Back',
+                              onPressed: () {},
+                            ),
+                            LumenGlassIconButton(
+                              icon: const Icon(_visibilityIcon),
+                              tooltip: 'Preview',
+                              onPressed: () {},
+                            ),
+                          ],
+                        ),
+                        LumenGlassToolbar(
+                          semanticLabel: 'Media actions',
+                          children: [
+                            LumenButton(
+                              onPressed: () {},
+                              variant: LumenButtonVariant.ghost,
+                              child: const Icon(_shareIcon),
+                            ),
+                            LumenButton(
+                              onPressed: () {},
+                              variant: LumenButtonVariant.ghost,
+                              child: const Icon(_moreIcon),
+                            ),
+                          ],
+                        ),
+                        LumenGlassIconButton(
+                          icon: const Icon(_tuneIcon),
+                          tooltip: 'Adjust',
+                          onPressed: () {},
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
-              const SizedBox(height: 32),
+              const SizedBox(height: 40),
               Text(
-                'Regular',
-                style: LumenTheme.of(context).typography.title.copyWith(
-                      color: const Color(0xFFFFFFFF),
-                    ),
+                'Clear glass over media',
+                style: theme.typography.title.copyWith(
+                  color: const Color(0xFFFFFFFF),
+                ),
               ),
               const SizedBox(height: 8),
               Text(
-                'Adaptive glass for navigation and controls.',
-                style: LumenTheme.of(context).typography.body.copyWith(
-                      color: const Color(0xFFDCE5FA),
-                    ),
-              ),
-              const SizedBox(height: 16),
-              LumenGlassLayer(
-                settings: const LumenGlassSettings(
-                  variant: LumenGlassVariant.regular,
+                'Use Clear selectively over visual content and preserve '
+                'foreground contrast.',
+                style: theme.typography.body.copyWith(
+                  color: const Color(0xFFDCE5FA),
                 ),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: LumenGlassInteraction(
-                    child: LumenButton(
-                      onPressed: () {},
-                      material: LumenGlassMaterial.tinted.toDefinition(),
-                      child: const Text('Primary action'),
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 32),
-              Text(
-                'Clear over media',
-                style: LumenTheme.of(context).typography.title.copyWith(
-                      color: const Color(0xFFFFFFFF),
-                    ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Use Clear selectively, with a deliberate dimming layer and '
-                'strong foreground contrast.',
-                style: LumenTheme.of(context).typography.body.copyWith(
-                      color: const Color(0xFFDCE5FA),
-                    ),
               ),
               const SizedBox(height: 16),
               SizedBox(
-                height: 220,
+                height: 180,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    DecoratedBox(
+                    const DecoratedBox(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(28),
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                           colors: [
-                            Color(0xFFE3A36E),
-                            Color(0xFFAB618C),
-                            Color(0xFF304E88),
+                            Color(0xFFEF9A62),
+                            Color(0xFFB64E8C),
+                            Color(0xFF286A9A),
                           ],
                         ),
                       ),
@@ -142,38 +191,32 @@ class LumenGlassShowcase extends StatelessWidget {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(
-                        padding: const EdgeInsets.all(20),
+                        padding: const EdgeInsets.all(16),
                         child: LumenGlassLayer(
                           settings: const LumenGlassSettings(
                             variant: LumenGlassVariant.clear,
                           ),
-                          child: LumenButton(
-                            onPressed: () {},
-                            material: LumenGlassMaterial.clear.toDefinition(
-                              borderRadius: BorderRadius.circular(99),
-                            ),
-                            child: const Text('Open media'),
+                          child: LumenGlassToolbar(
+                            variant: LumenGlassVariant.clear,
+                            children: [
+                              LumenButton(
+                                onPressed: () {},
+                                variant: LumenButtonVariant.ghost,
+                                child: const Text('Open media'),
+                              ),
+                              LumenGlassIconButton(
+                                icon: const Icon(_moreIcon),
+                                tooltip: 'More media actions',
+                                onPressed: () {},
+                                variant: LumenGlassVariant.clear,
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(height: 24),
-              Text(
-                'Performance',
-                style: LumenTheme.of(context).typography.title.copyWith(
-                      color: const Color(0xFFFFFFFF),
-                    ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Keep sibling controls in a shared layer. Avoid overlapping '
-                'captures and unnecessary glass-on-glass effects.',
-                style: LumenTheme.of(context).typography.body.copyWith(
-                      color: const Color(0xFFDCE5FA),
-                    ),
               ),
             ],
           ),
