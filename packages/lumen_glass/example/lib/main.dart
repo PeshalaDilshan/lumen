@@ -238,17 +238,17 @@ class _LumenGlassShowcaseState extends State<LumenGlassShowcase> {
                                 onPressed: () {},
                                 variant: LumenButtonVariant.ghost,
                                 material: const LumenMaterialDefinition(
-                                type: LumenMaterialType.solid,
-                                color: Color(0x00000000),
-                                opacity: 0,
-                                border: Border.fromBorderSide(
-                                  BorderSide(color: Color(0x00000000)),
+                                  type: LumenMaterialType.solid,
+                                  color: Color(0x00000000),
+                                  opacity: 0,
+                                  border: Border.fromBorderSide(
+                                    BorderSide(color: Color(0x00000000)),
+                                  ),
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(999),
+                                  ),
+                                  clipContent: false,
                                 ),
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(999),
-                                ),
-                                clipContent: false,
-                              ),
                                 child: const Text('Open media'),
                               ),
                               LumenGlassIconButton(
