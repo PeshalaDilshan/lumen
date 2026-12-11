@@ -16,7 +16,6 @@ class LumenGlassToolbar extends StatelessWidget {
     this.variant = LumenGlassVariant.regular,
     this.padding = const EdgeInsets.all(6),
     this.spacing = 4,
-    this.mainAxisAlignment = MainAxisAlignment.center,
     super.key,
   }) : assert(spacing >= 0);
 
@@ -25,7 +24,6 @@ class LumenGlassToolbar extends StatelessWidget {
   final LumenGlassVariant variant;
   final EdgeInsetsGeometry padding;
   final double spacing;
-  final MainAxisAlignment mainAxisAlignment;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +58,6 @@ class LumenGlassToolbar extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: mainAxisAlignment,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: actions,
               ),

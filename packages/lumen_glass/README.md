@@ -84,11 +84,11 @@ LumenGlassLayer(
         }),
         destinations: const [
           LumenGlassNavigationDestination(
-            icon: Icon(Icons.home),
+            icon: Text('⌂'),
             label: Text('Home'),
           ),
           LumenGlassNavigationDestination(
-            icon: Icon(Icons.library_music),
+            icon: Text('♫'),
             label: Text('Library'),
           ),
         ],
@@ -96,12 +96,12 @@ LumenGlassLayer(
       LumenGlassFloatingControls(
         children: [
           LumenGlassIconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Text('←'),
             tooltip: 'Back',
             onPressed: () {},
           ),
           LumenGlassIconButton(
-            icon: const Icon(Icons.visibility),
+            icon: const Text('◉'),
             tooltip: 'Preview',
             onPressed: () {},
           ),
@@ -113,12 +113,12 @@ LumenGlassLayer(
           LumenButton(
             onPressed: () {},
             variant: LumenButtonVariant.ghost,
-            child: const Icon(Icons.share),
+            child: const Text('↗'),
           ),
           LumenButton(
             onPressed: () {},
             variant: LumenButtonVariant.ghost,
-            child: const Icon(Icons.more_horiz),
+            child: const Text('•••'),
           ),
         ],
       ),

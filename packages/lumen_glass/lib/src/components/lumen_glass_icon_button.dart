@@ -14,7 +14,7 @@ class LumenGlassIconButton extends StatelessWidget {
     this.variant = LumenGlassVariant.regular,
     this.autofocus = false,
     super.key,
-  }) : assert(size >= 44);
+  }) : assert(size >= 48);
 
   /// Icon or symbol displayed by the button.
   final Widget icon;
@@ -25,7 +25,7 @@ class LumenGlassIconButton extends StatelessWidget {
   /// Called when the action is activated. Null disables the button.
   final VoidCallback? onPressed;
 
-  /// Diameter of the circular hit target.
+  /// Diameter of the circular hit target (at least 48 logical pixels).
   final double size;
 
   /// Optical profile used by this control.

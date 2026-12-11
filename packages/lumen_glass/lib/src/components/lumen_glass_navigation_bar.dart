@@ -77,8 +77,8 @@ class LumenGlassNavigationBar extends StatelessWidget {
       final selectedSurface = selected
           ? LumenGlassMaterial(
               variant: variant,
-              tint: theme.colors.foreground,
-              tintOpacity: theme.isDark ? 0.20 : 0.08,
+              tint: theme.isDark ? theme.colors.background : theme.colors.foreground,
+              tintOpacity: theme.isDark ? 0.30 : 0.12,
               borderRadius: radius,
             ).toDefinition()
           : null;

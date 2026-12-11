@@ -12,7 +12,9 @@ void main() {
       LumenApp(
         theme: LumenThemeData.dark(),
         home: Center(
-          child: LumenGlassNavigationBar(
+          child: LumenGlassLayer(
+            forceFallback: true,
+            child: LumenGlassNavigationBar(
             selectedIndex: 0,
             onDestinationSelected: (index) => selectedIndex = index,
             destinations: const [
@@ -25,6 +27,7 @@ void main() {
                 label: Text('Library'),
               ),
             ],
+            ),
           ),
         ),
       ),
@@ -43,7 +46,9 @@ void main() {
       LumenApp(
         theme: LumenThemeData.dark(),
         home: Center(
-          child: LumenGlassNavigationBar(
+          child: LumenGlassLayer(
+            forceFallback: true,
+            child: LumenGlassNavigationBar(
             selectedIndex: 0,
             onDestinationSelected: (_) => activations++,
             destinations: const [
@@ -57,6 +62,7 @@ void main() {
                 enabled: false,
               ),
             ],
+            ),
           ),
         ),
       ),
@@ -123,12 +129,15 @@ void main() {
       LumenApp(
         theme: LumenThemeData.dark(),
         home: const Center(
-          child: LumenGlassToolbar(
+          child: LumenGlassLayer(
+            forceFallback: true,
+            child: LumenGlassToolbar(
             semanticLabel: 'Media actions',
             children: [
               SizedBox(width: 44, height: 44),
               SizedBox(width: 44, height: 44),
             ],
+            ),
           ),
         ),
       ),
@@ -137,3 +146,4 @@ void main() {
     expect(find.bySemanticsLabel('Media actions'), findsOneWidget);
   });
 }
+
