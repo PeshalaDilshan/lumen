@@ -33,8 +33,15 @@ class LumenGlassExampleApp extends StatelessWidget {
   }
 }
 
-class LumenGlassShowcase extends StatelessWidget {
+class LumenGlassShowcase extends StatefulWidget {
   const LumenGlassShowcase({super.key});
+
+  @override
+  State<LumenGlassShowcase> createState() => _LumenGlassShowcaseState();
+}
+
+class _LumenGlassShowcaseState extends State<LumenGlassShowcase> {
+  int _selectedDestination = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -78,8 +85,10 @@ class LumenGlassShowcase extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     LumenGlassNavigationBar(
-                      selectedIndex: 0,
-                      onDestinationSelected: (_) {},
+                      selectedIndex: _selectedDestination,
+                      onDestinationSelected: (index) {
+                        setState(() => _selectedDestination = index);
+                      },
                       destinations: const [
                         LumenGlassNavigationDestination(
                           icon: Icon(_homeIcon),
@@ -136,11 +145,35 @@ class LumenGlassShowcase extends StatelessWidget {
                             LumenButton(
                               onPressed: () {},
                               variant: LumenButtonVariant.ghost,
+                              material: const LumenMaterialDefinition(
+                                type: LumenMaterialType.solid,
+                                color: Color(0x00000000),
+                                opacity: 0,
+                                border: Border.fromBorderSide(
+                                  BorderSide(color: Color(0x00000000)),
+                                ),
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(999),
+                                ),
+                                clipContent: false,
+                              ),
                               child: const Icon(_shareIcon),
                             ),
                             LumenButton(
                               onPressed: () {},
                               variant: LumenButtonVariant.ghost,
+                              material: const LumenMaterialDefinition(
+                                type: LumenMaterialType.solid,
+                                color: Color(0x00000000),
+                                opacity: 0,
+                                border: Border.fromBorderSide(
+                                  BorderSide(color: Color(0x00000000)),
+                                ),
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(999),
+                                ),
+                                clipContent: false,
+                              ),
                               child: const Icon(_moreIcon),
                             ),
                           ],
@@ -204,6 +237,18 @@ class LumenGlassShowcase extends StatelessWidget {
                               LumenButton(
                                 onPressed: () {},
                                 variant: LumenButtonVariant.ghost,
+                                material: const LumenMaterialDefinition(
+                                type: LumenMaterialType.solid,
+                                color: Color(0x00000000),
+                                opacity: 0,
+                                border: Border.fromBorderSide(
+                                  BorderSide(color: Color(0x00000000)),
+                                ),
+                                borderRadius: BorderRadius.all(
+                                  Radius.circular(999),
+                                ),
+                                clipContent: false,
+                              ),
                                 child: const Text('Open media'),
                               ),
                               LumenGlassIconButton(

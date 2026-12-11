@@ -43,7 +43,6 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
   });
 
-
   testWidgets('navigation selection uses an animated glass indicator',
       (tester) async {
     await tester.pumpWidget(
