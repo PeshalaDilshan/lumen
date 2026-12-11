@@ -46,6 +46,18 @@ class LumenGlassIconButton extends StatelessWidget {
       borderOpacity: 0.32,
       borderRadius: radius,
     ).toDefinition();
+    final buttonMaterial = theme.surfaceMaterial == null
+        ? null
+        : LumenMaterialDefinition(
+            type: LumenMaterialType.solid,
+            color: const Color(0x00000000),
+            opacity: 0,
+            border: const Border.fromBorderSide(
+              BorderSide(color: Color(0x00000000)),
+            ),
+            borderRadius: radius,
+            clipContent: false,
+          );
 
     return Semantics(
       label: tooltip,
@@ -58,16 +70,7 @@ class LumenGlassIconButton extends StatelessWidget {
             autofocus: autofocus,
             variant: LumenButtonVariant.ghost,
             size: LumenButtonSize.small,
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.solid,
-              color: const Color(0x00000000),
-              opacity: 0,
-              border: const Border.fromBorderSide(
-                BorderSide(color: Color(0x00000000)),
-              ),
-              borderRadius: radius,
-              clipContent: false,
-            ),
+            material: buttonMaterial,
             child: SizedBox.square(
               dimension: 24,
               child: ExcludeSemantics(
