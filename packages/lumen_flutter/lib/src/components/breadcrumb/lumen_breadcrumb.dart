@@ -40,8 +40,7 @@ class LumenBreadcrumb extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: theme.spacing.xs),
             child: ExcludeSemantics(
-              child:
-                  separator ??
+              child: separator ??
                   Text(
                     Directionality.of(context) == TextDirection.rtl ? '‹' : '›',
                     style: theme.typography.label.copyWith(
@@ -139,9 +138,8 @@ class _BreadcrumbEntryState extends State<_BreadcrumbEntry> {
                     color: widget.item.current
                         ? theme.colors.foreground
                         : theme.colors.mutedForeground,
-                    fontWeight: widget.item.current
-                        ? FontWeight.w600
-                        : FontWeight.w400,
+                    fontWeight:
+                        widget.item.current ? FontWeight.w600 : FontWeight.w400,
                   ),
                   child: widget.item.label,
                 ),

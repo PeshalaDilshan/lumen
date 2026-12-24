@@ -21,25 +21,25 @@ class LumenBadge extends StatelessWidget {
     final colors = theme.colors;
     final (background, foreground, border) = switch (variant) {
       LumenBadgeVariant.primary => (
-        colors.primary,
-        colors.primaryForeground,
-        colors.primary,
-      ),
+          colors.primary,
+          colors.primaryForeground,
+          colors.primary,
+        ),
       LumenBadgeVariant.secondary => (
-        colors.secondary,
-        colors.secondaryForeground,
-        colors.secondary,
-      ),
+          colors.secondary,
+          colors.secondaryForeground,
+          colors.secondary,
+        ),
       LumenBadgeVariant.outline => (
-        const Color(0x00000000),
-        colors.foreground,
-        colors.border,
-      ),
+          const Color(0x00000000),
+          colors.foreground,
+          colors.border,
+        ),
       LumenBadgeVariant.destructive => (
-        colors.destructive,
-        colors.destructiveForeground,
-        colors.destructive,
-      ),
+          colors.destructive,
+          colors.destructiveForeground,
+          colors.destructive,
+        ),
     };
     return Container(
       padding: EdgeInsets.symmetric(

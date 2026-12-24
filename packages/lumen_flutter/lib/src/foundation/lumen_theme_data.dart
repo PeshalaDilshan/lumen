@@ -156,12 +156,10 @@ class LumenThemeData {
       breakpoints: breakpoints ?? this.breakpoints,
       motionDuration: motionDuration ?? this.motionDuration,
       reduceMotion: reduceMotion ?? this.reduceMotion,
-      surfaceRenderer: clearSurfaceRenderer
-          ? null
-          : surfaceRenderer ?? this.surfaceRenderer,
-      surfaceMaterial: clearSurfaceMaterial
-          ? null
-          : surfaceMaterial ?? this.surfaceMaterial,
+      surfaceRenderer:
+          clearSurfaceRenderer ? null : surfaceRenderer ?? this.surfaceRenderer,
+      surfaceMaterial:
+          clearSurfaceMaterial ? null : surfaceMaterial ?? this.surfaceMaterial,
     );
   }
 

@@ -28,8 +28,8 @@ class LumenSurface extends StatelessWidget {
     };
     final resolvedMaterial =
         material.shadows.isEmpty && elevationShadows.isNotEmpty
-        ? material.copyWith(shadows: elevationShadows)
-        : material;
+            ? material.copyWith(shadows: elevationShadows)
+            : material;
 
     Widget buildFallback() {
       // A glass material must remain legible when its optional renderer is
@@ -38,16 +38,14 @@ class LumenSurface extends StatelessWidget {
       final isGlass = resolvedMaterial.type == LumenMaterialType.glass;
       final hasTintedFallback =
           isGlass || resolvedMaterial.type == LumenMaterialType.translucent;
-      final fallbackColor =
-          resolvedMaterial.color ??
+      final fallbackColor = resolvedMaterial.color ??
           (hasTintedFallback
               ? theme?.colors.surface ?? const Color(0xFFF7F8FC)
               : null);
       final fallbackOpacity = isGlass && resolvedMaterial.opacity < 0.72
           ? 0.94
           : resolvedMaterial.opacity;
-      final fallbackBorder =
-          resolvedMaterial.border ??
+      final fallbackBorder = resolvedMaterial.border ??
           (isGlass
               ? Border.all(
                   color: theme?.colors.border ?? const Color(0x44909090),
@@ -93,8 +91,8 @@ class LumenSurface extends StatelessWidget {
         // Unbounded layouts remain valid and are represented by null.
         final surfaceSize =
             constraints.hasBoundedWidth && constraints.hasBoundedHeight
-            ? constraints.biggest
-            : null;
+                ? constraints.biggest
+                : null;
         final renderingContext = LumenRenderingContext.fromContext(
           context,
           surfaceSize: surfaceSize,

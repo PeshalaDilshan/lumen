@@ -299,8 +299,7 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
     final origin = object.localToGlobal(Offset.zero);
     final size = object.size;
     final safeTop = media.padding.top + 8;
-    final safeBottom =
-        media.size.height -
+    final safeBottom = media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom) -
@@ -314,13 +313,11 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
     final below = (safeBottom - origin.dy - size.height - 4)
         .clamp(0.0, double.infinity)
         .toDouble();
-    final above = (origin.dy - safeTop - 4)
-        .clamp(0.0, double.infinity)
-        .toDouble();
+    final above =
+        (origin.dy - safeTop - 4).clamp(0.0, double.infinity).toDouble();
     final nextOpenAbove = below < 200 && above > below;
-    final nextMaxHeight = (nextOpenAbove ? above : below)
-        .clamp(1.0, 360.0)
-        .toDouble();
+    final nextMaxHeight =
+        (nextOpenAbove ? above : below).clamp(1.0, 360.0).toDouble();
     if (_width == nextWidth &&
         _alignRight == nextAlignRight &&
         _openAbove == nextOpenAbove &&
@@ -463,8 +460,8 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
     final color = !item.isEnabled
         ? theme.colors.mutedForeground
         : item.destructive
-        ? theme.colors.destructive
-        : theme.colors.foreground;
+            ? theme.colors.destructive
+            : theme.colors.foreground;
     return Row(
       children: [
         if (item.leading != null) ...[

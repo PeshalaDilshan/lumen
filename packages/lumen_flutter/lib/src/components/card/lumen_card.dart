@@ -46,12 +46,11 @@ class LumenCard extends StatelessWidget {
     };
     final activeShadows =
         hovered && interactive && elevation == LumenCardElevation.none
-        ? theme.shadows.level1
-        : shadows;
+            ? theme.shadows.level1
+            : shadows;
     final effectiveMaterial = material ?? theme.surfaceMaterial;
-    final background = hovered && interactive
-        ? theme.colors.accent
-        : theme.colors.surface;
+    final background =
+        hovered && interactive ? theme.colors.accent : theme.colors.surface;
 
     Widget surface = AnimatedContainer(
       duration: theme.effectiveMotionDuration,
@@ -64,9 +63,8 @@ class LumenCard extends StatelessWidget {
           ? BoxDecoration(
               color: background,
               borderRadius: BorderRadius.circular(theme.radius.lg),
-              border: showBorder
-                  ? Border.all(color: theme.colors.border)
-                  : null,
+              border:
+                  showBorder ? Border.all(color: theme.colors.border) : null,
               boxShadow: activeShadows,
             )
           : const BoxDecoration(),
@@ -77,12 +75,11 @@ class LumenCard extends StatelessWidget {
       surface = LumenSurface(
         material: effectiveMaterial.copyWith(
           color: effectiveMaterial.color ?? background,
-          borderRadius:
-              effectiveMaterial.borderRadius ??
+          borderRadius: effectiveMaterial.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
           border: showBorder
               ? effectiveMaterial.border ??
-                    Border.all(color: theme.colors.border)
+                  Border.all(color: theme.colors.border)
               : const Border.fromBorderSide(BorderSide.none),
           shadows: effectiveMaterial.shadows.isEmpty
               ? activeShadows
@@ -162,7 +159,8 @@ class LumenCardDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return DefaultTextStyle(
-      style: theme.typography.body.copyWith(color: theme.colors.mutedForeground),
+      style:
+          theme.typography.body.copyWith(color: theme.colors.mutedForeground),
       child: child,
     );
   }
@@ -183,8 +181,7 @@ class LumenCardContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return Padding(
-      padding:
-          padding ?? EdgeInsets.symmetric(horizontal: theme.spacing.lg),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: theme.spacing.lg),
       child: DefaultTextStyle(
         style: theme.typography.body.copyWith(color: theme.colors.foreground),
         child: child,
@@ -208,8 +205,7 @@ class LumenCardFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return Container(
-      padding:
-          padding ??
+      padding: padding ??
           EdgeInsets.fromLTRB(
             theme.spacing.lg,
             theme.spacing.md,

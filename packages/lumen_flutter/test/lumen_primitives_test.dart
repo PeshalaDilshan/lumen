@@ -40,7 +40,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       themed(
-        SizedBox(
+        const SizedBox(
           width: 160,
           child: LumenCard(
             padding: EdgeInsets.zero,
@@ -50,23 +50,23 @@ void main() {
                 LumenCardHeader(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: const [
+                    children: [
                       LumenCardTitle(child: Text('Project')),
                       LumenCardDescription(child: Text('Details')),
                     ],
                   ),
                 ),
-                const LumenCardContent(child: Text('Card body')),
+                LumenCardContent(child: Text('Card body')),
                 LumenCardFooter(
                   actions: [
                     LumenButton(
-                      onPressed: () {},
+                      onPressed: null,
                       variant: LumenButtonVariant.outline,
-                      child: const Text('Cancel'),
+                      child: Text('Cancel'),
                     ),
                     LumenButton(
-                      onPressed: () {},
-                      child: const Text('Continue'),
+                      onPressed: null,
+                      child: Text('Continue'),
                     ),
                   ],
                 ),
@@ -95,11 +95,11 @@ void main() {
           children: [
             LumenItem(
               onPressed: () => activated = true,
-              child: Row(
+              child: const Row(
                 children: [
-                  const LumenItemMedia(child: Text('A')),
-                  const SizedBox(width: 12),
-                  const Expanded(
+                  LumenItemMedia(child: Text('A')),
+                  SizedBox(width: 12),
+                  Expanded(
                     child: LumenItemContent(
                       children: [
                         LumenItemTitle(child: Text('Account')),
@@ -109,7 +109,7 @@ void main() {
                       ],
                     ),
                   ),
-                  const LumenItemActions(
+                  LumenItemActions(
                     children: [LumenBadge(child: Text('Active'))],
                   ),
                 ],
@@ -122,7 +122,9 @@ void main() {
                   LumenItemTitle(child: Text('Security')),
                   LumenItemFooter(
                     children: [
-                      LumenItemDescription(child: Text('Two-step verification')),
+                      LumenItemDescription(
+                        child: Text('Two-step verification'),
+                      ),
                     ],
                   ),
                 ],
@@ -167,9 +169,9 @@ void main() {
         themed(
           LumenCollapsible(
             trigger: const Text('More'),
-            child: const Text('Controlled content'),
             expanded: false,
             onChanged: (value) => requestedExpansion = value,
+            child: const Text('Controlled content'),
           ),
         ),
       );

@@ -131,9 +131,9 @@ void main() {
         ),
       );
 
-      final decoration =
-          tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
-              as BoxDecoration;
+      final decoration = tester
+          .widget<DecoratedBox>(find.byType(DecoratedBox))
+          .decoration as BoxDecoration;
       expect(decoration.boxShadow, theme.shadows.level2);
     });
 
@@ -151,9 +151,9 @@ void main() {
       );
 
       expect(find.text('Fallback glass content'), findsOneWidget);
-      final decoration =
-          tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
-              as BoxDecoration;
+      final decoration = tester
+          .widget<DecoratedBox>(find.byType(DecoratedBox))
+          .decoration as BoxDecoration;
       expect(decoration.color, isNotNull);
       expect(decoration.border, isNotNull);
     });
@@ -179,9 +179,9 @@ void main() {
       );
 
       expect(find.byType(BackdropFilter), findsOneWidget);
-      final decoration =
-          tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
-              as BoxDecoration;
+      final decoration = tester
+          .widget<DecoratedBox>(find.byType(DecoratedBox))
+          .decoration as BoxDecoration;
       expect(decoration.color?.a, closeTo(0.5, 1 / 255));
       expect(decoration.color?.r, theme.colors.surface.r);
     });
@@ -457,7 +457,8 @@ class _TestGlassRenderer implements LumenSurfaceRenderer {
   bool canRender(
     LumenMaterialDefinition material,
     LumenRenderingContext context,
-  ) => material.type == LumenMaterialType.glass;
+  ) =>
+      material.type == LumenMaterialType.glass;
 
   @override
   Widget buildSurface({
@@ -488,7 +489,8 @@ class _SurfaceSizeRenderer implements LumenSurfaceRenderer {
   bool canRender(
     LumenMaterialDefinition material,
     LumenRenderingContext context,
-  ) => material.type == LumenMaterialType.glass;
+  ) =>
+      material.type == LumenMaterialType.glass;
 
   @override
   Widget buildSurface({

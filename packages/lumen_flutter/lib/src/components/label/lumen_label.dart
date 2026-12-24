@@ -18,9 +18,8 @@ class LumenLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final color = isDisabled
-        ? theme.colors.mutedForeground
-        : theme.colors.foreground;
+    final color =
+        isDisabled ? theme.colors.mutedForeground : theme.colors.foreground;
     return DefaultTextStyle(
       style: theme.typography.label.copyWith(
         color: color,

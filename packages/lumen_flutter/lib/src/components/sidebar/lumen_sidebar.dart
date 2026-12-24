@@ -61,8 +61,7 @@ class LumenSidebarHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return Padding(
-      padding:
-          padding ??
+      padding: padding ??
           EdgeInsets.fromLTRB(
             theme.spacing.md,
             theme.spacing.md,
@@ -85,8 +84,7 @@ class LumenSidebarContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return Padding(
-      padding:
-          padding ??
+      padding: padding ??
           EdgeInsets.symmetric(
             horizontal: theme.spacing.sm,
             vertical: theme.spacing.xs,
@@ -131,7 +129,8 @@ class LumenSidebarGroup extends StatelessWidget {
   Widget build(BuildContext context) {
     final gap = spacing ?? LumenTheme.of(context).spacing.xs;
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: LumenTheme.of(context).spacing.sm),
+      padding:
+          EdgeInsets.symmetric(vertical: LumenTheme.of(context).spacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -158,8 +157,7 @@ class LumenSidebarGroupLabel extends StatelessWidget {
     return Semantics(
       header: true,
       child: Padding(
-        padding:
-            padding ??
+        padding: padding ??
             EdgeInsetsDirectional.fromSTEB(
               theme.spacing.md,
               theme.spacing.xs,
@@ -228,9 +226,8 @@ class LumenSidebarItem extends StatelessWidget {
       selected: selected,
       child: LumenButton(
         onPressed: enabled ? onPressed : null,
-        variant: selected
-            ? LumenButtonVariant.secondary
-            : LumenButtonVariant.ghost,
+        variant:
+            selected ? LumenButtonVariant.secondary : LumenButtonVariant.ghost,
         fullWidth: true,
         child: Row(
           children: [

@@ -15,9 +15,9 @@ class LumenPagination extends StatelessWidget {
     this.showFirstLast = false,
     this.semanticLabel = 'Pagination',
     super.key,
-  }) : assert(pageCount > 0),
-       assert(page >= 1 && page <= pageCount),
-       assert(maxVisiblePages >= 5);
+  })  : assert(pageCount > 0),
+        assert(page >= 1 && page <= pageCount),
+        assert(maxVisiblePages >= 5);
 
   final int page;
   final int pageCount;

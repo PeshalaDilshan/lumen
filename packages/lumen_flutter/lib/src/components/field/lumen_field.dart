@@ -70,9 +70,8 @@ class LumenField extends StatelessWidget {
         final useHorizontal = switch (orientation) {
           LumenFieldOrientation.vertical => false,
           LumenFieldOrientation.horizontal => true,
-          LumenFieldOrientation.responsive =>
-            constraints.hasBoundedWidth &&
-                constraints.maxWidth >= theme.breakpoints.compact,
+          LumenFieldOrientation.responsive => constraints.hasBoundedWidth &&
+              constraints.maxWidth >= theme.breakpoints.compact,
         };
 
         if (!useHorizontal) {

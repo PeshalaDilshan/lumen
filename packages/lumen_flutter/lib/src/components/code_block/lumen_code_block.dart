@@ -90,7 +90,6 @@ class _LumenCodeBlockContent extends StatelessWidget {
   const _LumenCodeBlockContent({
     required this.code,
     this.wrap = false,
-    super.key,
   });
 
   final String code;

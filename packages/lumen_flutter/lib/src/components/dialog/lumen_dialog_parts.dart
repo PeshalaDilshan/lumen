@@ -60,7 +60,8 @@ class LumenDialogDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return DefaultTextStyle(
-      style: theme.typography.body.copyWith(color: theme.colors.mutedForeground),
+      style:
+          theme.typography.body.copyWith(color: theme.colors.mutedForeground),
       child: child,
     );
   }

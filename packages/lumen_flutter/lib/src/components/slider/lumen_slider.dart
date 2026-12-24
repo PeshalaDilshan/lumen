@@ -15,9 +15,9 @@ class LumenSlider extends StatefulWidget {
     this.semanticLabel,
     this.valueLabelBuilder,
     super.key,
-  }) : assert(max > min),
-       assert(value >= min && value <= max),
-       assert(divisions == null || divisions > 0);
+  })  : assert(max > min),
+        assert(value >= min && value <= max),
+        assert(divisions == null || divisions > 0);
 
   final double value;
   final ValueChanged<double>? onChanged;
@@ -51,9 +51,8 @@ class _LumenSliderState extends State<LumenSlider> {
     if (!_active || width <= 0) return;
     final direction = Directionality.of(context);
     final fraction = (dx / width).clamp(0.0, 1.0);
-    final logicalFraction = direction == TextDirection.rtl
-        ? 1 - fraction
-        : fraction;
+    final logicalFraction =
+        direction == TextDirection.rtl ? 1 - fraction : fraction;
     final next = _normalise(
       widget.min + logicalFraction * (widget.max - widget.min),
     );
@@ -107,8 +106,7 @@ class _LumenSliderState extends State<LumenSlider> {
     final fraction = ((widget.value - widget.min) / (widget.max - widget.min))
         .clamp(0.0, 1.0)
         .toDouble();
-    final valueLabel =
-        widget.valueLabelBuilder?.call(widget.value) ??
+    final valueLabel = widget.valueLabelBuilder?.call(widget.value) ??
         widget.value.toStringAsFixed(2);
 
     return Semantics(
@@ -152,15 +150,15 @@ class _LumenSliderState extends State<LumenSlider> {
                   behavior: HitTestBehavior.opaque,
                   onTapDown: _active
                       ? (details) => _setFromPosition(
-                          details.localPosition.dx - thumbRadius,
-                          usableWidth,
-                        )
+                            details.localPosition.dx - thumbRadius,
+                            usableWidth,
+                          )
                       : null,
                   onHorizontalDragUpdate: _active
                       ? (details) => _setFromPosition(
-                          details.localPosition.dx - thumbRadius,
-                          usableWidth,
-                        )
+                            details.localPosition.dx - thumbRadius,
+                            usableWidth,
+                          )
                       : null,
                   child: SizedBox(
                     height: 44,
@@ -197,8 +195,7 @@ class _LumenSliderState extends State<LumenSlider> {
                           ),
                         ),
                         PositionedDirectional(
-                          start:
-                              thumbRadius +
+                          start: thumbRadius +
                               usableWidth * fraction -
                               thumbRadius,
                           child: AnimatedContainer(
@@ -212,8 +209,8 @@ class _LumenSliderState extends State<LumenSlider> {
                                 color: _focused
                                     ? colors.focus
                                     : _active
-                                    ? colors.primary
-                                    : colors.border,
+                                        ? colors.primary
+                                        : colors.border,
                                 width: _focused ? 2.5 : 2,
                               ),
                               boxShadow: theme.shadows.level1,

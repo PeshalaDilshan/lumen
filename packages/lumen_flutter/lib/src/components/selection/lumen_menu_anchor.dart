@@ -16,7 +16,7 @@ class LumenMenuAnchor extends StatefulWidget {
   });
 
   final Widget Function(BuildContext context, bool isOpen, VoidCallback toggle)
-  builder;
+      builder;
   final Widget Function(BuildContext context, VoidCallback close) menuBuilder;
   final double? width;
   final bool enabled;
@@ -78,8 +78,7 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
     final targetOrigin = renderObject.localToGlobal(Offset.zero);
     final targetSize = renderObject.size;
     final safeRight = media.size.width - media.padding.right - 8;
-    final safeBottom =
-        media.size.height -
+    final safeBottom = media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom);
@@ -216,9 +215,8 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
             label: widget.semanticLabel,
             focusable: widget.enabled,
             focused: _isTriggerFocused,
-            onTap: widget.semanticLabel != null && widget.enabled
-                ? _toggle
-                : null,
+            onTap:
+                widget.semanticLabel != null && widget.enabled ? _toggle : null,
             child: ExcludeSemantics(
               excluding: widget.semanticLabel != null,
               child: Focus(

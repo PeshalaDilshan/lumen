@@ -54,8 +54,8 @@ class LumenSwitch extends StatelessWidget {
                         color: !_active
                             ? theme.colors.muted
                             : value
-                            ? theme.colors.primary
-                            : theme.colors.input,
+                                ? theme.colors.primary
+                                : theme.colors.input,
                         borderRadius: BorderRadius.circular(theme.radius.full),
                       ),
                       child: AnimatedAlign(

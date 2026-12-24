@@ -12,9 +12,9 @@ class LumenProgressRing extends StatelessWidget {
     this.size = 40,
     this.strokeWidth = 4,
     super.key,
-  }) : assert(value >= 0 && value <= 1),
-       assert(size > 0),
-       assert(strokeWidth > 0 && strokeWidth < size);
+  })  : assert(value >= 0 && value <= 1),
+        assert(size > 0),
+        assert(strokeWidth > 0 && strokeWidth < size);
 
   final double value;
   final String semanticLabel;

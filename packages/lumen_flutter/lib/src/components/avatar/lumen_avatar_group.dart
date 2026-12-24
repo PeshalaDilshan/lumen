@@ -13,9 +13,9 @@ class LumenAvatarGroup extends StatelessWidget {
     this.overlap = 8,
     this.semanticLabel,
     super.key,
-  }) : assert(maxVisible > 0),
-       assert(size > 0),
-       assert(overlap >= 0 && overlap < size);
+  })  : assert(maxVisible > 0),
+        assert(size > 0),
+        assert(overlap >= 0 && overlap < size);
 
   final List<Widget> avatars;
   final int maxVisible;
@@ -83,8 +83,8 @@ class LumenAvatarGroupOverflow extends StatelessWidget {
     required this.count,
     this.size = 40,
     super.key,
-  }) : assert(count > 0),
-       assert(size > 0);
+  })  : assert(count > 0),
+        assert(size > 0);
 
   final int count;
   final double size;

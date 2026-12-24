@@ -54,15 +54,13 @@ class _LumenPopoverState extends State<LumenPopover> {
     final safeLeft = media.padding.left + 8;
     final safeRight = media.size.width - media.padding.right - 8;
     final safeTop = media.padding.top + 8;
-    final safeBottom =
-        media.size.height -
+    final safeBottom = media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom) -
         8;
-    final maxWidth = (safeRight - safeLeft)
-        .clamp(1.0, double.infinity)
-        .toDouble();
+    final maxWidth =
+        (safeRight - safeLeft).clamp(1.0, double.infinity).toDouble();
     final nextWidth = widget.width.clamp(1.0, maxWidth).toDouble();
     final nextAlignRight = targetOrigin.dx + nextWidth > safeRight;
     final spaceBelow =

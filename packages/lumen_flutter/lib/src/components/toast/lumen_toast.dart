@@ -33,9 +33,8 @@ class LumenToast extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final destructive = variant == LumenToastVariant.destructive;
-    final foreground = destructive
-        ? theme.colors.destructive
-        : theme.colors.foreground;
+    final foreground =
+        destructive ? theme.colors.destructive : theme.colors.foreground;
     final border = destructive ? theme.colors.destructive : theme.colors.border;
 
     return Semantics(
@@ -125,8 +124,8 @@ class LumenToastRegion extends StatelessWidget {
     this.maxWidth = 380,
     this.spacing = 8,
     super.key,
-  }) : assert(maxWidth > 0),
-       assert(spacing >= 0);
+  })  : assert(maxWidth > 0),
+        assert(spacing >= 0);
 
   final List<Widget> toasts;
   final AlignmentGeometry alignment;

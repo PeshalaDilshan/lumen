@@ -41,9 +41,9 @@ class LumenMaterialDefinition {
     this.shadows = const <BoxShadow>[],
     this.clipContent = true,
     this.extensionData,
-  }) : assert(opacity >= 0 && opacity <= 1),
-       assert(blurSigma == null || blurSigma >= 0),
-       assert(elevation >= 0);
+  })  : assert(opacity >= 0 && opacity <= 1),
+        assert(blurSigma == null || blurSigma >= 0),
+        assert(elevation >= 0);
 
   final LumenMaterialType type;
   final Color? color;
@@ -92,15 +92,13 @@ class LumenMaterialDefinition {
       opacity: opacity ?? this.opacity,
       blurSigma: clearBlurSigma ? null : blurSigma ?? this.blurSigma,
       elevation: elevation ?? this.elevation,
-      borderRadius: clearBorderRadius
-          ? null
-          : borderRadius ?? this.borderRadius,
+      borderRadius:
+          clearBorderRadius ? null : borderRadius ?? this.borderRadius,
       border: clearBorder ? null : border ?? this.border,
       shadows: shadows ?? this.shadows,
       clipContent: clipContent ?? this.clipContent,
-      extensionData: clearExtensionData
-          ? null
-          : extensionData ?? this.extensionData,
+      extensionData:
+          clearExtensionData ? null : extensionData ?? this.extensionData,
     );
   }
 }

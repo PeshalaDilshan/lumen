@@ -131,9 +131,8 @@ class LumenColorSwatch<T> extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: selected
-                          ? theme.colors.primary
-                          : theme.colors.border,
+                      color:
+                          selected ? theme.colors.primary : theme.colors.border,
                       width: selected ? 2 : 1,
                     ),
                   ),

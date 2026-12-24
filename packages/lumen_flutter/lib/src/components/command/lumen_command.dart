@@ -49,8 +49,8 @@ class LumenCommand extends StatefulWidget {
     this.maxHeight = 420,
     this.semanticLabel = 'Command menu',
     super.key,
-  }) : assert(width > 0),
-       assert(maxHeight > 0);
+  })  : assert(width > 0),
+        assert(maxHeight > 0);
 
   final List<LumenCommandGroup> groups;
   final String placeholder;
@@ -80,15 +80,13 @@ class _LumenCommandState extends State<LumenCommand> {
 
     return widget.groups
         .map((group) {
-          final matches = group.items
-              .where((item) {
-                final searchable = <String>[
-                  item.label,
-                  ...item.keywords,
-                ].join(' ').toLowerCase();
-                return searchable.contains(query);
-              })
-              .toList(growable: false);
+          final matches = group.items.where((item) {
+            final searchable = <String>[
+              item.label,
+              ...item.keywords,
+            ].join(' ').toLowerCase();
+            return searchable.contains(query);
+          }).toList(growable: false);
           return LumenCommandGroup(heading: group.heading, items: matches);
         })
         .where((group) => group.items.isNotEmpty)
@@ -232,8 +230,7 @@ class _LumenCommandState extends State<LumenCommand> {
                       ? Center(
                           child: Padding(
                             padding: EdgeInsets.all(theme.spacing.lg),
-                            child:
-                                widget.empty ??
+                            child: widget.empty ??
                                 Text(
                                   'No results found.',
                                   style: theme.typography.body.copyWith(

@@ -237,8 +237,8 @@ class _LumenTabButtonState extends State<_LumenTabButton> {
     final foreground = !enabled
         ? theme.colors.mutedForeground
         : widget.selected
-        ? theme.colors.primary
-        : theme.colors.mutedForeground;
+            ? theme.colors.primary
+            : theme.colors.mutedForeground;
 
     return Flexible(
       flex: widget.expand ? 1 : 0,

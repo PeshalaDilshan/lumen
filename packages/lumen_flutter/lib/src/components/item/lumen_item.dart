@@ -32,9 +32,9 @@ class LumenItem extends StatelessWidget {
     final defaultPadding = switch (size) {
       LumenItemSize.regular => EdgeInsets.all(theme.spacing.md),
       LumenItemSize.compact => EdgeInsets.symmetric(
-        horizontal: theme.spacing.md,
-        vertical: theme.spacing.sm,
-      ),
+          horizontal: theme.spacing.md,
+          vertical: theme.spacing.sm,
+        ),
     };
     final item = LumenCard(
       onTap: enabled ? onPressed : null,
@@ -168,7 +168,8 @@ class LumenItemDescription extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     return DefaultTextStyle(
-      style: theme.typography.body.copyWith(color: theme.colors.mutedForeground),
+      style:
+          theme.typography.body.copyWith(color: theme.colors.mutedForeground),
       child: child,
     );
   }

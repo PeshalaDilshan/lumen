@@ -130,10 +130,10 @@ class _LumenTextFieldState extends State<LumenTextField> {
     final borderColor = !widget.enabled
         ? colors.border
         : invalid
-        ? colors.destructive
-        : _focused
-        ? colors.focus
-        : colors.input;
+            ? colors.destructive
+            : _focused
+                ? colors.focus
+                : colors.input;
     final semanticHint = widget.errorText ?? widget.helperText;
 
     return Column(
@@ -146,9 +146,8 @@ class _LumenTextFieldState extends State<LumenTextField> {
         ],
         Listener(
           behavior: HitTestBehavior.opaque,
-          onPointerDown: widget.enabled
-              ? (_) => _focusNode.requestFocus()
-              : null,
+          onPointerDown:
+              widget.enabled ? (_) => _focusNode.requestFocus() : null,
           child: AnimatedContainer(
             duration: theme.effectiveMotionDuration,
             curve: theme.motion.standard,
@@ -207,8 +206,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
                           onChanged: widget.onChanged,
                           onSubmitted: widget.onSubmitted,
                           enableInteractiveSelection: widget.enabled,
-                          selectionControls:
-                              widget.selectionControls ??
+                          selectionControls: widget.selectionControls ??
                               _LumenTextSelectionControls(),
                           contextMenuBuilder: _buildTextSelectionToolbar,
                           textCapitalization: TextCapitalization.none,

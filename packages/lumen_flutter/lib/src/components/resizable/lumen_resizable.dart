@@ -24,11 +24,11 @@ class LumenResizable extends StatefulWidget {
     this.onChanged,
     this.semanticLabel = 'Resize panels',
     super.key,
-  }) : assert(initialRatio > 0 && initialRatio < 1),
-       assert(ratio == null || (ratio > 0 && ratio < 1)),
-       assert(minFirstExtent >= 0),
-       assert(minSecondExtent >= 0),
-       assert(handleExtent >= 1);
+  })  : assert(initialRatio > 0 && initialRatio < 1),
+        assert(ratio == null || (ratio > 0 && ratio < 1)),
+        assert(minFirstExtent >= 0),
+        assert(minSecondExtent >= 0),
+        assert(handleExtent >= 1);
 
   final Widget first;
   final Widget second;
@@ -75,9 +75,8 @@ class _LumenResizableState extends State<LumenResizable> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final totalExtent = horizontal
-            ? constraints.maxWidth
-            : constraints.maxHeight;
+        final totalExtent =
+            horizontal ? constraints.maxWidth : constraints.maxHeight;
         assert(
           totalExtent.isFinite,
           'LumenResizable requires a bounded parent along its split axis.',
@@ -87,13 +86,11 @@ class _LumenResizableState extends State<LumenResizable> {
         final available = (totalExtent - widget.handleExtent)
             .clamp(0.0, double.infinity)
             .toDouble();
-        final canResize =
-            available > 0 &&
+        final canResize = available > 0 &&
             available >= widget.minFirstExtent + widget.minSecondExtent;
         final minRatio = canResize ? widget.minFirstExtent / available : 0.0;
-        final maxRatio = canResize
-            ? 1 - widget.minSecondExtent / available
-            : 1.0;
+        final maxRatio =
+            canResize ? 1 - widget.minSecondExtent / available : 1.0;
         final ratio = _ratio.clamp(minRatio, maxRatio).toDouble();
         final firstExtent = available * ratio;
 
@@ -109,13 +106,13 @@ class _LumenResizableState extends State<LumenResizable> {
           final rtl = Directionality.of(context) == TextDirection.rtl;
           final decrease = horizontal
               ? (rtl
-                    ? event.logicalKey == LogicalKeyboardKey.arrowRight
-                    : event.logicalKey == LogicalKeyboardKey.arrowLeft)
+                  ? event.logicalKey == LogicalKeyboardKey.arrowRight
+                  : event.logicalKey == LogicalKeyboardKey.arrowLeft)
               : event.logicalKey == LogicalKeyboardKey.arrowUp;
           final increase = horizontal
               ? (rtl
-                    ? event.logicalKey == LogicalKeyboardKey.arrowLeft
-                    : event.logicalKey == LogicalKeyboardKey.arrowRight)
+                  ? event.logicalKey == LogicalKeyboardKey.arrowLeft
+                  : event.logicalKey == LogicalKeyboardKey.arrowRight)
               : event.logicalKey == LogicalKeyboardKey.arrowDown;
           if (decrease) {
             changeBy(-available * 0.02);
@@ -162,12 +159,13 @@ class _LumenResizableState extends State<LumenResizable> {
                   behavior: HitTestBehavior.opaque,
                   onPanUpdate: canResize
                       ? (details) => changeBy(
-                          horizontal
-                              ? (Directionality.of(context) == TextDirection.rtl
+                            horizontal
+                                ? (Directionality.of(context) ==
+                                        TextDirection.rtl
                                     ? -details.delta.dx
                                     : details.delta.dx)
-                              : details.delta.dy,
-                        )
+                                : details.delta.dy,
+                          )
                       : null,
                   child: SizedBox(
                     width: horizontal ? widget.handleExtent : null,

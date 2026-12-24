@@ -10,8 +10,8 @@ class LumenStatGroup extends StatelessWidget {
     this.spacing,
     this.runSpacing,
     super.key,
-  }) : assert(spacing == null || spacing >= 0),
-       assert(runSpacing == null || runSpacing >= 0);
+  })  : assert(spacing == null || spacing >= 0),
+        assert(runSpacing == null || runSpacing >= 0);
 
   final List<Widget> children;
   final double? spacing;

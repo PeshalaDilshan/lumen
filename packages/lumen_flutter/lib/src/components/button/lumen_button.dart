@@ -71,33 +71,33 @@ class _LumenButtonState extends State<LumenButton> {
     final pressed = enabled && _pressed;
     final background = !enabled
         ? widget.variant == LumenButtonVariant.ghost
-              ? const Color(0x00000000)
-              : colors.muted
+            ? const Color(0x00000000)
+            : colors.muted
         : pressed
-        ? _interactionColor(palette.background, theme.isDark, 0.14)
-        : hovered
-        ? _interactionColor(palette.background, theme.isDark, 0.08)
-        : palette.background;
+            ? _interactionColor(palette.background, theme.isDark, 0.14)
+            : hovered
+                ? _interactionColor(palette.background, theme.isDark, 0.08)
+                : palette.background;
     final foreground = enabled ? palette.foreground : colors.mutedForeground;
     final borderColor = focused
         ? colors.focus
         : widget.variant == LumenButtonVariant.outline
-        ? colors.border
-        : background;
+            ? colors.border
+            : background;
 
     final padding = switch (widget.size) {
       LumenButtonSize.small => EdgeInsets.symmetric(
-        horizontal: theme.spacing.md,
-        vertical: 7,
-      ),
+          horizontal: theme.spacing.md,
+          vertical: 7,
+        ),
       LumenButtonSize.medium => EdgeInsets.symmetric(
-        horizontal: theme.spacing.lg,
-        vertical: 10,
-      ),
+          horizontal: theme.spacing.lg,
+          vertical: 10,
+        ),
       LumenButtonSize.large => EdgeInsets.symmetric(
-        horizontal: theme.spacing.xl,
-        vertical: 14,
-      ),
+          horizontal: theme.spacing.xl,
+          vertical: 14,
+        ),
     };
 
     final textStyle = theme.typography.label.copyWith(
@@ -124,9 +124,8 @@ class _LumenButtonState extends State<LumenButton> {
         child: IconTheme(
           data: IconThemeData(color: foreground, size: 18),
           child: Row(
-            mainAxisSize: widget.fullWidth
-                ? MainAxisSize.max
-                : MainAxisSize.min,
+            mainAxisSize:
+                widget.fullWidth ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (widget.isLoading) ...[
@@ -137,7 +136,7 @@ class _LumenButtonState extends State<LumenButton> {
                 ),
                 SizedBox(width: theme.spacing.sm),
               ],
-              widget.child,
+              Flexible(child: widget.child),
             ],
           ),
         ),
@@ -206,25 +205,25 @@ class _LumenButtonState extends State<LumenButton> {
   _ButtonPalette _buttonPalette(LumenColorScheme colors) {
     return switch (widget.variant) {
       LumenButtonVariant.primary => _ButtonPalette(
-        colors.primary,
-        colors.primaryForeground,
-      ),
+          colors.primary,
+          colors.primaryForeground,
+        ),
       LumenButtonVariant.secondary => _ButtonPalette(
-        colors.secondary,
-        colors.secondaryForeground,
-      ),
+          colors.secondary,
+          colors.secondaryForeground,
+        ),
       LumenButtonVariant.outline => _ButtonPalette(
-        colors.background,
-        colors.foreground,
-      ),
+          colors.background,
+          colors.foreground,
+        ),
       LumenButtonVariant.ghost => _ButtonPalette(
-        const Color(0x00000000),
-        colors.foreground,
-      ),
+          const Color(0x00000000),
+          colors.foreground,
+        ),
       LumenButtonVariant.destructive => _ButtonPalette(
-        colors.destructive,
-        colors.destructiveForeground,
-      ),
+          colors.destructive,
+          colors.destructiveForeground,
+        ),
     };
   }
 }

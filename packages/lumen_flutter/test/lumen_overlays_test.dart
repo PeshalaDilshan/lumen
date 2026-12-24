@@ -5,9 +5,9 @@ import 'package:lumen_flutter/lumen_flutter.dart';
 
 void main() {
   Widget themed(Widget child) => LumenApp(
-    theme: LumenThemeData.light(),
-    home: Center(child: child),
-  );
+        theme: LumenThemeData.light(),
+        home: Center(child: child),
+      );
 
   testWidgets('dialog renders its title and content', (tester) async {
     await tester.pumpWidget(

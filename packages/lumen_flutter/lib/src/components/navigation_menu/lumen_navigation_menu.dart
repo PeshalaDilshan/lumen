@@ -51,8 +51,7 @@ class LumenNavigationMenu extends StatelessWidget {
       children.add(
         _NavigationMenuEntry(
           item: item,
-          padding:
-              itemPadding ??
+          padding: itemPadding ??
               EdgeInsets.symmetric(
                 horizontal: theme.spacing.md,
                 vertical: theme.spacing.sm,
@@ -70,12 +69,10 @@ class LumenNavigationMenu extends StatelessWidget {
     if (effectiveMaterial != null) {
       navigation = LumenSurface(
         material: effectiveMaterial.copyWith(
-          borderRadius:
-              effectiveMaterial.borderRadius ??
+          borderRadius: effectiveMaterial.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
           color: effectiveMaterial.color ?? theme.colors.surface,
-          border:
-              effectiveMaterial.border ??
+          border: effectiveMaterial.border ??
               Border.all(color: theme.colors.border),
         ),
         child: navigation,
@@ -114,8 +111,8 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
     final foreground = !widget.item.enabled
         ? theme.colors.mutedForeground
         : selected
-        ? theme.colors.primary
-        : theme.colors.foreground;
+            ? theme.colors.primary
+            : theme.colors.foreground;
     return Semantics(
       link: true,
       enabled: _interactive,

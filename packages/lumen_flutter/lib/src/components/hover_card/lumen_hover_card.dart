@@ -20,9 +20,9 @@ class LumenHoverCard extends StatefulWidget {
     this.offset = const Offset(0, 8),
     this.preferBelow = true,
     super.key,
-  }) : assert(width > 0),
-       assert(openDelay >= Duration.zero),
-       assert(closeDelay >= Duration.zero);
+  })  : assert(width > 0),
+        assert(openDelay >= Duration.zero),
+        assert(closeDelay >= Duration.zero);
 
   final Widget trigger;
   final Widget content;
@@ -69,8 +69,7 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
     final origin = object.localToGlobal(Offset.zero);
     final size = object.size;
     final top = media.padding.top + 8;
-    final bottom =
-        media.size.height -
+    final bottom = media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom) -

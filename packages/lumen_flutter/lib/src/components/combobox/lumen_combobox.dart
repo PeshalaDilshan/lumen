@@ -47,13 +47,11 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final selected = _findSelected();
-    final filtered = widget.options
-        .where((option) {
-          return option.label.toLowerCase().contains(
+    final filtered = widget.options.where((option) {
+      return option.label.toLowerCase().contains(
             _query.trim().toLowerCase(),
           );
-        })
-        .toList(growable: false);
+    }).toList(growable: false);
 
     return Opacity(
       opacity: widget.enabled ? 1 : 0.55,

@@ -16,8 +16,8 @@ class LumenCarousel extends StatefulWidget {
     this.onPageChanged,
     this.semanticLabel = 'Carousel',
     super.key,
-  }) : assert(height > 0),
-       assert(initialPage >= 0);
+  })  : assert(height > 0),
+        assert(initialPage >= 0);
 
   final List<Widget> children;
   final double height;
@@ -130,9 +130,9 @@ class LumenCarouselSlide extends StatelessWidget {
     required this.child,
     this.label,
     super.key,
-  }) : assert(position > 0),
-       assert(total > 0),
-       assert(position <= total);
+  })  : assert(position > 0),
+        assert(total > 0),
+        assert(position <= total);
 
   final int position;
   final int total;
@@ -188,8 +188,8 @@ class LumenCarouselIndicator extends StatelessWidget {
     required this.pageCount,
     required this.onPageChanged,
     super.key,
-  }) : assert(pageCount >= 0),
-       assert(pageCount == 0 || (page >= 0 && page < pageCount));
+  })  : assert(pageCount >= 0),
+        assert(pageCount == 0 || (page >= 0 && page < pageCount));
 
   final int page;
   final int pageCount;

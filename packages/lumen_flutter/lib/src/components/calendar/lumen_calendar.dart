@@ -16,8 +16,9 @@ class LumenCalendar extends StatefulWidget {
     this.isDateEnabled,
     super.key,
   }) : assert(
-         firstDayOfWeek >= DateTime.monday && firstDayOfWeek <= DateTime.sunday,
-       );
+          firstDayOfWeek >= DateTime.monday &&
+              firstDayOfWeek <= DateTime.sunday,
+        );
 
   final DateTime? selectedDate;
   final DateTime? initialDate;
@@ -60,8 +61,7 @@ class _LumenCalendarState extends State<LumenCalendar> {
   @override
   void didUpdateWidget(covariant LumenCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final wasControlled =
-        oldWidget.isControlled ||
+    final wasControlled = oldWidget.isControlled ||
         oldWidget.selectedDate != null ||
         oldWidget.onChanged != null;
     if (wasControlled && !_isControlled) {
@@ -203,8 +203,7 @@ class _LumenCalendarState extends State<LumenCalendar> {
                                   date: date,
                                   inVisibleMonth:
                                       date.month == _visibleMonth.month,
-                                  selected:
-                                      _selected != null &&
+                                  selected: _selected != null &&
                                       _dateOnly(_selected!) == _dateOnly(date),
                                   today: _today == _dateOnly(date),
                                   enabled: _isEnabled(date),
@@ -311,10 +310,10 @@ class _CalendarDay extends StatelessWidget {
     final foreground = !enabled
         ? theme.colors.mutedForeground.withValues(alpha: 0.4)
         : selected
-        ? theme.colors.primaryForeground
-        : inVisibleMonth
-        ? theme.colors.foreground
-        : theme.colors.mutedForeground;
+            ? theme.colors.primaryForeground
+            : inVisibleMonth
+                ? theme.colors.foreground
+                : theme.colors.mutedForeground;
     const weekdays = [
       'Monday',
       'Tuesday',
