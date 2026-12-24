@@ -181,7 +181,7 @@ The current package includes:
 - **Forms:** Field, FieldGroup, InputGroup, TextField, TextArea, Checkbox, Radio, Switch, Slider.
 - **Selection:** Select, Combobox, DropdownMenu.
 - **Navigation:** Breadcrumb, Pagination, NavigationMenu, Menubar, ContextMenu, Command.
-- **Overlays:** Dialog, Sheet, Popover, Tooltip.
+- **Overlays:** Dialog, Sheet, Popover, Tooltip, HoverCard.
 - **Advanced:** Tabs, Accordion, Calendar, Table (controlled sorting, selection and pagination), Resizable, ScrollArea.
 
 The example application is the visual and interaction reference for the current component set. Documentation must describe actual behavior and known limitations; do not document planned functionality as shipped.
