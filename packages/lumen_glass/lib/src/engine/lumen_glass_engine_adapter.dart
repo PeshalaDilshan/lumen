@@ -92,10 +92,7 @@ abstract final class LumenGlassEngineAdapter {
     required Widget child,
     required double visibility,
   }) {
-    return engine.LiquidGlassVisibility(
-      visibility: visibility,
-      child: child,
-    );
+    return engine.LiquidGlassVisibility(visibility: visibility, child: child);
   }
 
   static Future<void> precache() => engine.LiquidGlass.precache();
@@ -128,14 +125,14 @@ abstract final class LumenGlassEngineAdapter {
   ) {
     final base = switch (settings.variant) {
       LumenGlassVariant.regular => engine.LiquidGlassSettings.ios27Regular(
-          brightness: brightness,
-          frost: settings.blurSigma,
-          tintAmount: settings.tintAmount ?? 0,
-        ),
+        brightness: brightness,
+        frost: settings.blurSigma,
+        tintAmount: settings.tintAmount ?? 0,
+      ),
       LumenGlassVariant.clear => engine.LiquidGlassSettings.ios27Clear(
-          frost: settings.blurSigma,
-          tintAmount: settings.tintAmount ?? 0,
-        ),
+        frost: settings.blurSigma,
+        tintAmount: settings.tintAmount ?? 0,
+      ),
     };
 
     return base.copyWith(
@@ -159,9 +156,11 @@ abstract final class LumenGlassEngineAdapter {
   ) {
     final effectiveBrightness = appearance.brightness ?? brightness;
     final colorModel = switch (appearance.variant) {
-      LumenGlassVariant.regular =>
-        engine.LiquidGlassColorModel.ios27(brightness: effectiveBrightness),
-      LumenGlassVariant.clear => const engine.LiquidGlassColorModel.ios27Clear(),
+      LumenGlassVariant.regular => engine.LiquidGlassColorModel.ios27(
+        brightness: effectiveBrightness,
+      ),
+      LumenGlassVariant.clear =>
+        const engine.LiquidGlassColorModel.ios27Clear(),
     };
 
     return engine.LiquidGlassAppearance(

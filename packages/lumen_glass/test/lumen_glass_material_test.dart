@@ -128,15 +128,13 @@ void main() {
   });
 
   group('LumenGlassDimming', () {
-    testWidgets('defaults to a 35 percent black veil and ignores input',
-        (tester) async {
+    testWidgets('defaults to a 35 percent black veil and ignores input', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const Directionality(
           textDirection: TextDirection.ltr,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [LumenGlassDimming()],
-          ),
+          child: Stack(fit: StackFit.expand, children: [LumenGlassDimming()]),
         ),
       );
 
@@ -167,17 +165,10 @@ void main() {
 
   group('LumenGlassAccessibility', () {
     test('reduced transparency uses a stronger frosted Regular profile', () {
-      const accessibility = LumenGlassAccessibility(
-        reduceTransparency: true,
-      );
-      const resolved = LumenGlassSettings(
-        variant: LumenGlassVariant.clear,
-      );
+      const accessibility = LumenGlassAccessibility(reduceTransparency: true);
+      const resolved = LumenGlassSettings(variant: LumenGlassVariant.clear);
 
-      final settings = accessibility.resolve(
-        resolved,
-        highContrast: false,
-      );
+      final settings = accessibility.resolve(resolved, highContrast: false);
 
       expect(settings.variant, LumenGlassVariant.regular);
       expect(settings.blurSigma, greaterThanOrEqualTo(18));
@@ -188,10 +179,7 @@ void main() {
       const accessibility = LumenGlassAccessibility();
       const resolved = LumenGlassSettings(variant: LumenGlassVariant.clear);
 
-      final settings = accessibility.resolve(
-        resolved,
-        highContrast: true,
-      );
+      final settings = accessibility.resolve(resolved, highContrast: true);
 
       expect(settings.variant, LumenGlassVariant.clear);
       expect(settings.contourStrength, greaterThanOrEqualTo(0.85));
@@ -246,8 +234,9 @@ void main() {
       );
     });
 
-    testWidgets('renders a Clear surface inside a Lumen Glass layer',
-        (tester) async {
+    testWidgets('renders a Clear surface inside a Lumen Glass layer', (
+      tester,
+    ) async {
       const renderer = LumenGlassRenderer();
       await tester.pumpWidget(
         LumenApp(
@@ -279,8 +268,9 @@ void main() {
       expect(find.byType(LumenGlassLayer), findsOneWidget);
     });
 
-    testWidgets('renders a glass surface with a fallback backdrop filter',
-        (tester) async {
+    testWidgets('renders a glass surface with a fallback backdrop filter', (
+      tester,
+    ) async {
       const renderer = LumenGlassRenderer();
       await tester.pumpWidget(
         LumenApp(

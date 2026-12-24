@@ -116,8 +116,9 @@ void main() {
       expect(find.byType(DecoratedBox), findsOneWidget);
     });
 
-    testWidgets('uses theme elevation shadows in the core fallback',
-        (tester) async {
+    testWidgets('uses theme elevation shadows in the core fallback', (
+      tester,
+    ) async {
       final theme = LumenThemeData.light();
 
       await tester.pumpWidget(
@@ -130,36 +131,36 @@ void main() {
         ),
       );
 
-      final decoration = tester
-          .widget<DecoratedBox>(find.byType(DecoratedBox))
-          .decoration as BoxDecoration;
+      final decoration =
+          tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
+              as BoxDecoration;
       expect(decoration.boxShadow, theme.shadows.level2);
     });
 
-    testWidgets('glass remains visible when no renderer is installed',
-        (tester) async {
+    testWidgets('glass remains visible when no renderer is installed', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(),
           home: const LumenSurface(
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
+            material: LumenMaterialDefinition(type: LumenMaterialType.glass),
             child: Text('Fallback glass content'),
           ),
         ),
       );
 
       expect(find.text('Fallback glass content'), findsOneWidget);
-      final decoration = tester
-          .widget<DecoratedBox>(find.byType(DecoratedBox))
-          .decoration as BoxDecoration;
+      final decoration =
+          tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
+              as BoxDecoration;
       expect(decoration.color, isNotNull);
       expect(decoration.border, isNotNull);
     });
 
-    testWidgets('translucent material uses theme tint and backdrop blur',
-        (tester) async {
+    testWidgets('translucent material uses theme tint and backdrop blur', (
+      tester,
+    ) async {
       final theme = LumenThemeData.light();
 
       await tester.pumpWidget(
@@ -178,9 +179,9 @@ void main() {
       );
 
       expect(find.byType(BackdropFilter), findsOneWidget);
-      final decoration = tester
-          .widget<DecoratedBox>(find.byType(DecoratedBox))
-          .decoration as BoxDecoration;
+      final decoration =
+          tester.widget<DecoratedBox>(find.byType(DecoratedBox)).decoration
+              as BoxDecoration;
       expect(decoration.color?.a, closeTo(0.5, 1 / 255));
       expect(decoration.color?.r, theme.colors.surface.r);
     });
@@ -192,9 +193,7 @@ void main() {
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),
           home: const LumenSurface(
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
+            material: LumenMaterialDefinition(type: LumenMaterialType.glass),
             child: Text('Glass content'),
           ),
         ),
@@ -204,8 +203,9 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
-    testWidgets('provides bounded surface dimensions to renderers',
-        (tester) async {
+    testWidgets('provides bounded surface dimensions to renderers', (
+      tester,
+    ) async {
       final renderer = _SurfaceSizeRenderer();
 
       await tester.pumpWidget(
@@ -247,8 +247,9 @@ void main() {
       expect(updated.surfaceMaterial, isNull);
     });
 
-    testWidgets('non-interactive cards omit pointer and focus machinery',
-        (tester) async {
+    testWidgets('non-interactive cards omit pointer and focus machinery', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(),
@@ -275,15 +276,13 @@ void main() {
       );
     });
 
-    testWidgets('interactive cards retain pointer and keyboard handling',
-        (tester) async {
+    testWidgets('interactive cards retain pointer and keyboard handling', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(),
-          home: LumenCard(
-            onTap: () {},
-            child: const Text('Interactive card'),
-          ),
+          home: LumenCard(onTap: () {}, child: const Text('Interactive card')),
         ),
       );
 
@@ -305,7 +304,9 @@ void main() {
       );
     });
 
-    testWidgets('LumenCard opts into the theme surface material', (tester) async {
+    testWidgets('LumenCard opts into the theme surface material', (
+      tester,
+    ) async {
       const renderer = _TestGlassRenderer();
       const glassMaterial = LumenMaterialDefinition(
         type: LumenMaterialType.glass,
@@ -332,9 +333,7 @@ void main() {
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),
           home: const LumenCard(
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
+            material: LumenMaterialDefinition(type: LumenMaterialType.glass),
             child: Text('Card content'),
           ),
         ),
@@ -344,8 +343,9 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
-    testWidgets('LumenButton opts into the registered renderer',
-        (tester) async {
+    testWidgets('LumenButton opts into the registered renderer', (
+      tester,
+    ) async {
       const renderer = _TestGlassRenderer();
 
       await tester.pumpWidget(
@@ -365,8 +365,9 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
-    testWidgets('LumenDialog inherits the theme surface material',
-        (tester) async {
+    testWidgets('LumenDialog inherits the theme surface material', (
+      tester,
+    ) async {
       const renderer = _TestGlassRenderer();
       const glassMaterial = LumenMaterialDefinition(
         type: LumenMaterialType.glass,
@@ -386,8 +387,9 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
-    testWidgets('LumenDialog opts into the registered renderer',
-        (tester) async {
+    testWidgets('LumenDialog opts into the registered renderer', (
+      tester,
+    ) async {
       const renderer = _TestGlassRenderer();
 
       await tester.pumpWidget(
@@ -395,9 +397,7 @@ void main() {
           theme: LumenThemeData.light(surfaceRenderer: renderer),
           home: const LumenDialog(
             title: Text('Dialog title'),
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
+            material: LumenMaterialDefinition(type: LumenMaterialType.glass),
           ),
         ),
       );
@@ -406,17 +406,14 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
-    testWidgets('LumenSheet opts into the registered renderer',
-        (tester) async {
+    testWidgets('LumenSheet opts into the registered renderer', (tester) async {
       const renderer = _TestGlassRenderer();
 
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),
           home: const LumenSheet(
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
+            material: LumenMaterialDefinition(type: LumenMaterialType.glass),
             child: Text('Sheet content'),
           ),
         ),
@@ -426,20 +423,17 @@ void main() {
       expect(find.byKey(const ValueKey('test-glass-renderer')), findsOneWidget);
     });
 
-    testWidgets('LumenNavigationMenu opts into the registered renderer',
-        (tester) async {
+    testWidgets('LumenNavigationMenu opts into the registered renderer', (
+      tester,
+    ) async {
       const renderer = _TestGlassRenderer();
 
       await tester.pumpWidget(
         LumenApp(
           theme: LumenThemeData.light(surfaceRenderer: renderer),
           home: const LumenNavigationMenu(
-            material: LumenMaterialDefinition(
-              type: LumenMaterialType.glass,
-            ),
-            items: [
-              LumenNavigationMenuItem(label: Text('Home')),
-            ],
+            material: LumenMaterialDefinition(type: LumenMaterialType.glass),
+            items: [LumenNavigationMenuItem(label: Text('Home'))],
           ),
         ),
       );
@@ -457,15 +451,13 @@ class _TestGlassRenderer implements LumenSurfaceRenderer {
   String get id => 'test';
 
   @override
-  LumenRenderingCapabilities get capabilities =>
-      LumenRenderingCapabilities();
+  LumenRenderingCapabilities get capabilities => LumenRenderingCapabilities();
 
   @override
   bool canRender(
     LumenMaterialDefinition material,
     LumenRenderingContext context,
-  ) =>
-      material.type == LumenMaterialType.glass;
+  ) => material.type == LumenMaterialType.glass;
 
   @override
   Widget buildSurface({
@@ -490,15 +482,13 @@ class _SurfaceSizeRenderer implements LumenSurfaceRenderer {
   String get id => 'surface_size_test';
 
   @override
-  LumenRenderingCapabilities get capabilities =>
-      LumenRenderingCapabilities();
+  LumenRenderingCapabilities get capabilities => LumenRenderingCapabilities();
 
   @override
   bool canRender(
     LumenMaterialDefinition material,
     LumenRenderingContext context,
-  ) =>
-      material.type == LumenMaterialType.glass;
+  ) => material.type == LumenMaterialType.glass;
 
   @override
   Widget buildSurface({

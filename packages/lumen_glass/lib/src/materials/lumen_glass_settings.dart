@@ -22,19 +22,27 @@ final class LumenGlassSettings {
     this.contourDirectionality,
     this.bevelShadowStrength,
     this.tintAmount,
-  })  : assert(refractionHeight == null || refractionHeight >= 0),
-        assert(refractionAmount == null || refractionAmount >= 0),
-        assert(backdropShrink == null ||
-            (backdropShrink >= 0 && backdropShrink <= 0.75)),
-        assert(blurSigma == null || blurSigma >= 0),
-        assert(highlight == null || (highlight >= 0 && highlight <= 1)),
-        assert(contourStrength == null ||
-            (contourStrength >= 0 && contourStrength <= 1)),
-        assert(contourDirectionality == null ||
-            (contourDirectionality >= 0 && contourDirectionality <= 1)),
-        assert(bevelShadowStrength == null ||
-            (bevelShadowStrength >= 0 && bevelShadowStrength <= 1)),
-        assert(tintAmount == null || (tintAmount >= 0 && tintAmount <= 1));
+  }) : assert(refractionHeight == null || refractionHeight >= 0),
+       assert(refractionAmount == null || refractionAmount >= 0),
+       assert(
+         backdropShrink == null ||
+             (backdropShrink >= 0 && backdropShrink <= 0.75),
+       ),
+       assert(blurSigma == null || blurSigma >= 0),
+       assert(highlight == null || (highlight >= 0 && highlight <= 1)),
+       assert(
+         contourStrength == null ||
+             (contourStrength >= 0 && contourStrength <= 1),
+       ),
+       assert(
+         contourDirectionality == null ||
+             (contourDirectionality >= 0 && contourDirectionality <= 1),
+       ),
+       assert(
+         bevelShadowStrength == null ||
+             (bevelShadowStrength >= 0 && bevelShadowStrength <= 1),
+       ),
+       assert(tintAmount == null || (tintAmount >= 0 && tintAmount <= 1));
 
   /// Apple-inspired Regular or Clear optical profile.
   ///
@@ -119,9 +127,7 @@ final class LumenGlassSettings {
       bevelShadowStrength: clearOpticalOverrides
           ? null
           : bevelShadowStrength ?? this.bevelShadowStrength,
-      tintAmount: clearOpticalOverrides
-          ? null
-          : tintAmount ?? this.tintAmount,
+      tintAmount: clearOpticalOverrides ? null : tintAmount ?? this.tintAmount,
     );
   }
 
@@ -144,17 +150,17 @@ final class LumenGlassSettings {
 
   @override
   int get hashCode => Object.hash(
-        variant,
-        refractionHeight,
-        refractionAmount,
-        refractionFitsShape,
-        backdropShrink,
-        blurSigma,
-        dispersion,
-        highlight,
-        contourStrength,
-        contourDirectionality,
-        bevelShadowStrength,
-        tintAmount,
-      );
+    variant,
+    refractionHeight,
+    refractionAmount,
+    refractionFitsShape,
+    backdropShrink,
+    blurSigma,
+    dispersion,
+    highlight,
+    contourStrength,
+    contourDirectionality,
+    bevelShadowStrength,
+    tintAmount,
+  );
 }

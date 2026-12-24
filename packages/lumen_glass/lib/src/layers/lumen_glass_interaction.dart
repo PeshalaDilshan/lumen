@@ -16,9 +16,9 @@ class LumenGlassInteraction extends StatelessWidget {
     this.stretch = 0.16,
     this.resistance = 0.12,
     super.key,
-  })  : assert(interactionScale > 0),
-        assert(stretch >= 0),
-        assert(resistance >= 0);
+  }) : assert(interactionScale > 0),
+       assert(stretch >= 0),
+       assert(resistance >= 0);
 
   /// Whether to enable pointer-driven glass movement.
   final bool enabled;

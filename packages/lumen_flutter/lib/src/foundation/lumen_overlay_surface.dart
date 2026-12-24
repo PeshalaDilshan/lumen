@@ -64,10 +64,11 @@ class LumenOverlaySurface extends StatelessWidget {
     return LumenSurface(
       material: effectiveMaterial.copyWith(
         color: effectiveMaterial.color ?? theme.colors.surface,
-        borderRadius: effectiveMaterial.borderRadius ??
+        borderRadius:
+            effectiveMaterial.borderRadius ??
             radius.resolve(Directionality.of(context)),
-        border: effectiveMaterial.border ??
-            Border.all(color: theme.colors.border),
+        border:
+            effectiveMaterial.border ?? Border.all(color: theme.colors.border),
         shadows: effectiveMaterial.shadows.isEmpty
             ? shadows
             : effectiveMaterial.shadows,

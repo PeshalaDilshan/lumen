@@ -48,14 +48,17 @@ class LumenNavigationMenu extends StatelessWidget {
     final theme = LumenTheme.of(context);
     final children = <Widget>[];
     for (final item in items) {
-      children.add(_NavigationMenuEntry(
-        item: item,
-        padding: itemPadding ??
-            EdgeInsets.symmetric(
-              horizontal: theme.spacing.md,
-              vertical: theme.spacing.sm,
-            ),
-      ),);
+      children.add(
+        _NavigationMenuEntry(
+          item: item,
+          padding:
+              itemPadding ??
+              EdgeInsets.symmetric(
+                horizontal: theme.spacing.md,
+                vertical: theme.spacing.sm,
+              ),
+        ),
+      );
     }
     Widget navigation = Flex(
       direction: axis,
@@ -67,10 +70,12 @@ class LumenNavigationMenu extends StatelessWidget {
     if (effectiveMaterial != null) {
       navigation = LumenSurface(
         material: effectiveMaterial.copyWith(
-          borderRadius: effectiveMaterial.borderRadius ??
+          borderRadius:
+              effectiveMaterial.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
           color: effectiveMaterial.color ?? theme.colors.surface,
-          border: effectiveMaterial.border ??
+          border:
+              effectiveMaterial.border ??
               Border.all(color: theme.colors.border),
         ),
         child: navigation,
@@ -99,8 +104,7 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
   bool _focused = false;
   bool _hovered = false;
 
-  bool get _interactive =>
-      widget.item.enabled && widget.item.onPressed != null;
+  bool get _interactive => widget.item.enabled && widget.item.onPressed != null;
 
   @override
   Widget build(BuildContext context) {
@@ -110,8 +114,8 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
     final foreground = !widget.item.enabled
         ? theme.colors.mutedForeground
         : selected
-            ? theme.colors.primary
-            : theme.colors.foreground;
+        ? theme.colors.primary
+        : theme.colors.foreground;
     return Semantics(
       link: true,
       enabled: _interactive,
@@ -169,9 +173,7 @@ class _NavigationMenuEntryState extends State<_NavigationMenuEntry> {
                       SizedBox(width: theme.spacing.sm),
                     ],
                     DefaultTextStyle(
-                      style: theme.typography.label.copyWith(
-                        color: foreground,
-                      ),
+                      style: theme.typography.label.copyWith(color: foreground),
                       child: widget.item.label,
                     ),
                     if (widget.item.trailing != null) ...[

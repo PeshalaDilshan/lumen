@@ -15,9 +15,9 @@ class LumenSlider extends StatefulWidget {
     this.semanticLabel,
     this.valueLabelBuilder,
     super.key,
-  })  : assert(max > min),
-        assert(value >= min && value <= max),
-        assert(divisions == null || divisions > 0);
+  }) : assert(max > min),
+       assert(value >= min && value <= max),
+       assert(divisions == null || divisions > 0);
 
   final double value;
   final ValueChanged<double>? onChanged;
@@ -51,8 +51,9 @@ class _LumenSliderState extends State<LumenSlider> {
     if (!_active || width <= 0) return;
     final direction = Directionality.of(context);
     final fraction = (dx / width).clamp(0.0, 1.0);
-    final logicalFraction =
-        direction == TextDirection.rtl ? 1 - fraction : fraction;
+    final logicalFraction = direction == TextDirection.rtl
+        ? 1 - fraction
+        : fraction;
     final next = _normalise(
       widget.min + logicalFraction * (widget.max - widget.min),
     );
@@ -72,17 +73,21 @@ class _LumenSliderState extends State<LumenSlider> {
     switch (event.logicalKey) {
       case LogicalKeyboardKey.arrowRight:
       case LogicalKeyboardKey.arrowUp:
-        _adjust(Directionality.of(context) == TextDirection.rtl &&
-                event.logicalKey == LogicalKeyboardKey.arrowRight
-            ? -1
-            : 1,);
+        _adjust(
+          Directionality.of(context) == TextDirection.rtl &&
+                  event.logicalKey == LogicalKeyboardKey.arrowRight
+              ? -1
+              : 1,
+        );
         return KeyEventResult.handled;
       case LogicalKeyboardKey.arrowLeft:
       case LogicalKeyboardKey.arrowDown:
-        _adjust(Directionality.of(context) == TextDirection.rtl &&
-                event.logicalKey == LogicalKeyboardKey.arrowLeft
-            ? 1
-            : -1,);
+        _adjust(
+          Directionality.of(context) == TextDirection.rtl &&
+                  event.logicalKey == LogicalKeyboardKey.arrowLeft
+              ? 1
+              : -1,
+        );
         return KeyEventResult.handled;
       case LogicalKeyboardKey.home:
         widget.onChanged!(widget.min);
@@ -99,11 +104,11 @@ class _LumenSliderState extends State<LumenSlider> {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final colors = theme.colors;
-    final fraction =
-        ((widget.value - widget.min) / (widget.max - widget.min))
-            .clamp(0.0, 1.0)
-            .toDouble();
-    final valueLabel = widget.valueLabelBuilder?.call(widget.value) ??
+    final fraction = ((widget.value - widget.min) / (widget.max - widget.min))
+        .clamp(0.0, 1.0)
+        .toDouble();
+    final valueLabel =
+        widget.valueLabelBuilder?.call(widget.value) ??
         widget.value.toStringAsFixed(2);
 
     return Semantics(
@@ -111,12 +116,16 @@ class _LumenSliderState extends State<LumenSlider> {
       enabled: _active,
       label: widget.semanticLabel,
       value: valueLabel,
-      increasedValue: widget.valueLabelBuilder
-          ?.call(_normalise(widget.value +
-              (widget.max - widget.min) / (widget.divisions ?? 100),),),
-      decreasedValue: widget.valueLabelBuilder
-          ?.call(_normalise(widget.value -
-              (widget.max - widget.min) / (widget.divisions ?? 100),),),
+      increasedValue: widget.valueLabelBuilder?.call(
+        _normalise(
+          widget.value + (widget.max - widget.min) / (widget.divisions ?? 100),
+        ),
+      ),
+      decreasedValue: widget.valueLabelBuilder?.call(
+        _normalise(
+          widget.value - (widget.max - widget.min) / (widget.divisions ?? 100),
+        ),
+      ),
       onIncrease: _active ? () => _adjust(1) : null,
       onDecrease: _active ? () => _adjust(-1) : null,
       child: ExcludeSemantics(
@@ -143,15 +152,15 @@ class _LumenSliderState extends State<LumenSlider> {
                   behavior: HitTestBehavior.opaque,
                   onTapDown: _active
                       ? (details) => _setFromPosition(
-                            details.localPosition.dx - thumbRadius,
-                            usableWidth,
-                          )
+                          details.localPosition.dx - thumbRadius,
+                          usableWidth,
+                        )
                       : null,
                   onHorizontalDragUpdate: _active
                       ? (details) => _setFromPosition(
-                            details.localPosition.dx - thumbRadius,
-                            usableWidth,
-                          )
+                          details.localPosition.dx - thumbRadius,
+                          usableWidth,
+                        )
                       : null,
                   child: SizedBox(
                     height: 44,
@@ -166,8 +175,9 @@ class _LumenSliderState extends State<LumenSlider> {
                             height: 4,
                             decoration: BoxDecoration(
                               color: colors.muted,
-                              borderRadius:
-                                  BorderRadius.circular(theme.radius.full),
+                              borderRadius: BorderRadius.circular(
+                                theme.radius.full,
+                              ),
                             ),
                           ),
                         ),
@@ -180,28 +190,30 @@ class _LumenSliderState extends State<LumenSlider> {
                               color: _active
                                   ? colors.primary
                                   : colors.mutedForeground,
-                              borderRadius:
-                                  BorderRadius.circular(theme.radius.full),
+                              borderRadius: BorderRadius.circular(
+                                theme.radius.full,
+                              ),
                             ),
                           ),
                         ),
                         PositionedDirectional(
-                          start: thumbRadius + usableWidth * fraction - thumbRadius,
+                          start:
+                              thumbRadius +
+                              usableWidth * fraction -
+                              thumbRadius,
                           child: AnimatedContainer(
                             duration: theme.effectiveMotionDuration,
                             width: thumbRadius * 2,
                             height: thumbRadius * 2,
                             decoration: BoxDecoration(
-                              color: _active
-                                  ? colors.surface
-                                  : colors.muted,
+                              color: _active ? colors.surface : colors.muted,
                               shape: BoxShape.circle,
                               border: Border.all(
                                 color: _focused
                                     ? colors.focus
                                     : _active
-                                        ? colors.primary
-                                        : colors.border,
+                                    ? colors.primary
+                                    : colors.border,
                                 width: _focused ? 2.5 : 2,
                               ),
                               boxShadow: theme.shadows.level1,

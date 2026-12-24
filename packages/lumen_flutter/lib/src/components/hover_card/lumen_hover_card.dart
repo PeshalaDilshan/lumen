@@ -69,17 +69,18 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
     final origin = object.localToGlobal(Offset.zero);
     final size = object.size;
     final top = media.padding.top + 8;
-    final bottom = media.size.height -
+    final bottom =
+        media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom) -
         8;
-    final maxWidth =
-        (media.size.width - media.padding.horizontal - 16)
-            .clamp(1.0, double.infinity)
-            .toDouble();
+    final maxWidth = (media.size.width - media.padding.horizontal - 16)
+        .clamp(1.0, double.infinity)
+        .toDouble();
     final width = widget.width.clamp(1.0, maxWidth).toDouble();
-    final alignRight = origin.dx + width > media.size.width - media.padding.right - 8;
+    final alignRight =
+        origin.dx + width > media.size.width - media.padding.right - 8;
     final below = (bottom - origin.dy - size.height - widget.offset.dy)
         .clamp(0.0, double.infinity)
         .toDouble();
@@ -89,8 +90,7 @@ class _LumenHoverCardState extends State<LumenHoverCard> {
     final openAbove = widget.preferBelow
         ? below < 180 && above > below
         : above < 180 && below > above;
-    final maxHeight =
-        (openAbove ? above : below).clamp(1.0, 360.0).toDouble();
+    final maxHeight = (openAbove ? above : below).clamp(1.0, 360.0).toDouble();
     if (_surfaceWidth == width &&
         _openAbove == openAbove &&
         _alignRight == alignRight &&

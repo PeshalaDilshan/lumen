@@ -36,24 +36,25 @@ class LumenGlassLayer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.maybeOf(context);
-    final brightness = appearance?.brightness ??
+    final brightness =
+        appearance?.brightness ??
         (theme == null
             ? MediaQuery.maybeOf(context)?.platformBrightness ??
-                Brightness.light
+                  Brightness.light
             : theme.isDark
-                ? Brightness.dark
-                : Brightness.light);
+            ? Brightness.dark
+            : Brightness.light);
     final highContrast = MediaQuery.maybeOf(context)?.highContrast ?? false;
     final resolvedSettings = accessibility.resolve(
       settings,
       highContrast: highContrast,
     );
-    final resolvedAppearance = (appearance ??
-            LumenGlassAppearance(variant: resolvedSettings.variant))
-        .copyWith(
-      variant: resolvedSettings.variant,
-      brightness: brightness,
-    );
+    final resolvedAppearance =
+        (appearance ?? LumenGlassAppearance(variant: resolvedSettings.variant))
+            .copyWith(
+              variant: resolvedSettings.variant,
+              brightness: brightness,
+            );
 
     return LumenGlassRenderScope(
       settings: resolvedSettings,
@@ -73,40 +74,27 @@ class LumenGlassLayer extends StatelessWidget {
 
 /// Merges nearby glass silhouettes into one continuous surface.
 class LumenGlassBlendGroup extends StatelessWidget {
-  const LumenGlassBlendGroup({
-    required this.child,
-    this.blend = 20,
-    super.key,
-  }) : assert(blend >= 0);
+  const LumenGlassBlendGroup({required this.child, this.blend = 20, super.key})
+    : assert(blend >= 0);
 
   final Widget child;
   final double blend;
 
   @override
   Widget build(BuildContext context) =>
-      LumenGlassEngineAdapter.buildBlendGroup(
-        blend: blend,
-        child: child,
-      );
+      LumenGlassEngineAdapter.buildBlendGroup(blend: blend, child: child);
 }
 
 /// Bounded backdrop capture for nested glass-on-glass compositions.
 class LumenGlassCapture extends StatelessWidget {
-  const LumenGlassCapture({
-    required this.child,
-    this.bleed,
-    super.key,
-  });
+  const LumenGlassCapture({required this.child, this.bleed, super.key});
 
   final Widget child;
   final EdgeInsets? bleed;
 
   @override
   Widget build(BuildContext context) =>
-      LumenGlassEngineAdapter.buildCapture(
-        bleed: bleed,
-        child: child,
-      );
+      LumenGlassEngineAdapter.buildCapture(bleed: bleed, child: child);
 }
 
 /// Controls materialization of a glass subtree while retaining its layout.
@@ -121,11 +109,10 @@ class LumenGlassVisibility extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      LumenGlassEngineAdapter.buildVisibility(
-        visibility: visibility,
-        child: child,
-      );
+  Widget build(BuildContext context) => LumenGlassEngineAdapter.buildVisibility(
+    visibility: visibility,
+    child: child,
+  );
 }
 
 /// Preloads shader programs and GPU resources before the first glass surface.

@@ -5,9 +5,9 @@ import 'package:lumen_flutter/lumen_flutter.dart';
 
 void main() {
   Widget themed(Widget child) => LumenApp(
-        theme: LumenThemeData.light(),
-        home: Center(child: child),
-      );
+    theme: LumenThemeData.light(),
+    home: Center(child: child),
+  );
 
   const options = [
     LumenSelectOption<String>(value: 'one', label: 'One'),
@@ -16,12 +16,14 @@ void main() {
 
   testWidgets('select opens options and reports selection', (tester) async {
     String? selected;
-    await tester.pumpWidget(themed(
-      LumenSelect<String>(
-        options: options,
-        onChanged: (value) => selected = value,
+    await tester.pumpWidget(
+      themed(
+        LumenSelect<String>(
+          options: options,
+          onChanged: (value) => selected = value,
+        ),
       ),
-    ),);
+    );
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Two'));
@@ -31,16 +33,18 @@ void main() {
 
   testWidgets('dropdown menu reports selected item', (tester) async {
     String? selected;
-    await tester.pumpWidget(themed(
-      LumenDropdownMenu<String>(
-        items: const [
-          LumenDropdownMenuItem(value: 'edit', label: 'Edit'),
-          LumenDropdownMenuItem(value: 'delete', label: 'Delete'),
-        ],
-        onSelected: (value) => selected = value,
-        child: const Text('Actions'),
+    await tester.pumpWidget(
+      themed(
+        LumenDropdownMenu<String>(
+          items: const [
+            LumenDropdownMenuItem(value: 'edit', label: 'Edit'),
+            LumenDropdownMenuItem(value: 'delete', label: 'Delete'),
+          ],
+          onSelected: (value) => selected = value,
+          child: const Text('Actions'),
+        ),
       ),
-    ),);
+    );
     await tester.tap(find.text('Actions'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
@@ -50,12 +54,14 @@ void main() {
 
   testWidgets('combobox filters options', (tester) async {
     String? selected;
-    await tester.pumpWidget(themed(
-      LumenCombobox<String>(
-        options: options,
-        onChanged: (value) => selected = value,
+    await tester.pumpWidget(
+      themed(
+        LumenCombobox<String>(
+          options: options,
+          onChanged: (value) => selected = value,
+        ),
       ),
-    ),);
+    );
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(EditableText), 'Tw');
@@ -67,11 +73,12 @@ void main() {
     expect(selected, 'two');
   });
 
-  testWidgets('Escape closes an open select and restores trigger focus',
-      (tester) async {
-    await tester.pumpWidget(themed(
-      LumenSelect<String>(options: options, onChanged: (_) {}),
-    ),);
+  testWidgets('Escape closes an open select and restores trigger focus', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      themed(LumenSelect<String>(options: options, onChanged: (_) {})),
+    );
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     expect(find.text('One'), findsOneWidget);
@@ -83,11 +90,12 @@ void main() {
     expect(tester.binding.focusManager.primaryFocus, isNotNull);
   });
 
-  testWidgets('select opens with keyboard and exposes its label',
-      (tester) async {
-    await tester.pumpWidget(themed(
-      LumenSelect<String>(options: options, onChanged: (_) {}),
-    ),);
+  testWidgets('select opens with keyboard and exposes its label', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      themed(LumenSelect<String>(options: options, onChanged: (_) {})),
+    );
 
     final semanticsHandle = tester.ensureSemantics();
     try {
@@ -110,15 +118,17 @@ void main() {
 
   testWidgets('disabled select options cannot be activated', (tester) async {
     String? selected;
-    await tester.pumpWidget(themed(
-      LumenSelect<String>(
-        options: const [
-          LumenSelectOption(value: 'locked', label: 'Locked', enabled: false),
-          LumenSelectOption(value: 'open', label: 'Open'),
-        ],
-        onChanged: (value) => selected = value,
+    await tester.pumpWidget(
+      themed(
+        LumenSelect<String>(
+          options: const [
+            LumenSelectOption(value: 'locked', label: 'Locked', enabled: false),
+            LumenSelectOption(value: 'open', label: 'Open'),
+          ],
+          onChanged: (value) => selected = value,
+        ),
       ),
-    ),);
+    );
     await tester.tap(find.text('Select an option'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Locked'));

@@ -19,7 +19,8 @@ class LumenRenderingContext {
   }) {
     final mediaQuery = MediaQuery.maybeOf(context);
     return LumenRenderingContext(
-      brightness: brightness ?? mediaQuery?.platformBrightness ?? Brightness.light,
+      brightness:
+          brightness ?? mediaQuery?.platformBrightness ?? Brightness.light,
       textDirection: Directionality.maybeOf(context) ?? TextDirection.ltr,
       devicePixelRatio: View.of(context).devicePixelRatio,
       reduceMotion: reduceMotion ?? mediaQuery?.disableAnimations ?? false,

@@ -31,9 +31,9 @@ final class LumenGlassMaterial {
     this.borderRadius,
     this.shadows = const <BoxShadow>[],
     this.clipContent = true,
-  })  : assert(tintOpacity >= 0 && tintOpacity <= 1),
-        assert(blurSigma == null || blurSigma >= 0),
-        assert(borderOpacity >= 0 && borderOpacity <= 1);
+  }) : assert(tintOpacity >= 0 && tintOpacity <= 1),
+       assert(blurSigma == null || blurSigma >= 0),
+       assert(borderOpacity >= 0 && borderOpacity <= 1);
 
   /// Adaptive, general-purpose Apple-inspired glass for functional chrome.
   static const regular = LumenGlassMaterial();
@@ -78,9 +78,7 @@ final class LumenGlassMaterial {
   ///
   /// The typed [LumenGlassMaterialData] survives component-level
   /// [LumenMaterialDefinition.copyWith] calls without core knowing about glass.
-  LumenMaterialDefinition toDefinition({
-    BorderRadius? borderRadius,
-  }) {
+  LumenMaterialDefinition toDefinition({BorderRadius? borderRadius}) {
     return LumenMaterialDefinition(
       type: LumenMaterialType.glass,
       color: tint,

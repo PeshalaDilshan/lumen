@@ -13,12 +13,7 @@ import 'package:lumen_glass/src/engine/src/internal/render_liquid_glass_geometry
 import 'package:lumen_glass/src/engine/src/internal/transform_tracking_repaint_boundary_mixin.dart';
 import 'package:lumen_glass/src/engine/src/rendering/liquid_glass_render_object.dart';
 
-enum _FakeGlassPaintStage {
-  shadows,
-  backdrop,
-  surfaces,
-  contents,
-}
+enum _FakeGlassPaintStage { shadows, backdrop, surfaces, contents }
 
 @internal
 class ConsolidatedFakeGlassLayer extends SingleChildRenderObjectWidget {
@@ -660,16 +655,12 @@ class RenderConsolidatedFakeGlassLayer extends LiquidGlassRenderObject
     Path path,
     BackdropFilterLayer backdrop,
   ) {
-    final layer = context.pushClipPath(
-      true,
-      offset,
-      bounds,
-      path,
-      (clipContext, clipOffset) {
-        clipContext.pushLayer(backdrop, (_, _) {}, clipOffset);
-      },
-      oldLayer: handle.layer,
-    );
+    final layer = context.pushClipPath(true, offset, bounds, path, (
+      clipContext,
+      clipOffset,
+    ) {
+      clipContext.pushLayer(backdrop, (_, _) {}, clipOffset);
+    }, oldLayer: handle.layer);
     handle.layer = layer;
     slot
       ..clipLayer = layer

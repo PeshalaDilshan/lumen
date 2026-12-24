@@ -111,7 +111,9 @@ class _LumenTabsState extends State<LumenTabs> {
   }
 
   void _focusAndSelect(int index) {
-    if (index < 0 || index >= widget.tabs.length || !widget.tabs[index].enabled) {
+    if (index < 0 ||
+        index >= widget.tabs.length ||
+        !widget.tabs[index].enabled) {
       return;
     }
     _select(index);
@@ -157,7 +159,9 @@ class _LumenTabsState extends State<LumenTabs> {
                 return KeyEventResult.handled;
               }
               if (key == LogicalKeyboardKey.end) {
-                _focusAndSelect(widget.tabs.lastIndexWhere((tab) => tab.enabled));
+                _focusAndSelect(
+                  widget.tabs.lastIndexWhere((tab) => tab.enabled),
+                );
                 return KeyEventResult.handled;
               }
               return KeyEventResult.ignored;
@@ -171,9 +175,7 @@ class _LumenTabsState extends State<LumenTabs> {
       children: [
         DecoratedBox(
           decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: theme.colors.border),
-            ),
+            border: Border(bottom: BorderSide(color: theme.colors.border)),
           ),
           child: widget.isScrollable
               ? SingleChildScrollView(
@@ -183,8 +185,8 @@ class _LumenTabsState extends State<LumenTabs> {
               : tabBar,
         ),
         Padding(
-          padding: widget.contentPadding ??
-              EdgeInsets.only(top: theme.spacing.md),
+          padding:
+              widget.contentPadding ?? EdgeInsets.only(top: theme.spacing.md),
           child: IndexedStack(
             index: selected,
             children: [
@@ -235,8 +237,8 @@ class _LumenTabButtonState extends State<_LumenTabButton> {
     final foreground = !enabled
         ? theme.colors.mutedForeground
         : widget.selected
-            ? theme.colors.primary
-            : theme.colors.mutedForeground;
+        ? theme.colors.primary
+        : theme.colors.mutedForeground;
 
     return Flexible(
       flex: widget.expand ? 1 : 0,
@@ -293,7 +295,9 @@ class _LumenTabButtonState extends State<_LumenTabButton> {
                       flex: 0,
                       fit: FlexFit.loose,
                       child: DefaultTextStyle(
-                        style: theme.typography.label.copyWith(color: foreground),
+                        style: theme.typography.label.copyWith(
+                          color: foreground,
+                        ),
                         child: widget.item.label,
                       ),
                     ),

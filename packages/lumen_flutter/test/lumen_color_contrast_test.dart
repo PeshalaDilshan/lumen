@@ -5,18 +5,23 @@ import 'package:lumen_flutter/lumen_flutter.dart';
 double contrastRatio(Color foreground, Color background) {
   final a = foreground.computeLuminance();
   final b = background.computeLuminance();
-  return (a > b ? a + 0.05 : b + 0.05) /
-      (a > b ? b + 0.05 : a + 0.05);
+  return (a > b ? a + 0.05 : b + 0.05) / (a > b ? b + 0.05 : a + 0.05);
 }
 
 void main() {
   test('default control boundaries and focus colors meet WCAG 2.1 AA', () {
     expect(
-      contrastRatio(LumenColorScheme.light.input, LumenColorScheme.light.surface),
+      contrastRatio(
+        LumenColorScheme.light.input,
+        LumenColorScheme.light.surface,
+      ),
       greaterThanOrEqualTo(3),
     );
     expect(
-      contrastRatio(LumenColorScheme.dark.input, LumenColorScheme.dark.background),
+      contrastRatio(
+        LumenColorScheme.dark.input,
+        LumenColorScheme.dark.background,
+      ),
       greaterThanOrEqualTo(3),
     );
     expect(
@@ -24,7 +29,10 @@ void main() {
       greaterThanOrEqualTo(3),
     );
     expect(
-      contrastRatio(LumenColorScheme.light.focus, LumenColorScheme.light.background),
+      contrastRatio(
+        LumenColorScheme.light.focus,
+        LumenColorScheme.light.background,
+      ),
       greaterThanOrEqualTo(3),
     );
   });

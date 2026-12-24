@@ -23,17 +23,15 @@ class LumenGlassContrast extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final background = theme.colors.surface.withValues(alpha: 1);
-    final preferredForeground =
-        theme.colors.surfaceForeground.withValues(alpha: 1);
+    final preferredForeground = theme.colors.surfaceForeground.withValues(
+      alpha: 1,
+    );
     final foreground = _contrastRatio(preferredForeground, background) >= 4.5
         ? preferredForeground
         : _bestBlackOrWhite(background);
 
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: borderRadius,
-      ),
+      decoration: BoxDecoration(color: background, borderRadius: borderRadius),
       child: Padding(
         padding: padding,
         child: DefaultTextStyle.merge(
@@ -51,8 +49,7 @@ class LumenGlassContrast extends StatelessWidget {
 Color _bestBlackOrWhite(Color background) {
   const black = Color(0xFF000000);
   const white = Color(0xFFFFFFFF);
-  return _contrastRatio(black, background) >=
-          _contrastRatio(white, background)
+  return _contrastRatio(black, background) >= _contrastRatio(white, background)
       ? black
       : white;
 }

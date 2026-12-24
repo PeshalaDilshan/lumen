@@ -7,25 +7,18 @@ enum LumenThemeMode { system, light, dark }
 
 /// Makes [LumenThemeData] available to descendant widgets.
 class LumenTheme extends InheritedWidget {
-  const LumenTheme({
-    required this.data,
-    required super.child,
-    super.key,
-  });
+  const LumenTheme({required this.data, required super.child, super.key});
 
   final LumenThemeData data;
 
   static LumenThemeData of(BuildContext context) {
-    final inherited =
-        context.dependOnInheritedWidgetOfExactType<LumenTheme>();
+    final inherited = context.dependOnInheritedWidgetOfExactType<LumenTheme>();
     assert(inherited != null, 'No LumenTheme found in the widget tree.');
     return inherited!.data;
   }
 
   static LumenThemeData? maybeOf(BuildContext context) {
-    return context
-        .dependOnInheritedWidgetOfExactType<LumenTheme>()
-        ?.data;
+    return context.dependOnInheritedWidgetOfExactType<LumenTheme>()?.data;
   }
 
   @override
@@ -62,16 +55,14 @@ class LumenApp extends StatelessWidget {
             child,
       ),
       builder: (context, child) {
-        final platformBrightness =
-            MediaQuery.platformBrightnessOf(context);
+        final platformBrightness = MediaQuery.platformBrightnessOf(context);
         final useDark = switch (themeMode) {
           LumenThemeMode.system => platformBrightness == Brightness.dark,
           LumenThemeMode.light => false,
           LumenThemeMode.dark => true,
         };
         final selected = useDark ? (darkTheme ?? theme) : theme;
-        final respectsReducedMotion =
-            MediaQuery.of(context).disableAnimations;
+        final respectsReducedMotion = MediaQuery.of(context).disableAnimations;
         final effectiveTheme = respectsReducedMotion && !selected.reduceMotion
             ? selected.copyWith(reduceMotion: true)
             : selected;

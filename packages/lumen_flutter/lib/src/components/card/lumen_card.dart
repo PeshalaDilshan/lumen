@@ -44,13 +44,14 @@ class LumenCard extends StatelessWidget {
       LumenCardElevation.low => theme.shadows.level1,
       LumenCardElevation.medium => theme.shadows.level2,
     };
-    final activeShadows = hovered && interactive &&
-            elevation == LumenCardElevation.none
+    final activeShadows =
+        hovered && interactive && elevation == LumenCardElevation.none
         ? theme.shadows.level1
         : shadows;
     final effectiveMaterial = material ?? theme.surfaceMaterial;
-    final background =
-        hovered && interactive ? theme.colors.accent : theme.colors.surface;
+    final background = hovered && interactive
+        ? theme.colors.accent
+        : theme.colors.surface;
 
     Widget surface = AnimatedContainer(
       duration: theme.effectiveMotionDuration,
@@ -76,10 +77,12 @@ class LumenCard extends StatelessWidget {
       surface = LumenSurface(
         material: effectiveMaterial.copyWith(
           color: effectiveMaterial.color ?? background,
-          borderRadius: effectiveMaterial.borderRadius ??
+          borderRadius:
+              effectiveMaterial.borderRadius ??
               BorderRadius.circular(theme.radius.lg),
           border: showBorder
-              ? effectiveMaterial.border ?? Border.all(color: theme.colors.border)
+              ? effectiveMaterial.border ??
+                    Border.all(color: theme.colors.border)
               : const Border.fromBorderSide(BorderSide.none),
           shadows: effectiveMaterial.shadows.isEmpty
               ? activeShadows

@@ -175,11 +175,7 @@ FakeGlassFilterParts? fakeGlassBackdropFilterParts(
   );
   const tileMode = TileMode.mirror;
   final blur = frost != 0
-      ? ImageFilter.blur(
-          sigmaX: frost,
-          sigmaY: frost,
-          tileMode: tileMode,
-        )
+      ? ImageFilter.blur(sigmaX: frost, sigmaY: frost, tileMode: tileMode)
       : null;
   final faceTransfer = colorModel.faceTransfer(
     tintAmount: settings.effectiveTintAmount,
