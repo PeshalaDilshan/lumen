@@ -9,8 +9,9 @@ void main() {
     engine_shaders.isLocalTest = true;
   });
 
-  testWidgets('navigation bar reports selected destination activation',
-      (tester) async {
+  testWidgets('navigation bar reports selected destination activation', (
+    tester,
+  ) async {
     var selectedIndex = -1;
 
     await tester.pumpWidget(
@@ -43,8 +44,9 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
   });
 
-  testWidgets('navigation selection uses an animated glass indicator',
-      (tester) async {
+  testWidgets('navigation selection uses an animated glass indicator', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),
@@ -75,8 +77,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('disabled navigation destinations cannot activate',
-      (tester) async {
+  testWidgets('disabled navigation destinations cannot activate', (
+    tester,
+  ) async {
     var activations = 0;
 
     await tester.pumpWidget(
@@ -116,10 +119,7 @@ void main() {
         home: const Center(
           child: LumenGlassLayer(
             forceFallback: true,
-            child: LumenGlassNavigationBar(
-              destinations: [],
-              selectedIndex: 0,
-            ),
+            child: LumenGlassNavigationBar(destinations: [], selectedIndex: 0),
           ),
         ),
       ),
@@ -128,8 +128,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('navigation bar scrolls within narrow constraints',
-      (tester) async {
+  testWidgets('navigation bar scrolls within narrow constraints', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),
@@ -167,44 +168,49 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('icon button exposes its tooltip and uses a 56px circular target',
-      (tester) async {
-    var activations = 0;
+  testWidgets(
+    'icon button exposes its tooltip and uses a 56px circular target',
+    (tester) async {
+      var activations = 0;
 
-    await tester.pumpWidget(
-      LumenApp(
-        theme: LumenThemeData.dark(),
-        home: Center(
-          child: LumenGlassIconButton(
-            key: const ValueKey('back-control'),
-            icon: const SizedBox(width: 24, height: 24),
-            tooltip: 'Back',
-            onPressed: () => activations++,
-            size: 56,
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.dark(),
+          home: Center(
+            child: LumenGlassIconButton(
+              key: const ValueKey('back-control'),
+              icon: const SizedBox(width: 24, height: 24),
+              tooltip: 'Back',
+              onPressed: () => activations++,
+              size: 56,
+            ),
           ),
         ),
-      ),
-    );
+      );
 
-    final size = tester.getSize(find.byKey(const ValueKey('back-control')));
-    expect(size.width, 56);
-    expect(size.height, 56);
-    expect(find.bySemanticsLabel('Back'), findsOneWidget);
-    final glassSurface = tester.widget<LumenSurface>(
-      find.descendant(
-        of: find.byType(LumenGlassIconButton),
-        matching: find.byType(LumenSurface),
-      ).first,
-    );
-    expect(glassSurface.material.type, LumenMaterialType.glass);
-    expect(glassSurface.material.color, LumenThemeData.dark().colors.surface);
+      final size = tester.getSize(find.byKey(const ValueKey('back-control')));
+      expect(size.width, 56);
+      expect(size.height, 56);
+      expect(find.bySemanticsLabel('Back'), findsOneWidget);
+      final glassSurface = tester.widget<LumenSurface>(
+        find
+            .descendant(
+              of: find.byType(LumenGlassIconButton),
+              matching: find.byType(LumenSurface),
+            )
+            .first,
+      );
+      expect(glassSurface.material.type, LumenMaterialType.glass);
+      expect(glassSurface.material.color, LumenThemeData.dark().colors.surface);
 
-    await tester.tap(find.byKey(const ValueKey('back-control')));
-    expect(activations, 1);
-  });
+      await tester.tap(find.byKey(const ValueKey('back-control')));
+      expect(activations, 1);
+    },
+  );
 
-  testWidgets('floating controls fit narrow constraints without overflow',
-      (tester) async {
+  testWidgets('floating controls fit narrow constraints without overflow', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),
@@ -226,8 +232,9 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('toolbar groups actions under one accessible label',
-      (tester) async {
+  testWidgets('toolbar groups actions under one accessible label', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),

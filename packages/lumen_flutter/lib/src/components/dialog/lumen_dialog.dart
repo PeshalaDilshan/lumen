@@ -72,11 +72,10 @@ class LumenDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final mediaQuery = MediaQuery.of(context);
-    final availableHeight = (mediaQuery.size.height -
-            mediaQuery.viewInsets.vertical -
-            32)
-        .clamp(0.0, double.infinity)
-        .toDouble();
+    final availableHeight =
+        (mediaQuery.size.height - mediaQuery.viewInsets.vertical - 32)
+            .clamp(0.0, double.infinity)
+            .toDouble();
     return LumenOverlaySurface(
       width: width,
       maxWidth: width,

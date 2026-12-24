@@ -24,11 +24,11 @@ class LumenResizable extends StatefulWidget {
     this.onChanged,
     this.semanticLabel = 'Resize panels',
     super.key,
-  })  : assert(initialRatio > 0 && initialRatio < 1),
-        assert(ratio == null || (ratio > 0 && ratio < 1)),
-        assert(minFirstExtent >= 0),
-        assert(minSecondExtent >= 0),
-        assert(handleExtent >= 1);
+  }) : assert(initialRatio > 0 && initialRatio < 1),
+       assert(ratio == null || (ratio > 0 && ratio < 1)),
+       assert(minFirstExtent >= 0),
+       assert(minSecondExtent >= 0),
+       assert(handleExtent >= 1);
 
   final Widget first;
   final Widget second;
@@ -61,7 +61,8 @@ class _LumenResizableState extends State<LumenResizable> {
   @override
   void didUpdateWidget(covariant LumenResizable oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.ratio == null && widget.ratio == null &&
+    if (oldWidget.ratio == null &&
+        widget.ratio == null &&
         oldWidget.initialRatio != widget.initialRatio) {
       _internalRatio = widget.initialRatio;
     }
@@ -77,18 +78,19 @@ class _LumenResizableState extends State<LumenResizable> {
         final totalExtent = horizontal
             ? constraints.maxWidth
             : constraints.maxHeight;
-        assert(totalExtent.isFinite,
-            'LumenResizable requires a bounded parent along its split axis.',);
+        assert(
+          totalExtent.isFinite,
+          'LumenResizable requires a bounded parent along its split axis.',
+        );
         if (!totalExtent.isFinite) return const SizedBox.shrink();
 
         final available = (totalExtent - widget.handleExtent)
             .clamp(0.0, double.infinity)
             .toDouble();
-        final canResize = available > 0 &&
+        final canResize =
+            available > 0 &&
             available >= widget.minFirstExtent + widget.minSecondExtent;
-        final minRatio = canResize
-            ? widget.minFirstExtent / available
-            : 0.0;
+        final minRatio = canResize ? widget.minFirstExtent / available : 0.0;
         final maxRatio = canResize
             ? 1 - widget.minSecondExtent / available
             : 1.0;
@@ -107,13 +109,13 @@ class _LumenResizableState extends State<LumenResizable> {
           final rtl = Directionality.of(context) == TextDirection.rtl;
           final decrease = horizontal
               ? (rtl
-                  ? event.logicalKey == LogicalKeyboardKey.arrowRight
-                  : event.logicalKey == LogicalKeyboardKey.arrowLeft)
+                    ? event.logicalKey == LogicalKeyboardKey.arrowRight
+                    : event.logicalKey == LogicalKeyboardKey.arrowLeft)
               : event.logicalKey == LogicalKeyboardKey.arrowUp;
           final increase = horizontal
               ? (rtl
-                  ? event.logicalKey == LogicalKeyboardKey.arrowLeft
-                  : event.logicalKey == LogicalKeyboardKey.arrowRight)
+                    ? event.logicalKey == LogicalKeyboardKey.arrowLeft
+                    : event.logicalKey == LogicalKeyboardKey.arrowRight)
               : event.logicalKey == LogicalKeyboardKey.arrowDown;
           if (decrease) {
             changeBy(-available * 0.02);
@@ -138,8 +140,10 @@ class _LumenResizableState extends State<LumenResizable> {
           slider: true,
           label: widget.semanticLabel,
           value: '${(ratio * 100).round()} percent',
-          increasedValue: '${((ratio + 0.02).clamp(minRatio, maxRatio) * 100).round()} percent',
-          decreasedValue: '${((ratio - 0.02).clamp(minRatio, maxRatio) * 100).round()} percent',
+          increasedValue:
+              '${((ratio + 0.02).clamp(minRatio, maxRatio) * 100).round()} percent',
+          decreasedValue:
+              '${((ratio - 0.02).clamp(minRatio, maxRatio) * 100).round()} percent',
           onIncrease: canResize ? () => changeBy(available * 0.02) : null,
           onDecrease: canResize ? () => changeBy(-available * 0.02) : null,
           child: ExcludeSemantics(
@@ -157,11 +161,13 @@ class _LumenResizableState extends State<LumenResizable> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onPanUpdate: canResize
-                      ? (details) => changeBy(horizontal
-                          ? (Directionality.of(context) == TextDirection.rtl
-                              ? -details.delta.dx
-                              : details.delta.dx)
-                          : details.delta.dy,)
+                      ? (details) => changeBy(
+                          horizontal
+                              ? (Directionality.of(context) == TextDirection.rtl
+                                    ? -details.delta.dx
+                                    : details.delta.dx)
+                              : details.delta.dy,
+                        )
                       : null,
                   child: SizedBox(
                     width: horizontal ? widget.handleExtent : null,

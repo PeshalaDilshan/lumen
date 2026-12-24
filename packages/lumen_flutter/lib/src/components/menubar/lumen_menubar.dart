@@ -93,9 +93,7 @@ class _LumenMenubarState extends State<LumenMenubar> {
       _triggerFocusNodes.removeLast().dispose();
     }
     while (_triggerFocusNodes.length < widget.menus.length) {
-      _triggerFocusNodes.add(
-        FocusNode(debugLabel: 'Lumen menubar trigger'),
-      );
+      _triggerFocusNodes.add(FocusNode(debugLabel: 'Lumen menubar trigger'));
     }
   }
 
@@ -103,8 +101,7 @@ class _LumenMenubarState extends State<LumenMenubar> {
     if (widget.menus.isEmpty) return from;
     var index = from;
     for (var attempt = 0; attempt < widget.menus.length; attempt++) {
-      index = (index + direction + widget.menus.length) %
-          widget.menus.length;
+      index = (index + direction + widget.menus.length) % widget.menus.length;
       if (widget.menus[index].canOpen) return index;
     }
     return from;
@@ -208,8 +205,7 @@ class _LumenMenubarState extends State<LumenMenubar> {
                 onKeyEvent: (event) => _handleTriggerKey(index, event),
                 onPressed: () => _toggle(index),
                 onHover: () {
-                  if (_activeIndex != null &&
-                      widget.menus[index].canOpen) {
+                  if (_activeIndex != null && widget.menus[index].canOpen) {
                     _open(index);
                   }
                 },
@@ -257,8 +253,9 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
   final OverlayPortalController _portal = OverlayPortalController();
   final LayerLink _link = LayerLink();
   final GlobalKey _targetKey = GlobalKey();
-  final FocusScopeNode _menuFocusScope =
-      FocusScopeNode(debugLabel: 'Lumen menubar menu');
+  final FocusScopeNode _menuFocusScope = FocusScopeNode(
+    debugLabel: 'Lumen menubar menu',
+  );
   bool _hovered = false;
   bool _focused = false;
   bool _alignRight = false;
@@ -302,16 +299,16 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
     final origin = object.localToGlobal(Offset.zero);
     final size = object.size;
     final safeTop = media.padding.top + 8;
-    final safeBottom = media.size.height -
+    final safeBottom =
+        media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom) -
         8;
     final safeRight = media.size.width - media.padding.right - 8;
-    final maxWidth =
-        (media.size.width - media.padding.horizontal - 16)
-            .clamp(1.0, double.infinity)
-            .toDouble();
+    final maxWidth = (media.size.width - media.padding.horizontal - 16)
+        .clamp(1.0, double.infinity)
+        .toDouble();
     final nextWidth = widget.menuWidth.clamp(1.0, maxWidth).toDouble();
     final nextAlignRight = origin.dx + nextWidth > safeRight;
     final below = (safeBottom - origin.dy - size.height - 4)
@@ -321,8 +318,9 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
         .clamp(0.0, double.infinity)
         .toDouble();
     final nextOpenAbove = below < 200 && above > below;
-    final nextMaxHeight =
-        (nextOpenAbove ? above : below).clamp(1.0, 360.0).toDouble();
+    final nextMaxHeight = (nextOpenAbove ? above : below)
+        .clamp(1.0, 360.0)
+        .toDouble();
     if (_width == nextWidth &&
         _alignRight == nextAlignRight &&
         _openAbove == nextOpenAbove &&
@@ -364,7 +362,10 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
             link: _link,
             showWhenUnlinked: false,
             targetAnchor: Alignment(_alignRight ? 1 : -1, _openAbove ? -1 : 1),
-            followerAnchor: Alignment(_alignRight ? 1 : -1, _openAbove ? 1 : -1),
+            followerAnchor: Alignment(
+              _alignRight ? 1 : -1,
+              _openAbove ? 1 : -1,
+            ),
             offset: Offset(0, _openAbove ? -4 : 4),
             child: FocusScope(
               node: _menuFocusScope,
@@ -432,8 +433,7 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
   Widget _buildMenuItems(LumenThemeData theme) {
     final firstEnabled = widget.menu.items.indexWhere((item) => item.isEnabled);
     return Padding(
-      padding: widget.itemPadding ??
-          EdgeInsets.all(theme.spacing.xs),
+      padding: widget.itemPadding ?? EdgeInsets.all(theme.spacing.xs),
       child: FocusTraversalGroup(
         policy: OrderedTraversalPolicy(),
         child: SingleChildScrollView(
@@ -441,17 +441,17 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-          for (var index = 0; index < widget.menu.items.length; index++)
-            LumenMenuItem(
-              index: index,
-              autofocus: index == firstEnabled,
-              enabled: widget.menu.items[index].isEnabled,
-              onPressed: () {
-                widget.menu.items[index].onSelected?.call();
-                widget.onClose();
-              },
-              child: _buildItemContent(theme, widget.menu.items[index]),
-            ),
+              for (var index = 0; index < widget.menu.items.length; index++)
+                LumenMenuItem(
+                  index: index,
+                  autofocus: index == firstEnabled,
+                  enabled: widget.menu.items[index].isEnabled,
+                  onPressed: () {
+                    widget.menu.items[index].onSelected?.call();
+                    widget.onClose();
+                  },
+                  child: _buildItemContent(theme, widget.menu.items[index]),
+                ),
             ],
           ),
         ),
@@ -463,8 +463,8 @@ class _LumenMenubarEntryState extends State<_LumenMenubarEntry> {
     final color = !item.isEnabled
         ? theme.colors.mutedForeground
         : item.destructive
-            ? theme.colors.destructive
-            : theme.colors.foreground;
+        ? theme.colors.destructive
+        : theme.colors.foreground;
     return Row(
       children: [
         if (item.leading != null) ...[

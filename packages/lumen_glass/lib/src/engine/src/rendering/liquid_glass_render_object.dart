@@ -70,9 +70,7 @@ Rect expandForGlassShadows(
       for (final shadow in shape.shadows) {
         final extent = max(
           shadow.spreadRadius +
-              glassShadowBlurSupport(
-                shadow.blurRadius * shapeVisibility,
-              ),
+              glassShadowBlurSupport(shadow.blurRadius * shapeVisibility),
           0,
         ).toDouble();
         final localBounds = (Offset.zero & shape.renderObject.size)
@@ -405,12 +403,7 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
   @override
   @nonVirtual
   void paint(PaintingContext context, Offset offset) {
-    _compositionProbe.paint(
-      context,
-      offset,
-      _paintGlass,
-      owner: this,
-    );
+    _compositionProbe.paint(context, offset, _paintGlass, owner: this);
   }
 
   void _paintGlass(PaintingContext context, Offset offset) {
@@ -443,11 +436,7 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
   /// in this layer's coordinates, or `null` when no shape collected geometry
   /// this frame. The foreground is painted by the caller afterwards.
   @protected
-  void paintFrame(
-    PaintingContext context,
-    Offset offset,
-    Rect? geometryBounds,
-  );
+  void paintFrame(PaintingContext context, Offset offset, Rect? geometryBounds);
 
   // Geometry preparation does not record pictures or paint child objects.
   @protected
@@ -537,9 +526,7 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
   bool hasVisibleShape(
     List<(RenderLiquidGlassGeometry, GeometryCache, Matrix4)> geometries,
   ) => geometries.any(
-    (entry) => entry.$2.shapes.any(
-      (shape) => shape.appearance.visibility > 0,
-    ),
+    (entry) => entry.$2.shapes.any((shape) => shape.appearance.visibility > 0),
   );
 
   /// The state a fully-hidden frame commits: idle for effects that retain
@@ -568,23 +555,13 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
   @protected
   void rememberFrameInputs() {
     final inputs = _encodedGeometryInputs;
-    final sharedLength = min(
-      inputs.length,
-      shapesWithGeometry.length,
-    );
+    final sharedLength = min(inputs.length, shapesWithGeometry.length);
     for (var index = 0; index < sharedLength; index++) {
       final current = shapesWithGeometry[index];
-      inputs[index].update(
-        current.$1,
-        current.$2,
-        current.$3,
-      );
+      inputs[index].update(current.$1, current.$2, current.$3);
     }
     if (inputs.length > shapesWithGeometry.length) {
-      inputs.removeRange(
-        shapesWithGeometry.length,
-        inputs.length,
-      );
+      inputs.removeRange(shapesWithGeometry.length, inputs.length);
     }
     for (
       var index = inputs.length;
@@ -592,13 +569,7 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
       index++
     ) {
       final current = shapesWithGeometry[index];
-      inputs.add(
-        _EncodedGeometryInput(
-          current.$1,
-          current.$2,
-          current.$3,
-        ),
-      );
+      inputs.add(_EncodedGeometryInput(current.$1, current.$2, current.$3));
     }
   }
 
@@ -679,10 +650,9 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
     if (!canTranslate) {
       return (needsRepaint: needsRepaint, translation: null);
     }
-    final translation = _sharedTranslation(
-      [for (final entry in committed) entry.$3],
-      transforms,
-    );
+    final translation = _sharedTranslation([
+      for (final entry in committed) entry.$3,
+    ], transforms);
     if (translation == null) return (needsRepaint: true, translation: null);
     for (final geometry in translated) {
       geometry.acceptCompositorTranslation();
@@ -818,12 +788,7 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
     final layer = (_effectLayer.layer ??= OffsetLayer())
       ..offset = _effectTranslation;
     (_frameState == GlassFrameState.idle ? _idleAncestorClips : _ancestorClips)
-        .pushLayer(
-          context,
-          layer,
-          painter,
-          offset,
-        );
+        .pushLayer(context, layer, painter, offset);
   }
 
   /// Drops the retained effect layer.
@@ -860,17 +825,13 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
   /// Grows [bounds] by this layer's [materialOutset] and the committed
   /// shapes' exterior shadows, in layer coordinates.
   @protected
-  Rect expandEffectBounds(Rect bounds) => expandForGlassShadows(
-    bounds.inflate(materialOutset),
-    _shadowSources(),
-  );
+  Rect expandEffectBounds(Rect bounds) =>
+      expandForGlassShadows(bounds.inflate(materialOutset), _shadowSources());
 
   /// Grows [bounds] by the committed shapes' exterior shadows only.
   @protected
-  Rect expandBoundsForShadows(Rect bounds) => expandForGlassShadows(
-    bounds,
-    _shadowSources(),
-  );
+  Rect expandBoundsForShadows(Rect bounds) =>
+      expandForGlassShadows(bounds, _shadowSources());
 
   Iterable<(List<ShapeGeometry>, Matrix4)> _shadowSources() =>
       shapesWithGeometry.map((entry) => (entry.$2.shapes, entry.$3));
@@ -1022,11 +983,8 @@ abstract class LiquidGlassRenderObject extends RenderProxyBox
 }
 
 final class _EncodedGeometryInput {
-  _EncodedGeometryInput(
-    this.renderObject,
-    this.cache,
-    Matrix4 transform,
-  ) : transform = transform.clone();
+  _EncodedGeometryInput(this.renderObject, this.cache, Matrix4 transform)
+    : transform = transform.clone();
 
   RenderLiquidGlassGeometry renderObject;
   GeometryCache cache;
@@ -1073,9 +1031,7 @@ class GeometryRenderLink {
     }
   }
 
-  void registerGeometry(
-    RenderLiquidGlassGeometry renderObject,
-  ) {
+  void registerGeometry(RenderLiquidGlassGeometry renderObject) {
     if (_shapeGeometries.contains(renderObject)) return;
     _dirty = true;
     _shapeGeometries.add(renderObject);

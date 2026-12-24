@@ -271,10 +271,7 @@ class RenderLiquidGlassBlendGroup extends RenderLiquidGlassGeometry {
       final index = shapes.length;
 
       try {
-        final shapeData = _computeShapeInfo(
-          renderObject,
-          shape,
-        );
+        final shapeData = _computeShapeInfo(renderObject, shape);
         shapes.add(shapeData);
 
         layerBounds =

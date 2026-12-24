@@ -98,10 +98,7 @@ class LumenField extends StatelessWidget {
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              width: availableLabelWidth,
-              child: _buildLabel(theme),
-            ),
+            SizedBox(width: availableLabelWidth, child: _buildLabel(theme)),
             SizedBox(width: theme.spacing.lg),
             Expanded(
               child: Column(
@@ -162,11 +159,7 @@ class LumenField extends StatelessWidget {
 
 /// Groups related fields with consistent vertical spacing.
 class LumenFieldGroup extends StatelessWidget {
-  const LumenFieldGroup({
-    required this.children,
-    this.spacing,
-    super.key,
-  });
+  const LumenFieldGroup({required this.children, this.spacing, super.key});
 
   /// Fields and other widgets displayed in this group.
   final List<Widget> children;

@@ -13,8 +13,8 @@ class LumenGlassFloatingControls extends StatelessWidget {
     this.runSpacing = 12,
     this.alignment = WrapAlignment.start,
     super.key,
-  })  : assert(spacing >= 0),
-        assert(runSpacing >= 0);
+  }) : assert(spacing >= 0),
+       assert(runSpacing >= 0);
 
   final List<Widget> children;
   final String semanticLabel;

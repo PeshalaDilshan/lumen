@@ -71,9 +71,7 @@ class LumenGlassNavigationBar extends StatelessWidget {
             type: LumenMaterialType.solid,
             color: Color(0x00000000),
             opacity: 0,
-            border: Border.fromBorderSide(
-              BorderSide(color: Color(0x00000000)),
-            ),
+            border: Border.fromBorderSide(BorderSide(color: Color(0x00000000))),
             borderRadius: BorderRadius.all(Radius.circular(999)),
             clipContent: false,
           );
@@ -85,8 +83,8 @@ class LumenGlassNavigationBar extends StatelessWidget {
       final foreground = !enabled
           ? theme.colors.mutedForeground
           : selected
-              ? theme.colors.primary
-              : theme.colors.foreground;
+          ? theme.colors.primary
+          : theme.colors.foreground;
       final selectedSurface = selected
           ? LumenGlassMaterial(
               variant: variant,

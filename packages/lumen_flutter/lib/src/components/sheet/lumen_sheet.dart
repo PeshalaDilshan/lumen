@@ -70,8 +70,10 @@ class LumenSheet extends StatelessWidget {
           reverseCurve: Curves.easeInCubic,
         );
         return SlideTransition(
-          position: Tween<Offset>(begin: begin, end: Offset.zero)
-              .animate(curved),
+          position: Tween<Offset>(
+            begin: begin,
+            end: Offset.zero,
+          ).animate(curved),
           child: child,
         );
       },
@@ -82,10 +84,10 @@ class LumenSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final mediaQuery = MediaQuery.of(context);
-    final availableHeight = (mediaQuery.size.height -
-            mediaQuery.viewInsets.vertical)
-        .clamp(0.0, double.infinity)
-        .toDouble();
+    final availableHeight =
+        (mediaQuery.size.height - mediaQuery.viewInsets.vertical)
+            .clamp(0.0, double.infinity)
+            .toDouble();
     final isBottom = side == LumenSheetSide.bottom;
     final alignment = switch (side) {
       LumenSheetSide.bottom => Alignment.bottomCenter,
@@ -104,10 +106,9 @@ class LumenSheet extends StatelessWidget {
           child: LumenOverlaySurface(
             width: isBottom ? double.infinity : width,
             maxWidth: isBottom ? double.infinity : width,
-            maxHeight: availableHeight *
-                (isBottom
-                    ? maxHeightFactor.clamp(0.1, 1.0).toDouble()
-                    : 1.0),
+            maxHeight:
+                availableHeight *
+                (isBottom ? maxHeightFactor.clamp(0.1, 1.0).toDouble() : 1.0),
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(
                 side == LumenSheetSide.left ? 0 : theme.radius.lg,
@@ -136,8 +137,9 @@ class LumenSheet extends StatelessWidget {
                         height: 4,
                         margin: EdgeInsets.only(bottom: theme.spacing.md),
                         decoration: BoxDecoration(
-                          color:
-                              theme.colors.mutedForeground.withValues(alpha: 0.4),
+                          color: theme.colors.mutedForeground.withValues(
+                            alpha: 0.4,
+                          ),
                           borderRadius: BorderRadius.circular(99),
                         ),
                       ),

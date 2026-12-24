@@ -56,14 +56,16 @@ class LumenTable extends StatelessWidget {
     this.maxVisiblePages = 7,
     this.showFirstLastPageButtons = false,
     super.key,
-  })  : assert(columns.length > 0),
-        assert(sortColumnIndex == null ||
-            (sortColumnIndex >= 0 && sortColumnIndex < columns.length),),
-        assert((selectedRows == null) == (onSelectionChanged == null)),
-        assert(rowsPerPage == null || rowsPerPage > 0),
-        assert(rowsPerPage == null || onPageChanged != null),
-        assert(page >= 1),
-        assert(maxVisiblePages >= 5);
+  }) : assert(columns.length > 0),
+       assert(
+         sortColumnIndex == null ||
+             (sortColumnIndex >= 0 && sortColumnIndex < columns.length),
+       ),
+       assert((selectedRows == null) == (onSelectionChanged == null)),
+       assert(rowsPerPage == null || rowsPerPage > 0),
+       assert(rowsPerPage == null || onPageChanged != null),
+       assert(page >= 1),
+       assert(maxVisiblePages >= 5);
 
   final List<LumenTableColumn> columns;
   final List<List<Widget>> rows;
@@ -102,10 +104,12 @@ class LumenTable extends StatelessWidget {
 
   void _requestSort(int columnIndex) {
     if (onSort == null || !columns[columnIndex].sortable) return;
-    onSort!(LumenTableSort(
-      columnIndex: columnIndex,
-      ascending: sortColumnIndex == columnIndex ? !sortAscending : true,
-    ),);
+    onSort!(
+      LumenTableSort(
+        columnIndex: columnIndex,
+        ascending: sortColumnIndex == columnIndex ? !sortAscending : true,
+      ),
+    );
   }
 
   void _setRowSelected(int rowIndex, bool? selected) {
@@ -137,8 +141,8 @@ class LumenTable extends StatelessWidget {
     final theme = LumenTheme.of(context);
     final visibleIndexes = _visibleRowIndexes;
     final selected = selectedRows ?? const <int>{};
-    final allVisibleSelected = visibleIndexes.isNotEmpty &&
-        visibleIndexes.every(selected.contains);
+    final allVisibleSelected =
+        visibleIndexes.isNotEmpty && visibleIndexes.every(selected.contains);
     final someVisibleSelected =
         visibleIndexes.any(selected.contains) && !allVisibleSelected;
 
@@ -147,17 +151,20 @@ class LumenTable extends StatelessWidget {
       children: [
         LayoutBuilder(
           builder: (context, constraints) {
-            final availableWidth =
-                constraints.hasBoundedWidth ? constraints.maxWidth : 800.0;
-            final flexibleColumns =
-                columns.where((column) => column.width == null).length;
+            final availableWidth = constraints.hasBoundedWidth
+                ? constraints.maxWidth
+                : 800.0;
+            final flexibleColumns = columns
+                .where((column) => column.width == null)
+                .length;
             final fixedWidth = columns.fold<double>(
               _supportsSelection ? 52 : 0,
               (total, column) => total + (column.width ?? 0),
             );
             final minimumWidth = fixedWidth + flexibleColumns * 160;
-            final tableWidth =
-                availableWidth > minimumWidth ? availableWidth : minimumWidth;
+            final tableWidth = availableWidth > minimumWidth
+                ? availableWidth
+                : minimumWidth;
 
             return Container(
               decoration: BoxDecoration(
@@ -210,8 +217,8 @@ class LumenTable extends StatelessWidget {
                           background: selected.contains(rowIndex)
                               ? theme.colors.accent
                               : alternatingRows && rowIndex.isOdd
-                                  ? theme.colors.muted.withValues(alpha: 0.45)
-                                  : theme.colors.surface,
+                              ? theme.colors.muted.withValues(alpha: 0.45)
+                              : theme.colors.surface,
                           onTap: onRowTap == null
                               ? null
                               : () => onRowTap!(rowIndex),
@@ -295,11 +302,10 @@ class LumenTable extends StatelessWidget {
         value: allSelected
             ? true
             : partiallySelected
-                ? null
-                : false,
+            ? null
+            : false,
         tristate: true,
-        onChanged: (value) =>
-            _setVisibleRowsSelected(value, visibleIndexes),
+        onChanged: (value) => _setVisibleRowsSelected(value, visibleIndexes),
       ),
     );
   }

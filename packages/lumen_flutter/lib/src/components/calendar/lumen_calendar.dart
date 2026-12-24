@@ -15,8 +15,9 @@ class LumenCalendar extends StatefulWidget {
     this.onChanged,
     this.isDateEnabled,
     super.key,
-  }) : assert(firstDayOfWeek >= DateTime.monday &&
-            firstDayOfWeek <= DateTime.sunday,);
+  }) : assert(
+         firstDayOfWeek >= DateTime.monday && firstDayOfWeek <= DateTime.sunday,
+       );
 
   final DateTime? selectedDate;
   final DateTime? initialDate;
@@ -59,7 +60,8 @@ class _LumenCalendarState extends State<LumenCalendar> {
   @override
   void didUpdateWidget(covariant LumenCalendar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final wasControlled = oldWidget.isControlled ||
+    final wasControlled =
+        oldWidget.isControlled ||
         oldWidget.selectedDate != null ||
         oldWidget.onChanged != null;
     if (wasControlled && !_isControlled) {
@@ -113,8 +115,11 @@ class _LumenCalendarState extends State<LumenCalendar> {
     final theme = LumenTheme.of(context);
     final monthStart = DateTime(_visibleMonth.year, _visibleMonth.month);
     final leading = (monthStart.weekday - widget.firstDayOfWeek + 7) % 7;
-    final daysInMonth =
-        DateTime(_visibleMonth.year, _visibleMonth.month + 1, 0).day;
+    final daysInMonth = DateTime(
+      _visibleMonth.year,
+      _visibleMonth.month + 1,
+      0,
+    ).day;
     final cellCount = ((leading + daysInMonth + 6) ~/ 7) * 7;
     final weekdayLabels = [
       for (var i = 0; i < 7; i++)
@@ -196,8 +201,10 @@ class _LumenCalendarState extends State<LumenCalendar> {
                               return Expanded(
                                 child: _CalendarDay(
                                   date: date,
-                                  inVisibleMonth: date.month == _visibleMonth.month,
-                                  selected: _selected != null &&
+                                  inVisibleMonth:
+                                      date.month == _visibleMonth.month,
+                                  selected:
+                                      _selected != null &&
                                       _dateOnly(_selected!) == _dateOnly(date),
                                   today: _today == _dateOnly(date),
                                   enabled: _isEnabled(date),
@@ -222,8 +229,18 @@ class _LumenCalendarState extends State<LumenCalendar> {
 
   String _monthLabel(DateTime date) {
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     return '${months[date.month - 1]} ${date.year}';
   }
@@ -294,16 +311,32 @@ class _CalendarDay extends StatelessWidget {
     final foreground = !enabled
         ? theme.colors.mutedForeground.withValues(alpha: 0.4)
         : selected
-            ? theme.colors.primaryForeground
-            : inVisibleMonth
-                ? theme.colors.foreground
-                : theme.colors.mutedForeground;
+        ? theme.colors.primaryForeground
+        : inVisibleMonth
+        ? theme.colors.foreground
+        : theme.colors.mutedForeground;
     const weekdays = [
-      'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday',
     ];
     const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     final dateLabel =
         '${weekdays[date.weekday - 1]}, ${months[date.month - 1]} ${date.day}, ${date.year}';

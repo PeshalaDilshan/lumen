@@ -41,9 +41,9 @@ class LumenMaterialDefinition {
     this.shadows = const <BoxShadow>[],
     this.clipContent = true,
     this.extensionData,
-  })  : assert(opacity >= 0 && opacity <= 1),
-        assert(blurSigma == null || blurSigma >= 0),
-        assert(elevation >= 0);
+  }) : assert(opacity >= 0 && opacity <= 1),
+       assert(blurSigma == null || blurSigma >= 0),
+       assert(elevation >= 0);
 
   final LumenMaterialType type;
   final Color? color;

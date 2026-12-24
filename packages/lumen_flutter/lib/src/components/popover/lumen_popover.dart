@@ -29,7 +29,9 @@ class _LumenPopoverState extends State<LumenPopover> {
   final OverlayPortalController _portal = OverlayPortalController();
   final LayerLink _link = LayerLink();
   final GlobalKey _targetKey = GlobalKey();
-  final FocusNode _triggerFocus = FocusNode(debugLabel: 'Lumen popover trigger');
+  final FocusNode _triggerFocus = FocusNode(
+    debugLabel: 'Lumen popover trigger',
+  );
   bool _open = false;
   bool _alignRight = false;
   bool _openAbove = false;
@@ -52,7 +54,8 @@ class _LumenPopoverState extends State<LumenPopover> {
     final safeLeft = media.padding.left + 8;
     final safeRight = media.size.width - media.padding.right - 8;
     final safeTop = media.padding.top + 8;
-    final safeBottom = media.size.height -
+    final safeBottom =
+        media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom) -
@@ -62,18 +65,16 @@ class _LumenPopoverState extends State<LumenPopover> {
         .toDouble();
     final nextWidth = widget.width.clamp(1.0, maxWidth).toDouble();
     final nextAlignRight = targetOrigin.dx + nextWidth > safeRight;
-    final spaceBelow = (safeBottom -
-            (targetOrigin.dy + targetSize.height + widget.offset.dy))
-        .clamp(0.0, double.infinity)
-        .toDouble();
-    final spaceAbove =
-        (targetOrigin.dy - safeTop - widget.offset.dy)
+    final spaceBelow =
+        (safeBottom - (targetOrigin.dy + targetSize.height + widget.offset.dy))
             .clamp(0.0, double.infinity)
             .toDouble();
+    final spaceAbove = (targetOrigin.dy - safeTop - widget.offset.dy)
+        .clamp(0.0, double.infinity)
+        .toDouble();
     final nextOpenAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
     final availableHeight = nextOpenAbove ? spaceAbove : spaceBelow;
-    final nextMaxHeight =
-        (availableHeight * 0.7).clamp(1.0, 420.0).toDouble();
+    final nextMaxHeight = (availableHeight * 0.7).clamp(1.0, 420.0).toDouble();
 
     if (_surfaceWidth == nextWidth &&
         _alignRight == nextAlignRight &&
@@ -150,10 +151,7 @@ class _LumenPopoverState extends State<LumenPopover> {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final targetAnchor = Alignment(
-      _alignRight ? 1 : -1,
-      _openAbove ? -1 : 1,
-    );
+    final targetAnchor = Alignment(_alignRight ? 1 : -1, _openAbove ? -1 : 1);
     final followerAnchor = _openAbove
         ? (_alignRight ? Alignment.bottomRight : Alignment.bottomLeft)
         : (_alignRight ? Alignment.topRight : widget.alignment);

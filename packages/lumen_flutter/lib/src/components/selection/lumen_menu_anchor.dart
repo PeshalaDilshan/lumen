@@ -16,7 +16,7 @@ class LumenMenuAnchor extends StatefulWidget {
   });
 
   final Widget Function(BuildContext context, bool isOpen, VoidCallback toggle)
-      builder;
+  builder;
   final Widget Function(BuildContext context, VoidCallback close) menuBuilder;
   final double? width;
   final bool enabled;
@@ -30,9 +30,12 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
   final OverlayPortalController _controller = OverlayPortalController();
   final LayerLink _layerLink = LayerLink();
   final GlobalKey _targetKey = GlobalKey();
-  final FocusNode _triggerFocusNode = FocusNode(debugLabel: 'Lumen menu trigger');
-  final FocusScopeNode _menuFocusScopeNode =
-      FocusScopeNode(debugLabel: 'Lumen menu');
+  final FocusNode _triggerFocusNode = FocusNode(
+    debugLabel: 'Lumen menu trigger',
+  );
+  final FocusScopeNode _menuFocusScopeNode = FocusScopeNode(
+    debugLabel: 'Lumen menu',
+  );
   bool _isOpen = false;
   bool _isTriggerFocused = false;
   bool _alignRight = false;
@@ -75,7 +78,8 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
     final targetOrigin = renderObject.localToGlobal(Offset.zero);
     final targetSize = renderObject.size;
     final safeRight = media.size.width - media.padding.right - 8;
-    final safeBottom = media.size.height -
+    final safeBottom =
+        media.size.height -
         (media.viewInsets.bottom > media.padding.bottom
             ? media.viewInsets.bottom
             : media.padding.bottom);
@@ -86,10 +90,9 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
     final desiredWidth = widget.width ?? targetSize.width;
     final nextWidth = desiredWidth.clamp(1.0, maxWidth).toDouble();
     final nextAlignRight = targetOrigin.dx + nextWidth > safeRight;
-    final spaceBelow =
-        (safeBottom - (targetOrigin.dy + targetSize.height)).clamp(0.0, double.infinity);
-    final spaceAbove =
-        (targetOrigin.dy - safeTop).clamp(0.0, double.infinity);
+    final spaceBelow = (safeBottom - (targetOrigin.dy + targetSize.height))
+        .clamp(0.0, double.infinity);
+    final spaceAbove = (targetOrigin.dy - safeTop).clamp(0.0, double.infinity);
     final nextOpenAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
     final availableHeight = nextOpenAbove ? spaceAbove : spaceBelow;
     final nextMaxHeight = (availableHeight - 8).clamp(1.0, 280.0).toDouble();
@@ -149,8 +152,6 @@ class _LumenMenuAnchorState extends State<LumenMenuAnchor> {
       _menuFocusScopeNode.unfocus();
     }
   }
-
-
 
   @override
   void dispose() {

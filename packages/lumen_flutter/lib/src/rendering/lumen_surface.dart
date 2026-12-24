@@ -11,11 +11,7 @@ import 'rendering_context.dart';
 /// This is the shared integration point for Lumen components. Components
 /// remain in lumen_flutter; optional packages only provide rendering engines.
 class LumenSurface extends StatelessWidget {
-  const LumenSurface({
-    required this.material,
-    required this.child,
-    super.key,
-  });
+  const LumenSurface({required this.material, required this.child, super.key});
 
   final LumenMaterialDefinition material;
   final Widget child;
@@ -30,8 +26,8 @@ class LumenSurface extends StatelessWidget {
       <= 2 => theme?.shadows.level2 ?? const <BoxShadow>[],
       _ => theme?.shadows.level3 ?? const <BoxShadow>[],
     };
-    final resolvedMaterial = material.shadows.isEmpty &&
-            elevationShadows.isNotEmpty
+    final resolvedMaterial =
+        material.shadows.isEmpty && elevationShadows.isNotEmpty
         ? material.copyWith(shadows: elevationShadows)
         : material;
 
@@ -42,14 +38,16 @@ class LumenSurface extends StatelessWidget {
       final isGlass = resolvedMaterial.type == LumenMaterialType.glass;
       final hasTintedFallback =
           isGlass || resolvedMaterial.type == LumenMaterialType.translucent;
-      final fallbackColor = resolvedMaterial.color ??
+      final fallbackColor =
+          resolvedMaterial.color ??
           (hasTintedFallback
               ? theme?.colors.surface ?? const Color(0xFFF7F8FC)
               : null);
       final fallbackOpacity = isGlass && resolvedMaterial.opacity < 0.72
           ? 0.94
           : resolvedMaterial.opacity;
-      final fallbackBorder = resolvedMaterial.border ??
+      final fallbackBorder =
+          resolvedMaterial.border ??
           (isGlass
               ? Border.all(
                   color: theme?.colors.border ?? const Color(0x44909090),
@@ -60,10 +58,7 @@ class LumenSurface extends StatelessWidget {
       final blurSigma = resolvedMaterial.blurSigma;
       if (!isGlass && blurSigma != null && blurSigma > 0) {
         content = BackdropFilter(
-          filter: ImageFilter.blur(
-            sigmaX: blurSigma,
-            sigmaY: blurSigma,
-          ),
+          filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
           child: content,
         );
       }
@@ -96,8 +91,8 @@ class LumenSurface extends StatelessWidget {
       builder: (context, constraints) {
         // Renderers receive a concrete size only when both axes are bounded.
         // Unbounded layouts remain valid and are represented by null.
-        final surfaceSize = constraints.hasBoundedWidth &&
-                constraints.hasBoundedHeight
+        final surfaceSize =
+            constraints.hasBoundedWidth && constraints.hasBoundedHeight
             ? constraints.biggest
             : null;
         final renderingContext = LumenRenderingContext.fromContext(

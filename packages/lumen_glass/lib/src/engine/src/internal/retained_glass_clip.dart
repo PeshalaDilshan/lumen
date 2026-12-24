@@ -134,12 +134,7 @@ class RetainedGlassClip {
           : geometry;
       switch (paintGeometry) {
         case Rect rect:
-          clipContext.clipRectAndPaint(
-            rect,
-            behavior,
-            rect,
-            descend,
-          );
+          clipContext.clipRectAndPaint(rect, behavior, rect, descend);
         case RRect rrect:
           clipContext.clipRRectAndPaint(
             rrect,

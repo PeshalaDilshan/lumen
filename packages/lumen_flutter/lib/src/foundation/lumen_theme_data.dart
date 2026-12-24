@@ -169,11 +169,9 @@ class LumenThemeData {
     const lightForeground = Color(0xFFFFFFFF);
     const darkForeground = Color(0xFF111827);
     final backgroundLuminance = background.computeLuminance();
-    final lightContrast =
-        (1.0 + 0.05) / (backgroundLuminance + 0.05);
+    final lightContrast = (1.0 + 0.05) / (backgroundLuminance + 0.05);
     final darkLuminance = darkForeground.computeLuminance();
-    final darkContrast = (backgroundLuminance + 0.05) /
-        (darkLuminance + 0.05);
+    final darkContrast = (backgroundLuminance + 0.05) / (darkLuminance + 0.05);
     return lightContrast >= darkContrast ? lightForeground : darkForeground;
   }
 

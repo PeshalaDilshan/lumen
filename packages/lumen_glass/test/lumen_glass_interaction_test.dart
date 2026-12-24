@@ -5,14 +5,13 @@ import 'package:lumen_glass/lumen_glass.dart';
 import 'package:lumen_glass/src/engine/liquid_glass_renderer.dart' as engine;
 
 void main() {
-  testWidgets('interactive glass adds touch response by default',
-      (tester) async {
+  testWidgets('interactive glass adds touch response by default', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),
-        home: const LumenGlassInteraction(
-          child: Text('Interactive glass'),
-        ),
+        home: const LumenGlassInteraction(child: Text('Interactive glass')),
       ),
     );
 
@@ -24,9 +23,7 @@ void main() {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark().copyWith(reduceMotion: true),
-        home: const LumenGlassInteraction(
-          child: Text('Reduced motion'),
-        ),
+        home: const LumenGlassInteraction(child: Text('Reduced motion')),
       ),
     );
 
@@ -34,16 +31,15 @@ void main() {
     expect(find.text('Reduced motion'), findsOneWidget);
   });
 
-  testWidgets('platform reduced motion disables touch response',
-      (tester) async {
+  testWidgets('platform reduced motion disables touch response', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),
         home: const MediaQuery(
           data: MediaQueryData(disableAnimations: true),
-          child: LumenGlassInteraction(
-            child: Text('Platform reduced motion'),
-          ),
+          child: LumenGlassInteraction(child: Text('Platform reduced motion')),
         ),
       ),
     );
@@ -51,8 +47,9 @@ void main() {
     expect(find.byType(engine.LiquidStretch), findsNothing);
   });
 
-  testWidgets('disabled interaction does not add pointer tracking',
-      (tester) async {
+  testWidgets('disabled interaction does not add pointer tracking', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       LumenApp(
         theme: LumenThemeData.dark(),

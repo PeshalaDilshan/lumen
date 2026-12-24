@@ -15,9 +15,9 @@ class LumenPagination extends StatelessWidget {
     this.showFirstLast = false,
     this.semanticLabel = 'Pagination',
     super.key,
-  })  : assert(pageCount > 0),
-        assert(page >= 1 && page <= pageCount),
-        assert(maxVisiblePages >= 5);
+  }) : assert(pageCount > 0),
+       assert(page >= 1 && page <= pageCount),
+       assert(maxVisiblePages >= 5);
 
   final int page;
   final int pageCount;
@@ -59,19 +59,23 @@ class LumenPagination extends StatelessWidget {
     final controls = <Widget>[];
 
     if (showFirstLast) {
-      controls.add(_PaginationButton(
-        label: 'First page',
-        text: '«',
-        enabled: page > 1,
-        onPressed: () => onPageChanged(1),
-      ),);
+      controls.add(
+        _PaginationButton(
+          label: 'First page',
+          text: '«',
+          enabled: page > 1,
+          onPressed: () => onPageChanged(1),
+        ),
+      );
     }
-    controls.add(_PaginationButton(
-      label: 'Previous page',
-      text: '‹',
-      enabled: page > 1,
-      onPressed: () => onPageChanged(page - 1),
-    ),);
+    controls.add(
+      _PaginationButton(
+        label: 'Previous page',
+        text: '‹',
+        enabled: page > 1,
+        onPressed: () => onPageChanged(page - 1),
+      ),
+    );
 
     for (final value in _visiblePages()) {
       if (value == null) {
@@ -90,29 +94,35 @@ class LumenPagination extends StatelessWidget {
           ),
         );
       } else {
-        controls.add(_PaginationButton(
-          label: value == page ? 'Page $value, current page' : 'Page $value',
-          text: '$value',
-          enabled: value != page,
-          selected: value == page,
-          onPressed: () => onPageChanged(value),
-        ),);
+        controls.add(
+          _PaginationButton(
+            label: value == page ? 'Page $value, current page' : 'Page $value',
+            text: '$value',
+            enabled: value != page,
+            selected: value == page,
+            onPressed: () => onPageChanged(value),
+          ),
+        );
       }
     }
 
-    controls.add(_PaginationButton(
-      label: 'Next page',
-      text: '›',
-      enabled: page < pageCount,
-      onPressed: () => onPageChanged(page + 1),
-    ),);
-    if (showFirstLast) {
-      controls.add(_PaginationButton(
-        label: 'Last page',
-        text: '»',
+    controls.add(
+      _PaginationButton(
+        label: 'Next page',
+        text: '›',
         enabled: page < pageCount,
-        onPressed: () => onPageChanged(pageCount),
-      ),);
+        onPressed: () => onPageChanged(page + 1),
+      ),
+    );
+    if (showFirstLast) {
+      controls.add(
+        _PaginationButton(
+          label: 'Last page',
+          text: '»',
+          enabled: page < pageCount,
+          onPressed: () => onPageChanged(pageCount),
+        ),
+      );
     }
 
     return Semantics(

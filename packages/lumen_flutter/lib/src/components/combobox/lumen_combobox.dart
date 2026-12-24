@@ -47,9 +47,13 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final selected = _findSelected();
-    final filtered = widget.options.where((option) {
-      return option.label.toLowerCase().contains(_query.trim().toLowerCase());
-    }).toList(growable: false);
+    final filtered = widget.options
+        .where((option) {
+          return option.label.toLowerCase().contains(
+            _query.trim().toLowerCase(),
+          );
+        })
+        .toList(growable: false);
 
     return Opacity(
       opacity: widget.enabled ? 1 : 0.55,
@@ -134,7 +138,9 @@ class _LumenComboboxState<T> extends State<LumenCombobox<T>> {
                               selected: filtered[index].value == widget.value,
                               onTap: filtered[index].enabled
                                   ? () {
-                                      widget.onChanged?.call(filtered[index].value);
+                                      widget.onChanged?.call(
+                                        filtered[index].value,
+                                      );
                                       _searchController.clear();
                                       setState(() => _query = '');
                                       close();

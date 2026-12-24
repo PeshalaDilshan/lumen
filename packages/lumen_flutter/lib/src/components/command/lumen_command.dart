@@ -27,10 +27,7 @@ class LumenCommandItem {
 
 /// A labeled collection of command entries.
 class LumenCommandGroup {
-  const LumenCommandGroup({
-    this.heading,
-    required this.items,
-  });
+  const LumenCommandGroup({this.heading, required this.items});
 
   final String? heading;
   final List<LumenCommandItem> items;
@@ -52,8 +49,8 @@ class LumenCommand extends StatefulWidget {
     this.maxHeight = 420,
     this.semanticLabel = 'Command menu',
     super.key,
-  })  : assert(width > 0),
-        assert(maxHeight > 0);
+  }) : assert(width > 0),
+       assert(maxHeight > 0);
 
   final List<LumenCommandGroup> groups;
   final String placeholder;
@@ -83,16 +80,16 @@ class _LumenCommandState extends State<LumenCommand> {
 
     return widget.groups
         .map((group) {
-          final matches = group.items.where((item) {
-            final searchable = <String>[item.label, ...item.keywords]
-                .join(' ')
-                .toLowerCase();
-            return searchable.contains(query);
-          }).toList(growable: false);
-          return LumenCommandGroup(
-            heading: group.heading,
-            items: matches,
-          );
+          final matches = group.items
+              .where((item) {
+                final searchable = <String>[
+                  item.label,
+                  ...item.keywords,
+                ].join(' ').toLowerCase();
+                return searchable.contains(query);
+              })
+              .toList(growable: false);
+          return LumenCommandGroup(heading: group.heading, items: matches);
         })
         .where((group) => group.items.isNotEmpty)
         .toList(growable: false);
@@ -206,52 +203,53 @@ class _LumenCommandState extends State<LumenCommand> {
           label: widget.semanticLabel,
           child: FocusTraversalGroup(
             child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FocusTraversalOrder(
-                order: const NumericFocusOrder(-1),
-                child: LumenTextField(
-                  controller: _controller,
-                  label: 'Search commands',
-                  showLabel: false,
-                  placeholder: widget.placeholder,
-                  autofocus: widget.autofocus,
-                  onChanged: (value) => setState(() => _query = value),
-                  onSubmitted: (_) {
-                    for (final group in groups) {
-                      for (final item in group.items) {
-                        if (item.enabled) {
-                          _select(item);
-                          return;
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FocusTraversalOrder(
+                  order: const NumericFocusOrder(-1),
+                  child: LumenTextField(
+                    controller: _controller,
+                    label: 'Search commands',
+                    showLabel: false,
+                    placeholder: widget.placeholder,
+                    autofocus: widget.autofocus,
+                    onChanged: (value) => setState(() => _query = value),
+                    onSubmitted: (_) {
+                      for (final group in groups) {
+                        for (final item in group.items) {
+                          if (item.enabled) {
+                            _select(item);
+                            return;
+                          }
                         }
                       }
-                    }
-                  },
+                    },
+                  ),
                 ),
-              ),
-              SizedBox(height: theme.spacing.sm),
-              Flexible(
-                child: groups.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(theme.spacing.lg),
-                          child: widget.empty ??
-                              Text(
-                                'No results found.',
-                                style: theme.typography.body.copyWith(
-                                  color: theme.colors.mutedForeground,
+                SizedBox(height: theme.spacing.sm),
+                Flexible(
+                  child: groups.isEmpty
+                      ? Center(
+                          child: Padding(
+                            padding: EdgeInsets.all(theme.spacing.lg),
+                            child:
+                                widget.empty ??
+                                Text(
+                                  'No results found.',
+                                  style: theme.typography.body.copyWith(
+                                    color: theme.colors.mutedForeground,
+                                  ),
                                 ),
-                              ),
+                          ),
+                        )
+                      : SingleChildScrollView(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: results,
+                          ),
                         ),
-                      )
-                    : SingleChildScrollView(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: results,
-                        ),
-                      ),
-              ),
-            ],
+                ),
+              ],
             ),
           ),
         ),

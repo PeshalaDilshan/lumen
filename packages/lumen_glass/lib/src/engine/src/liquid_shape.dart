@@ -78,10 +78,7 @@ final class LiquidRoundedSuperellipse extends LiquidShape {
   );
 
   @override
-  LiquidRoundedSuperellipse copyWith({
-    BorderSide? side,
-    double? borderRadius,
-  }) {
+  LiquidRoundedSuperellipse copyWith({BorderSide? side, double? borderRadius}) {
     return LiquidRoundedSuperellipse(
       side: side ?? this.side,
       borderRadius: borderRadius ?? this.borderRadius,
@@ -118,16 +115,12 @@ final class LiquidOval extends LiquidShape {
 
   @override
   OutlinedBorder copyWith({BorderSide? side}) {
-    return LiquidOval(
-      side: side ?? this.side,
-    );
+    return LiquidOval(side: side ?? this.side);
   }
 
   @override
   ShapeBorder scale(double t) {
-    return LiquidOval(
-      side: side.scale(t),
-    );
+    return LiquidOval(side: side.scale(t));
   }
 }
 
@@ -160,10 +153,7 @@ final class LiquidRoundedRectangle extends LiquidShape {
   );
 
   @override
-  LiquidRoundedRectangle copyWith({
-    BorderSide? side,
-    double? borderRadius,
-  }) {
+  LiquidRoundedRectangle copyWith({BorderSide? side, double? borderRadius}) {
     return LiquidRoundedRectangle(
       side: side ?? this.side,
       borderRadius: borderRadius ?? this.borderRadius,

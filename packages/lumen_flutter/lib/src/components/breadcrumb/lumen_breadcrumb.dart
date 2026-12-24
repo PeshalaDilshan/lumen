@@ -40,11 +40,10 @@ class LumenBreadcrumb extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: theme.spacing.xs),
             child: ExcludeSemantics(
-              child: separator ??
+              child:
+                  separator ??
                   Text(
-                    Directionality.of(context) == TextDirection.rtl
-                        ? '‹'
-                        : '›',
+                    Directionality.of(context) == TextDirection.rtl ? '‹' : '›',
                     style: theme.typography.label.copyWith(
                       color: theme.colors.mutedForeground,
                     ),
@@ -62,10 +61,7 @@ class LumenBreadcrumb extends StatelessWidget {
       label: semanticLabel,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: children,
-        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: children),
       ),
     );
   }

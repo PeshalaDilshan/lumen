@@ -128,9 +128,7 @@ class _RenderGlassShadow extends RenderProxyBox {
       final extent = math
           .max(
             shadow.spreadRadius +
-                glassShadowBlurSupport(
-                  shadow.blurRadius * visibility,
-                ),
+                glassShadowBlurSupport(shadow.blurRadius * visibility),
             0,
           )
           .toDouble();
@@ -157,9 +155,7 @@ class _RenderGlassShadow extends RenderProxyBox {
                 .shift(shadow.offset)
                 .inflate(
                   shadow.spreadRadius +
-                      glassShadowBlurSupport(
-                        shadow.blurRadius * visibility,
-                      ),
+                      glassShadowBlurSupport(shadow.blurRadius * visibility),
                 ),
           );
         }

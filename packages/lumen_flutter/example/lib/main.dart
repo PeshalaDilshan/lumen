@@ -84,7 +84,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               SizedBox(height: theme.spacing.xl),
                               _Section(
                                 title: 'Actions and feedback',
-                                description: 'Buttons, badges and content surfaces.',
+                                description:
+                                    'Buttons, badges and content surfaces.',
                                 child: Wrap(
                                   spacing: theme.spacing.sm,
                                   runSpacing: theme.spacing.sm,
@@ -133,14 +134,21 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         toasts: [
                                           LumenToast(
                                             title: Text('Changes saved'),
-                                            description: Text('Your settings are up to date.'),
+                                            description: Text(
+                                              'Your settings are up to date.',
+                                            ),
                                             leading: Text('✓'),
                                             liveRegion: false,
                                           ),
                                           LumenToast(
-                                            title: Text('Connection interrupted'),
-                                            description: Text('Some changes may not have synced.'),
-                                            variant: LumenToastVariant.destructive,
+                                            title: Text(
+                                              'Connection interrupted',
+                                            ),
+                                            description: Text(
+                                              'Some changes may not have synced.',
+                                            ),
+                                            variant:
+                                                LumenToastVariant.destructive,
                                             liveRegion: false,
                                           ),
                                         ],
@@ -154,7 +162,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 title: 'Feedback and status',
                                 description: 'Contextual callouts and progress feedback.',
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     const LumenAlert(
                                       title: Text('Profile updated'),
@@ -184,12 +193,14 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 title: 'Form controls',
                                 description: 'Text input, selection and state.',
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     const LumenTextField(
                                       label: 'Display name',
                                       placeholder: 'Enter your name',
-                                      helperText: 'This is visible on your profile.',
+                                      helperText:
+                                          'This is visible on your profile.',
                                     ),
                                     SizedBox(height: theme.spacing.md),
                                     LumenSelect<String>(
@@ -215,9 +226,12 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                     SizedBox(height: theme.spacing.md),
                                     LumenCheckbox(
                                       value: _checked,
-                                      onChanged: (value) =>
-                                          setState(() => _checked = value ?? false),
-                                      label: const Text('Accept the example terms'),
+                                      onChanged: (value) => setState(
+                                        () => _checked = value ?? false,
+                                      ),
+                                      label: const Text(
+                                        'Accept the example terms',
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -250,7 +264,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               SizedBox(height: theme.spacing.lg),
                               _Section(
                                 title: 'Button groups',
-                                description: 'Related actions with responsive wrapping.',
+                                description:
+                                    'Related actions with responsive wrapping.',
                                 child: LumenButtonGroup(
                                   semanticLabel: 'Document actions',
                                   children: [
@@ -291,7 +306,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                     ),
                                     LumenField(
                                       label: Text('Display name'),
-                                      orientation: LumenFieldOrientation.responsive,
+                                      orientation:
+                                          LumenFieldOrientation.responsive,
                                       error: Text(
                                         'Choose a name with at least 3 characters.',
                                       ),
@@ -371,7 +387,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               SizedBox(height: theme.spacing.lg),
                               _Section(
                                 title: 'Calendar',
-                                description: 'Select a date with optional constraints.',
+                                description:
+                                    'Select a date with optional constraints.',
                                 child: Align(
                                   alignment: Alignment.centerLeft,
                                   child: LumenCalendar(
@@ -389,8 +406,14 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 description: 'Structured content with optional row interactions.',
                                 child: LumenTable(
                                   columns: const [
-                                    LumenTableColumn(label: Text('Component'), sortable: true),
-                                    LumenTableColumn(label: Text('Status'), sortable: true),
+                                    LumenTableColumn(
+                                      label: Text('Component'),
+                                      sortable: true,
+                                    ),
+                                    LumenTableColumn(
+                                      label: Text('Status'),
+                                      sortable: true,
+                                    ),
                                     LumenTableColumn(
                                       label: Text('Version'),
                                       numeric: true,
@@ -441,8 +464,9 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                     });
                                   },
                                   selectedRows: _selectedTableRows,
-                                  onSelectionChanged: (value) =>
-                                      setState(() => _selectedTableRows = value),
+                                  onSelectionChanged: (value) => setState(
+                                    () => _selectedTableRows = value,
+                                  ),
                                   page: _tablePage,
                                   rowsPerPage: 3,
                                   onPageChanged: (value) =>
@@ -459,26 +483,45 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   height: 164,
                                   child: LumenResizable(
                                     ratio: _splitRatio,
-                                    onChanged: (value) => setState(() => _splitRatio = value),
+                                    onChanged: (value) =>
+                                        setState(() => _splitRatio = value),
                                     minFirstExtent: 120,
                                     minSecondExtent: 160,
                                     first: DecoratedBox(
                                       decoration: BoxDecoration(
                                         color: colors.muted,
-                                        borderRadius: BorderRadius.circular(theme.radius.md),
+                                        borderRadius: BorderRadius.circular(
+                                          theme.radius.md,
+                                        ),
                                       ),
                                       child: Center(
-                                        child: Text('Sidebar', style: theme.typography.label.copyWith(color: colors.foreground)),
+                                        child: Text(
+                                          'Sidebar',
+                                          style: theme.typography.label
+                                              .copyWith(
+                                                color: colors.foreground,
+                                              ),
+                                        ),
                                       ),
                                     ),
                                     second: DecoratedBox(
                                       decoration: BoxDecoration(
                                         color: colors.surface,
-                                        border: Border.all(color: colors.border),
-                                        borderRadius: BorderRadius.circular(theme.radius.md),
+                                        border: Border.all(
+                                          color: colors.border,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          theme.radius.md,
+                                        ),
                                       ),
                                       child: Center(
-                                        child: Text('Workspace', style: theme.typography.label.copyWith(color: colors.foreground)),
+                                        child: Text(
+                                          'Workspace',
+                                          style: theme.typography.label
+                                              .copyWith(
+                                                color: colors.foreground,
+                                              ),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -492,17 +535,28 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   height: 156,
                                   child: LumenScrollArea(
                                     padding: const EdgeInsets.all(12),
-                                    scrollbarVisibility: LumenScrollbarVisibility.always,
+                                    scrollbarVisibility:
+                                        LumenScrollbarVisibility.always,
                                     showTrack: true,
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        for (var index = 1; index <= 12; index++)
+                                        for (
+                                          var index = 1;
+                                          index <= 12;
+                                          index++
+                                        )
                                           Padding(
-                                            padding: const EdgeInsets.symmetric(vertical: 7),
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 7,
+                                            ),
                                             child: Text(
                                               'Scrollable item $index',
-                                              style: theme.typography.body.copyWith(color: colors.foreground),
+                                              style: theme.typography.body
+                                                  .copyWith(
+                                                    color: colors.foreground,
+                                                  ),
                                             ),
                                           ),
                                       ],
@@ -515,7 +569,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                 title: 'Navigation',
                                 description: 'Hierarchical location and controlled page navigation.',
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     LumenBreadcrumb(
                                       items: [
@@ -563,7 +618,9 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                               onSelected: () {},
                                             ),
                                             LumenMenubarItem(
-                                              label: const Text('Delete project'),
+                                              label: const Text(
+                                                'Delete project',
+                                              ),
                                               destructive: true,
                                               onSelected: () {},
                                             ),
@@ -637,12 +694,16 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                   child: DecoratedBox(
                                     decoration: BoxDecoration(
                                       color: colors.muted,
-                                      borderRadius: BorderRadius.circular(theme.radius.md),
+                                      borderRadius: BorderRadius.circular(
+                                        theme.radius.md,
+                                      ),
                                       border: Border.all(color: colors.border),
                                     ),
                                     child: Padding(
                                       padding: EdgeInsets.all(theme.spacing.lg),
-                                      child: const Text('Right-click or long-press this surface'),
+                                      child: const Text(
+                                        'Right-click or long-press this surface',
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -672,7 +733,10 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                         ),
                                         LumenCommandItem(
                                           label: 'Open settings',
-                                          keywords: ['preferences', 'configuration'],
+                                          keywords: [
+                                            'preferences',
+                                            'configuration',
+                                          ],
                                           onSelected: () {},
                                         ),
                                       ],
@@ -693,7 +757,8 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                               SizedBox(height: theme.spacing.lg),
                               _Section(
                                 title: 'Overlays',
-                                description: 'Modal and anchored interaction patterns.',
+                                description:
+                                    'Modal and anchored interaction patterns.',
                                 child: Wrap(
                                   spacing: theme.spacing.sm,
                                   runSpacing: theme.spacing.sm,
@@ -703,25 +768,35 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       onPressed: () {
                                         LumenDialog.show<void>(
                                           context: context,
-                                          builder: (dialogContext) => LumenDialog(
-                                            title: const Text('Confirm action'),
-                                            description: const Text(
-                                              'This dialog is rendered with the Lumen overlay surface.',
-                                            ),
-                                            actions: [
-                                              LumenButton(
-                                                variant: LumenButtonVariant.ghost,
-                                                onPressed: () =>
-                                                    Navigator.of(dialogContext).pop(),
-                                                child: const Text('Cancel'),
+                                          builder: (dialogContext) =>
+                                              LumenDialog(
+                                                title: const Text(
+                                                  'Confirm action',
+                                                ),
+                                                description: const Text(
+                                                  'This dialog is rendered with the Lumen overlay surface.',
+                                                ),
+                                                actions: [
+                                                  LumenButton(
+                                                    variant: LumenButtonVariant
+                                                        .ghost,
+                                                    onPressed: () =>
+                                                        Navigator.of(
+                                                          dialogContext,
+                                                        ).pop(),
+                                                    child: const Text('Cancel'),
+                                                  ),
+                                                  LumenButton(
+                                                    onPressed: () =>
+                                                        Navigator.of(
+                                                          dialogContext,
+                                                        ).pop(),
+                                                    child: const Text(
+                                                      'Continue',
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                              LumenButton(
-                                                onPressed: () =>
-                                                    Navigator.of(dialogContext).pop(),
-                                                child: const Text('Continue'),
-                                              ),
-                                            ],
-                                          ),
                                         );
                                       },
                                       child: const Text('Open dialog'),
@@ -746,23 +821,28 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                       child: Text('Hover or focus for tooltip'),
                                     ),
                                     LumenHoverCard(
-                                      trigger: const Text('Hover for project preview'),
+                                      trigger: const Text(
+                                        'Hover for project preview',
+                                      ),
                                       content: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
                                           Text(
                                             'Project Atlas',
-                                            style: theme.typography.title.copyWith(
-                                              color: colors.foreground,
-                                            ),
+                                            style: theme.typography.title
+                                                .copyWith(
+                                                  color: colors.foreground,
+                                                ),
                                           ),
                                           SizedBox(height: theme.spacing.xs),
                                           Text(
                                             'A collaborative workspace for product teams.',
-                                            style: theme.typography.body.copyWith(
-                                              color: colors.mutedForeground,
-                                            ),
+                                            style: theme.typography.body
+                                                .copyWith(
+                                                  color: colors.mutedForeground,
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -770,8 +850,12 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                                     LumenPopover(
                                       trigger: const Text('Open popover'),
                                       content: Padding(
-                                        padding: EdgeInsets.all(theme.spacing.sm),
-                                        child: const Text('Anchored content panel'),
+                                        padding: EdgeInsets.all(
+                                          theme.spacing.sm,
+                                        ),
+                                        child: const Text(
+                                          'Anchored content panel',
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -821,9 +905,7 @@ class _GalleryHeader extends StatelessWidget {
       padding: EdgeInsets.all(theme.spacing.md),
       decoration: BoxDecoration(
         color: theme.colors.surface,
-        border: Border(
-          bottom: BorderSide(color: theme.colors.border),
-        ),
+        border: Border(bottom: BorderSide(color: theme.colors.border)),
       ),
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
