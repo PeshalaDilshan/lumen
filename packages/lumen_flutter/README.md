@@ -99,6 +99,9 @@ configuration can be removed with the corresponding `clear...` flags on
 
 - `LumenApp`, `LumenTheme`, `LumenThemeData`
 - `LumenButton` — primary, secondary, outline, ghost and destructive variants
+- `LumenSplitButton<T>` — primary action with related menu actions
+- `LumenStepper`, `LumenStep` — controlled, keyboard-operable workflow steps
+- `LumenLink` — theme-aware link-like action with caller-owned activation and link semantics
 - `LumenIconButton` — icon-only action requiring an explicit semantic label
 - `LumenButtonGroup` — responsive grouping for related actions
 - `LumenCollapsible` — a keyboard-operable standalone disclosure with controlled or local expansion state
@@ -108,6 +111,7 @@ configuration can be removed with the corresponding `clear...` flags on
 - `LumenAvatarGroup` — overlapping avatars with an accessible overflow count
 - `LumenEmpty` — reusable no-results and empty-state composition
 - `LumenResizable` — accessible horizontal or vertical split panes with draggable and keyboard-adjustable dividers
+- `LumenResponsiveContainer`, `LumenAspectRatio` — constraint-driven layout primitives for bounded content and media surfaces
 - `LumenScrollArea` — themed single-child scrolling with configurable scrollbar visibility and interaction
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
@@ -149,6 +153,7 @@ Use Left/Right to move between top-level menus, Down/Enter/Space to open a menu,
 
 `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
+- `LumenAsyncValue<T>`, `LumenAsyncBuilder<T>` — caller-owned async state with composable idle, loading, data, and error UI
 - `LumenProgress` — accessible determinate linear progress
 - `LumenToast`, `LumenToastRegion` — caller-managed notification surfaces and stacking layout
 
@@ -166,6 +171,33 @@ LumenEmpty(
 
 Row(children: const [Text('Open search'), LumenKbd(label: '⌘'), LumenKbd(label: 'K')])
 ```
+
+### Core composition additions
+
+The core package also includes source-owned primitives for common application
+workflows:
+
+- `LumenAutocomplete<T>` filters caller-provided options and reports the
+  selected value without owning application data.
+- `LumenCallout` and `LumenConfirmationAction` cover inline feedback and
+  explicit destructive confirmation using existing semantic tokens and dialog
+  primitives.
+- `LumenDataList<T>` renders explicit loading, ready, empty, and error states
+  from `LumenDataState<List<T>>`; it does not fetch or cache data.
+- `LumenDrawer` with `LumenDrawerController` provides caller-owned side-panel
+  state, modal dismissal, Escape handling, and focus containment.
+- `LumenFileField` is renderer-neutral: applications supply the platform file
+  picker callback and retain ownership of the selected file representation.
+- `LumenFilterBar<T>`, `LumenLegend`, `LumenGrid`, `LumenPanelGroup`, and
+  `LumenTreeView<T>` provide controlled filtering, visualization labels,
+  constraint-aware layout, panel composition, and hierarchical selection.
+- `LumenFocusTrap`, `LumenKeyboardShortcut`, `LumenCommandDialog`, and
+  `LumenSelectionModel<T>` provide reusable interaction contracts without
+  installing global shortcuts, routing, or a state-management framework.
+
+These APIs are intentionally composable and open-code: application state,
+navigation, persistence, data fetching, and platform integrations remain
+outside the components.
 
 ### Metrics and content
 
@@ -500,7 +532,13 @@ LumenProgress(
 ### Form and selection
 
 - `LumenField`, `LumenFieldGroup` — composable field layout with vertical, horizontal and responsive orientations
+- `LumenValidationResult` — immutable valid/invalid state with an optional application-owned error code
 - `LumenTextField`, `LumenTextArea`, `LumenPasswordField`
+- `LumenNumberField` — parsed numeric input with optional decimal and range constraints
+- `LumenDateField` — ISO `yyyy-MM-dd` input with parsed dates and optional range constraints
+- `LumenCurrencyField`, `LumenTimeField`, `LumenDateTimeField` — parsed formatted-value inputs with caller-owned formatting policy
+- `LumenPhoneField` — locale-neutral phone input with normalized callback values
+- `LumenForm`, `LumenFormController` — application-owned form boundary and field-result store
 - `LumenOtpField` — digit-only one-time codes with configurable length
 - `LumenSearchField` — controlled search query with an accessible clear action
 - `LumenInputGroup`, `LumenInputGroupAddon` — shared input surface with leading, trailing, header and footer slots
@@ -631,6 +669,11 @@ LumenFieldGroup(
 ```
 
 `LumenFieldOrientation.vertical` is the default. Use `horizontal` for a fixed side-by-side layout, or `responsive` to switch to horizontal when the available width reaches the theme's compact breakpoint (600 logical pixels by default). For controls such as `LumenTextField` that render their own label, keep the label for semantics and set `showLabel: false` to avoid displaying it twice. Set `isDisabled` for the label treatment and disable the child control through its own API.
+
+Use `LumenValidationResult.invalid('Message', code: 'optional-code')` for
+structured validation on `LumenField`, `LumenTextField`, and `LumenTextArea`.
+An explicit `error` or `errorText` remains higher priority when both are
+provided; a valid result renders no error message.
 
 ### Overlays
 

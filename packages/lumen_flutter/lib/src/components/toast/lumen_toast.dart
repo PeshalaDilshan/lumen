@@ -137,6 +137,13 @@ class LumenToastRegion extends StatelessWidget {
     if (toasts.isEmpty) return const SizedBox.shrink();
 
     final theme = LumenTheme.of(context);
+    final media = MediaQuery.of(context);
+    final availableHeight = (media.size.height -
+            media.padding.vertical -
+            media.viewInsets.bottom -
+            theme.spacing.xl * 2)
+        .clamp(0.0, double.infinity)
+        .toDouble();
     return Align(
       alignment: alignment,
       child: SafeArea(
@@ -145,18 +152,21 @@ class LumenToastRegion extends StatelessWidget {
             maxWidth: (MediaQuery.sizeOf(context).width - 32)
                 .clamp(0.0, maxWidth)
                 .toDouble(),
+            maxHeight: availableHeight,
           ),
           child: Padding(
             padding: EdgeInsets.all(theme.spacing.lg),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (var index = 0; index < toasts.length; index++) ...[
-                  if (index > 0) SizedBox(height: spacing),
-                  toasts[index],
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var index = 0; index < toasts.length; index++) ...[
+                    if (index > 0) SizedBox(height: spacing),
+                    toasts[index],
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

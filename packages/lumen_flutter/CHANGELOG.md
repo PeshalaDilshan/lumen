@@ -1,5 +1,33 @@
 ## Unreleased
 
+- Add the final core expansion batch: `LumenAutocomplete`, `LumenCallout`,
+  `LumenConfirmationAction`, `LumenDataList`, `LumenDrawer`, `LumenFileField`,
+  `LumenFilterBar`, `LumenFocusTrap`, `LumenGrid`, `LumenKeyboardShortcut`,
+  `LumenLegend`, `LumenPanelGroup`, `LumenTreeView`, and `LumenCommandDialog`.
+- Add `LumenSelectionModel` as a small caller-owned selection utility and
+  verify the public barrel at 200 unique `Lumen*` declarations.
+- Add `LumenLoadingButton`, `LumenStatusIndicator`, and locale-neutral
+  `LumenCurrencyField`, `LumenTimeField`, and `LumenDateTimeField` primitives.
+- Add `LumenFormController`, `LumenForm`, `LumenPhoneField`, and explicit
+  `LumenDataState<T>` contracts for application-owned form and data workflows.
+- Add `LumenNumberField` with caller-owned text controllers, parsed numeric
+  callbacks, optional decimal input, and non-mutating range validation.
+- Add `LumenDateField` with an explicit ISO date contract, parsed callbacks, and
+  non-mutating date range validation.
+- Add `LumenLink` as a composable link-like action that leaves navigation
+  ownership with the application.
+- Add `LumenAsyncValue<T>` and `LumenAsyncBuilder<T>` for explicit,
+  caller-owned async state rendering.
+- Add `LumenResponsiveContainer` and `LumenAspectRatio` for reusable,
+  constraint-driven layout composition.
+- Add `LumenSplitButton<T>` by composing the core button and dropdown action
+  primitives with separate primary and menu callbacks.
+- Add controlled `LumenStepper` and composable `LumenStep` workflow navigation
+  with keyboard movement and explicit application-owned state.
+
+- Add immutable `LumenValidationResult` support to `LumenField`,
+  `LumenTextField`, and `LumenTextArea` with explicit error precedence.
+
 - Add a composable `LumenAlertDialog` with outside-tap protection and standard cancel/action buttons.
 - Add `LumenCollapsible` for standalone controlled or locally managed disclosure content.
 - Add composable card header, title, description, content, and responsive footer widgets.

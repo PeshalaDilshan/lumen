@@ -28,6 +28,7 @@ class LumenDropdownMenu<T> extends StatelessWidget {
     required this.onSelected,
     required this.child,
     this.width = 220,
+    this.semanticLabel,
     super.key,
   });
 
@@ -35,6 +36,7 @@ class LumenDropdownMenu<T> extends StatelessWidget {
   final ValueChanged<T>? onSelected;
   final Widget child;
   final double width;
+  final String? semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +44,7 @@ class LumenDropdownMenu<T> extends StatelessWidget {
     return LumenMenuAnchor(
       width: width,
       enabled: onSelected != null,
+      semanticLabel: semanticLabel,
       builder: (context, isOpen, toggle) => GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: toggle,

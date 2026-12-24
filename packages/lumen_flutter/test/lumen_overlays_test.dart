@@ -89,6 +89,28 @@ void main() {
     expect(find.text('Sheet content'), findsOneWidget);
   });
 
+  testWidgets('toast region constrains and scrolls a long notification stack', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      themed(
+        LumenToastRegion(
+          toasts: [
+            for (var index = 0; index < 6; index++)
+              LumenToast(
+                title: Text('Notification $index'),
+                description: const Text('Additional notification details.'),
+              ),
+          ],
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Notification 0'), findsOneWidget);
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+  });
+
   testWidgets('dialog moves above the software keyboard', (tester) async {
     addTearDown(tester.view.resetViewInsets);
     await tester.pumpWidget(

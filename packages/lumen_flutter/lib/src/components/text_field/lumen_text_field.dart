@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_overlay_surface.dart';
 import '../../foundation/lumen_theme.dart';
+import '../../foundation/lumen_validation.dart';
 import '../button/lumen_button.dart';
 import '../label/lumen_label.dart';
 
@@ -17,6 +18,7 @@ class LumenTextField extends StatefulWidget {
     this.placeholder,
     this.helperText,
     this.errorText,
+    this.validation,
     this.onChanged,
     this.onSubmitted,
     this.keyboardType,
@@ -45,6 +47,12 @@ class LumenTextField extends StatefulWidget {
   final String? placeholder;
   final String? helperText;
   final String? errorText;
+
+  /// Optional structured validation state.
+  ///
+  /// When [errorText] is supplied, it takes precedence over the validation
+  /// message. Valid results render no error message.
+  final LumenValidationResult? validation;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
@@ -126,7 +134,12 @@ class _LumenTextFieldState extends State<LumenTextField> {
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
     final colors = theme.colors;
-    final invalid = widget.errorText != null;
+    final validationMessage =
+        widget.validation != null && !widget.validation!.isValid
+            ? widget.validation!.message
+            : null;
+    final effectiveErrorText = widget.errorText ?? validationMessage;
+    final invalid = effectiveErrorText != null;
     final borderColor = !widget.enabled
         ? colors.border
         : invalid
@@ -134,7 +147,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
             : _focused
                 ? colors.focus
                 : colors.input;
-    final semanticHint = widget.errorText ?? widget.helperText;
+    final semanticHint = effectiveErrorText ?? widget.helperText;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -264,6 +277,7 @@ class LumenTextArea extends StatelessWidget {
     this.placeholder,
     this.helperText,
     this.errorText,
+    this.validation,
     this.onChanged,
     this.minLines = 3,
     this.maxLines = 6,
@@ -283,6 +297,7 @@ class LumenTextArea extends StatelessWidget {
   final String? placeholder;
   final String? helperText;
   final String? errorText;
+  final LumenValidationResult? validation;
   final ValueChanged<String>? onChanged;
   final int minLines;
   final int maxLines;
@@ -300,6 +315,7 @@ class LumenTextArea extends StatelessWidget {
       placeholder: placeholder,
       helperText: helperText,
       errorText: errorText,
+      validation: validation,
       onChanged: onChanged,
       minLines: minLines,
       maxLines: maxLines,

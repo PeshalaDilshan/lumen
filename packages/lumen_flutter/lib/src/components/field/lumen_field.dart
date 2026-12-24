@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../foundation/lumen_theme.dart';
 import '../../foundation/lumen_theme_data.dart';
+import '../../foundation/lumen_validation.dart';
 import '../label/lumen_label.dart';
 
 /// Layout strategy for [LumenField].
@@ -29,6 +30,7 @@ class LumenField extends StatelessWidget {
     required this.child,
     this.description,
     this.error,
+    this.validation,
     this.orientation = LumenFieldOrientation.vertical,
     this.isRequired = false,
     this.isDisabled = false,
@@ -48,6 +50,12 @@ class LumenField extends StatelessWidget {
   /// Optional validation content announced as a live region.
   final Widget? error;
 
+  /// Optional structured validation state.
+  ///
+  /// When [error] is also supplied, the explicit widget takes precedence.
+  /// Valid results render no error content.
+  final LumenValidationResult? validation;
+
   /// Controls whether the label is above or beside the control.
   final LumenFieldOrientation orientation;
 
@@ -64,6 +72,10 @@ class LumenField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
+    final validationError = validation != null && !validation!.isValid
+        ? Text(validation!.message!)
+        : null;
+    final effectiveError = error ?? validationError;
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -82,9 +94,9 @@ class LumenField extends StatelessWidget {
               _buildLabel(theme),
               SizedBox(height: theme.spacing.xs),
               child,
-              if (error != null) ...[
+              if (effectiveError != null) ...[
                 SizedBox(height: theme.spacing.xs),
-                _buildError(theme),
+                _buildError(theme, effectiveError),
               ],
             ],
           );
@@ -105,9 +117,9 @@ class LumenField extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   child,
-                  if (error != null) ...[
+                  if (effectiveError != null) ...[
                     SizedBox(height: theme.spacing.xs),
-                    _buildError(theme),
+                    _buildError(theme, effectiveError),
                   ],
                 ],
               ),
@@ -142,7 +154,7 @@ class LumenField extends StatelessWidget {
     );
   }
 
-  Widget _buildError(LumenThemeData theme) {
+  Widget _buildError(LumenThemeData theme, Widget error) {
     return Semantics(
       liveRegion: true,
       child: DefaultTextStyle(
@@ -150,7 +162,7 @@ class LumenField extends StatelessWidget {
           color: theme.colors.destructive,
           fontWeight: FontWeight.w400,
         ),
-        child: error!,
+        child: error,
       ),
     );
   }

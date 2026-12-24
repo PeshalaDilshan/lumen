@@ -43,6 +43,61 @@ void main() {
     expect(pressed, isTrue);
   });
 
+  testWidgets('link invokes its callback and exposes link semantics', (
+    tester,
+  ) async {
+    var activated = false;
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(),
+        child: const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: LumenLink(
+              onPressed: null,
+              semanticLabel: 'Open documentation',
+              child: Text('Documentation'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Documentation'));
+    expect(activated, isFalse);
+
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: LumenLink(
+              onPressed: () => activated = true,
+              semanticLabel: 'Open documentation',
+              child: const Text('Documentation'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Documentation'));
+    expect(activated, isTrue);
+
+    final semanticsHandle = tester.ensureSemantics();
+    expect(
+      tester.getSemantics(find.byType(LumenLink)),
+      matchesSemantics(
+        isLink: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        hasTapAction: true,
+        label: 'Open documentation',
+      ),
+    );
+    semanticsHandle.dispose();
+  });
+
   testWidgets('disabled buttons omit focus and gesture handlers',
       (tester) async {
     await tester.pumpWidget(
@@ -90,5 +145,57 @@ void main() {
       ),
     );
     semantics.dispose();
+  });
+
+  testWidgets('loading button disables activation and exposes its label',
+      (tester) async {
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(),
+        child: const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: LumenLoadingButton(
+              onPressed: null,
+              isLoading: true,
+              child: Text('Save'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Save'), findsOneWidget);
+    expect(
+      tester.getSemantics(find.byType(LumenLoadingButton)),
+      matchesSemantics(
+        isButton: true,
+        hasEnabledState: true,
+        isEnabled: false,
+      ),
+    );
+  });
+
+  testWidgets('status indicator includes its label in semantics',
+      (tester) async {
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(),
+        child: const Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: LumenStatusIndicator(
+              label: 'Synced',
+              variant: LumenStatusIndicatorVariant.positive,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getSemantics(find.byType(LumenStatusIndicator)),
+      matchesSemantics(label: 'Synced'),
+    );
   });
 }
