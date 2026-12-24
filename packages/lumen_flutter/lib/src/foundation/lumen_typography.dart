@@ -16,6 +16,12 @@ class LumenTypography {
   final TextStyle body;
   final TextStyle label;
 
+  /// A compact secondary text style derived from [label].
+  ///
+  /// This keeps compact supporting text consistent for custom typography
+  /// while avoiding a second disconnected type scale.
+  TextStyle get caption => label.copyWith(fontSize: 12, height: 1.3);
+
   factory LumenTypography.defaults({required Color color}) {
     return LumenTypography(
       display: TextStyle(

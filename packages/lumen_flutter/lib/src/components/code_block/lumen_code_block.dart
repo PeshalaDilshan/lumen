@@ -99,11 +99,14 @@ class _LumenCodeBlockContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = LumenTheme.of(context);
-    final text = SelectableText(
-      code,
-      style: theme.typography.body.copyWith(
-        color: theme.colors.foreground,
-        fontFamily: 'monospace',
+    final text = SelectableRegion(
+      selectionControls: emptyTextSelectionControls,
+      child: Text(
+        code,
+        style: theme.typography.body.copyWith(
+          color: theme.colors.foreground,
+          fontFamily: 'monospace',
+        ),
       ),
     );
     if (wrap) return text;

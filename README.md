@@ -7,7 +7,7 @@ The repository contains two packages:
 - **[lumen_flutter](packages/lumen_flutter/)** — the framework-independent core design system: theme, semantic tokens, components, accessibility behavior, and renderer-neutral surface contracts.
 - **[lumen_glass](packages/lumen_glass/)** — an optional Apple Liquid Glass-inspired rendering extension. It depends on core; core never depends on glass.
 
-> **Project status:** Active pre-1.0 development. Public APIs may change before 1.0, and neither package has been published to pub.dev. Native-device visual, accessibility, and performance qualification remains outstanding.
+> **Project status:** Active pre-1.0 development is currently focused on stabilizing the `lumen_flutter` core package. `lumen_glass` is temporarily paused while core APIs, components, accessibility behavior, tests, and documentation are brought to a stable baseline. Public APIs may change before 1.0, and neither package has been published to pub.dev. Native-device visual, accessibility, and performance qualification remains outstanding.
 
 ## Start here
 
@@ -27,7 +27,7 @@ The repository contains two packages:
 - **Overlays:** Dialog, Sheet, Popover, Tooltip, and HoverCard.
 - **Advanced:** Tabs, Accordion, Calendar, Table, Resizable, and ScrollArea.
 
-The interactive core gallery lives in [packages/lumen_flutter/example](packages/lumen_flutter/example). The glass showcase lives in [packages/lumen_glass/example](packages/lumen_glass/example).
+The interactive core gallery lives in [packages/lumen_flutter/example](packages/lumen_flutter/example). The glass showcase remains available for reference, but Glass feature development is temporarily paused.
 
 ## Engineering principles
 
@@ -39,9 +39,19 @@ The interactive core gallery lives in [packages/lumen_flutter/example](packages/
 - Keep implementation details private; public APIs use Lumen-owned types.
 - Prefer a small, coherent, maintainable component system over component count or speculative abstractions.
 
-## Development
+## Development focus
 
-The repository is standardized on Flutter 3.47.1 (stable). Both packages and their examples require Flutter 3.47.1 or newer; Lumen Glass uses Flutter GPU APIs.
+Current development work is limited to `lumen_flutter`. Priorities are core
+correctness, component completeness, API consistency, accessibility, responsive
+behavior, test coverage, and documentation. Do not add new Glass features or
+expand the Glass API until the core package reaches a stable baseline.
+
+## Validation
+
+The repository is standardized on Flutter 3.47.1 (stable). Both packages and
+their examples require Flutter 3.47.1 or newer. Core validation remains active;
+Glass validation should be preserved when relevant but is not the current
+feature-development target.
 
 From either package directory:
 

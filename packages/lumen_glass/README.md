@@ -5,6 +5,12 @@ for the Lumen Flutter design system. It adds Regular and Clear glass profiles,
 GPU-backed geometric refraction where supported, adaptive appearance,
 composition helpers, and a non-GPU fallback.
 
+> **Development status:** Glass feature development is temporarily paused while
+> the `lumen_flutter` core package is stabilized. Existing Glass code, tests,
+> documentation, dependency direction, and fallback behavior remain part of
+> the repository and should be kept coherent, but new Glass APIs and rendering
+> features are not currently in scope.
+
 Lumen is an independent project and is not affiliated with or endorsed by
 Apple. The rendering implementation is vendored and isolated behind a private
 adapter. Application code configures glass through Lumen-owned public APIs.

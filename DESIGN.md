@@ -192,13 +192,15 @@ Lumen's core package owns renderer-neutral material and surface contracts. Optio
 
 ## 11. Development and release strategy
 
-Development proceeds in deliberate stages:
+Development proceeds in deliberate stages. The current active stage is core
+package stabilization; `lumen_glass` development is temporarily paused until
+that baseline is achieved.
 
-1. **Foundation and component quality:** maintain theme/token consistency, interaction behavior, accessibility, and responsive layouts.
-2. **Package readiness:** keep metadata, exports, SDK constraints, archive contents, examples, and documentation aligned.
-3. **Public API stabilization:** review migration-sensitive decisions and avoid speculative abstractions before 1.0.
-4. **Platform qualification:** combine CI builds with native-device visual, accessibility, and performance checks.
-5. **Tooling exploration:** consider optional developer tooling only after component APIs and source organization are stable.
+1. **Core foundation and component quality:** maintain theme/token consistency, interaction behavior, accessibility, and responsive layouts in `lumen_flutter`.
+2. **Core package readiness:** keep core metadata, exports, SDK constraints, archive contents, examples, tests, and documentation aligned.
+3. **Core public API stabilization:** review migration-sensitive decisions and avoid speculative abstractions before 1.0.
+4. **Optional extension continuation:** resume new `lumen_glass` feature work only after the core package reaches a stable baseline; preserve its existing dependency boundary and fallback behavior in the meantime.
+5. **Platform qualification and tooling:** perform broader native qualification and consider optional developer tooling after core APIs and source organization are stable.
 
 The CLI, additional runtime dependencies, and pub.dev publication are not prerequisites for the current component work.
 
