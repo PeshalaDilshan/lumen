@@ -98,6 +98,137 @@ class LumenCard extends StatelessWidget {
 
 enum LumenCardElevation { none, low, medium }
 
+/// Lays out a card's primary content alongside an optional trailing action.
+class LumenCardHeader extends StatelessWidget {
+  const LumenCardHeader({
+    required this.child,
+    this.action,
+    this.padding,
+    super.key,
+  });
+
+  final Widget child;
+  final Widget? action;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    return Padding(
+      padding: padding ?? EdgeInsets.all(theme.spacing.lg),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: child),
+          if (action != null) ...[
+            SizedBox(width: theme.spacing.md),
+            Align(
+              alignment: AlignmentDirectional.topEnd,
+              child: action!,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Applies the shared title typography and foreground color for card headings.
+class LumenCardTitle extends StatelessWidget {
+  const LumenCardTitle({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    return DefaultTextStyle(
+      style: theme.typography.title.copyWith(
+        color: theme.colors.foreground,
+        fontWeight: FontWeight.w600,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Applies the muted text style for card descriptions.
+class LumenCardDescription extends StatelessWidget {
+  const LumenCardDescription({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    return DefaultTextStyle(
+      style: theme.typography.body.copyWith(color: theme.colors.mutedForeground),
+      child: child,
+    );
+  }
+}
+
+/// Adds the standard horizontal inset to a card's main content.
+class LumenCardContent extends StatelessWidget {
+  const LumenCardContent({
+    required this.child,
+    this.padding,
+    super.key,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    return Padding(
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: theme.spacing.lg),
+      child: DefaultTextStyle(
+        style: theme.typography.body.copyWith(color: theme.colors.foreground),
+        child: child,
+      ),
+    );
+  }
+}
+
+/// Places card actions in a responsive footer row.
+class LumenCardFooter extends StatelessWidget {
+  const LumenCardFooter({
+    required this.actions,
+    this.padding,
+    super.key,
+  });
+
+  final List<Widget> actions;
+  final EdgeInsetsGeometry? padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = LumenTheme.of(context);
+    return Container(
+      padding:
+          padding ??
+          EdgeInsets.fromLTRB(
+            theme.spacing.lg,
+            theme.spacing.md,
+            theme.spacing.lg,
+            theme.spacing.lg,
+          ),
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: theme.colors.border)),
+      ),
+      child: Wrap(
+        alignment: WrapAlignment.end,
+        spacing: theme.spacing.sm,
+        runSpacing: theme.spacing.sm,
+        children: actions,
+      ),
+    );
+  }
+}
+
 class _InteractiveLumenCard extends StatefulWidget {
   const _InteractiveLumenCard({required this.card});
 

@@ -1,5 +1,19 @@
 ## Unreleased
 
+- Add a composable `LumenAlertDialog` with outside-tap protection and standard cancel/action buttons.
+- Add `LumenCollapsible` for standalone controlled or locally managed disclosure content.
+- Add composable card header, title, description, content, and responsive footer widgets.
+- Add the `LumenItem` family for accessible, responsive list-row composition.
+- Add a composable `LumenSidebar` navigation layout with pinned regions and controlled menu selection.
+- Add accessible `LumenIconButton` and overlapping `LumenAvatarGroup` primitives.
+- Add composable dialog header, title, description, and responsive footer widgets.
+- Add an accessible `LumenCarousel` with SDK-native paging, page semantics, indicators, and explicit controller ownership.
+- Add `LumenPasswordField` with an accessible password visibility toggle.
+- Add `LumenOtpField` for accessible, length-limited numeric verification codes.
+- Add a controlled `LumenDatePicker` that composes the existing calendar and dialog.
+- Add a controlled `LumenSearchField` with a caller-owned query value and clear action.
+- Add circular progress, responsive metric cards, chronological timelines, selectable code blocks, and accessible color swatches.
+
 - Keep modal dialogs and sheets visible above the software keyboard with motion-token-aware inset animation.
 
 - Make `LumenTextField` focus across its padded hit area and provide Flutter-native selection handles and an accessible context menu without Material or Cupertino imports.

@@ -23,6 +23,59 @@ void main() {
     expect(find.text('This cannot be undone.'), findsOneWidget);
   });
 
+  testWidgets(
+    'alert dialog blocks outside taps and returns its cancel response',
+    (tester) async {
+      bool? response;
+      await tester.pumpWidget(
+        LumenApp(
+          theme: LumenThemeData.light(),
+          home: Builder(
+            builder: (context) => Center(
+              child: LumenButton(
+                onPressed: () {
+                  LumenAlertDialog.show<bool>(
+                    context: context,
+                    builder: (dialogContext) => LumenAlertDialog(
+                      title: const Text('Delete project?'),
+                      description: const Text('This cannot be undone.'),
+                      actions: [
+                        LumenAlertDialogCancel(
+                          onPressed: () =>
+                              Navigator.of(dialogContext).pop(false),
+                          child: const Text('Cancel'),
+                        ),
+                        LumenAlertDialogAction(
+                          onPressed: () =>
+                              Navigator.of(dialogContext).pop(true),
+                          variant: LumenButtonVariant.destructive,
+                          child: const Text('Delete'),
+                        ),
+                      ],
+                    ),
+                  ).then((value) => response = value);
+                },
+                child: const Text('Open alert'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open alert'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Delete project?'), findsOneWidget);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete project?'), findsOneWidget);
+
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(response, isFalse);
+      expect(find.text('Delete project?'), findsNothing);
+    },
+  );
+
   testWidgets('sheet renders its content and drag handle', (tester) async {
     await tester.pumpWidget(
       themed(

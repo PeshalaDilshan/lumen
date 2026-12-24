@@ -21,6 +21,7 @@ class LumenTextField extends StatefulWidget {
     this.onSubmitted,
     this.keyboardType,
     this.textInputAction,
+    this.inputFormatters,
     this.obscureText = false,
     this.enabled = true,
     this.readOnly = false,
@@ -48,6 +49,7 @@ class LumenTextField extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
+  final List<TextInputFormatter>? inputFormatters;
   final bool obscureText;
   final bool enabled;
   final bool readOnly;
@@ -196,6 +198,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
                           selectionColor: colors.focus.withValues(alpha: 0.25),
                           keyboardType: widget.keyboardType,
                           textInputAction: widget.textInputAction,
+                          inputFormatters: widget.inputFormatters,
                           obscureText: widget.obscureText,
                           readOnly: widget.readOnly || !widget.enabled,
                           autofocus: widget.autofocus,

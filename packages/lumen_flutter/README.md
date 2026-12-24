@@ -95,9 +95,13 @@ configuration can be removed with the corresponding `clear...` flags on
 
 - `LumenApp`, `LumenTheme`, `LumenThemeData`
 - `LumenButton` — primary, secondary, outline, ghost and destructive variants
+- `LumenIconButton` — icon-only action requiring an explicit semantic label
 - `LumenButtonGroup` — responsive grouping for related actions
+- `LumenCollapsible` — a keyboard-operable standalone disclosure with controlled or local expansion state
+- `LumenItem` and composable media/content/action slots for responsive list rows
 - `LumenLabel`, `LumenBadge`, `LumenCard`, `LumenSeparator`
 - `LumenAvatar`, `LumenSkeleton`, `LumenSpinner`
+- `LumenAvatarGroup` — overlapping avatars with an accessible overflow count
 - `LumenEmpty` — reusable no-results and empty-state composition
 - `LumenResizable` — accessible horizontal or vertical split panes with draggable and keyboard-adjustable dividers
 - `LumenScrollArea` — themed single-child scrolling with configurable scrollbar visibility and interaction
@@ -141,7 +145,7 @@ Use Left/Right to move between top-level menus, Down/Enter/Space to open a menu,
 
 `LumenPagination` — controlled page navigation with compact page windows
 - `LumenAlert` — standard and destructive contextual callouts
-- `LumenProgress` — accessible determinate and indeterminate linear progress
+- `LumenProgress` — accessible determinate linear progress
 - `LumenToast`, `LumenToastRegion` — caller-managed notification surfaces and stacking layout
 
 ### Shared utility components
@@ -158,6 +162,71 @@ LumenEmpty(
 
 Row(children: const [Text('Open search'), LumenKbd(label: '⌘'), LumenKbd(label: 'K')])
 ```
+
+### Metrics and content
+
+- `LumenProgressRing` — determinate circular progress with an accessible label and percentage
+- `LumenStat`, `LumenStatGroup`, `LumenStatChange` — theme-token metric cards and explicit trend semantics
+- `LumenTimeline`, `LumenTimelineItem` — chronological content with optional timestamps and indicators
+- `LumenCodeBlock`, `LumenCodeBlockHeader` — selectable code with optional language and action slots
+- `LumenColorSwatchGroup<T>` — controlled color choice with named options, semantics, and arrow-key navigation
+
+```dart
+LumenStatGroup(
+  children: [
+    LumenStat(
+      label: const Text('Active users'),
+      value: const Text('1,284'),
+      change: const LumenStatChange(
+        direction: LumenStatChangeDirection.increase,
+        semanticLabel: 'Increased by 8 percent',
+        child: Text('8%'),
+      ),
+      description: const Text('compared with last month'),
+    ),
+  ],
+)
+
+LumenTimeline(
+  children: const [
+    LumenTimelineItem(
+      title: Text('Project created'),
+      timestamp: Text('Today'),
+      description: Text('Workspace setup started.'),
+    ),
+    LumenTimelineItem(
+      title: Text('First release'),
+      timestamp: Text('Yesterday'),
+      isLast: true,
+    ),
+  ],
+)
+
+const LumenCodeBlock(
+  language: 'dart',
+  code: 'final greeting = "Hello, Lumen";',
+)
+
+LumenColorSwatchGroup<String>(
+  semanticLabel: 'Accent color',
+  options: const [
+    LumenColorSwatchOption(
+      value: 'blue',
+      color: Color(0xFF2563EB),
+      label: 'Blue',
+    ),
+    LumenColorSwatchOption(
+      value: 'green',
+      color: Color(0xFF15803D),
+      label: 'Green',
+    ),
+  ],
+  value: selectedColor,
+  onChanged: (value) => setState(() => selectedColor = value),
+)
+```
+
+`LumenColorSwatchGroup` keeps selection controlled by its parent; arrow keys move between enabled options. `LumenCodeBlock` uses Flutter's selectable-text interaction, and callers own any action widgets supplied in its header.
 
 ### Command palette
 
@@ -236,9 +305,157 @@ LumenContextMenu(
 )
 ```
 
+`LumenCollapsible` is intended for a single disclosure outside a grouped `LumenAccordion`. Set `expanded` to control it from the parent; omit it to use `initiallyExpanded` and local state. In controlled mode, `onChanged` reports a requested value and the parent must update `expanded`. It adapts the standalone disclosure pattern from [shadcn/ui](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/collapsible.tsx) to Lumen focus, spacing, and motion tokens.
+
+`LumenItemGroup` composes responsive `LumenItem` rows from media, content, title, description, and action slots. An item can be activated as a whole; when its actions need independent focus, keep the item itself non-interactive. The composition follows [shadcn/ui's Item family](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/item.tsx) with Lumen-owned surfaces, semantics, and spacing.
+
+```dart
+LumenItemGroup(
+  children: [
+    LumenItem(
+      onPressed: openAccount,
+      child: Row(
+        children: [
+          const LumenItemMedia(child: Text('A')),
+          const Expanded(
+            child: LumenItemContent(
+              children: [
+                LumenItemTitle(child: Text('Account')),
+                LumenItemDescription(
+                  child: Text('Manage profile settings.'),
+                ),
+              ],
+            ),
+          ),
+          const LumenItemActions(
+            children: [LumenBadge(child: Text('Active'))],
+          ),
+        ],
+      ),
+    ),
+    const LumenItemSeparator(indent: 52),
+  ],
+)
+```
+
+`LumenAvatarGroup` constrains each avatar to a consistent size, overlaps the visible members, and replaces excess members with a labeled count.
+
+```dart
+LumenAvatarGroup(
+  avatars: const [
+    LumenAvatar(child: Text('AL')),
+    LumenAvatar(child: Text('BK')),
+    LumenAvatar(child: Text('CM')),
+    LumenAvatar(child: Text('DN')),
+    LumenAvatar(child: Text('ET')),
+  ],
+  maxVisible: 3,
+  semanticLabel: 'Project contributors',
+)
+```
+
+`LumenCard` can be composed from `LumenCardHeader`, `LumenCardTitle`, `LumenCardDescription`, `LumenCardContent`, and `LumenCardFooter`. Set the outer card's `padding` to zero when using the inset slots. The footer wraps actions when space is constrained. This follows the composable [shadcn/ui card pattern](https://ui.shadcn.com/docs/components/card) while retaining Lumen theme tokens.
+
+```dart
+LumenCard(
+  padding: EdgeInsets.zero,
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      LumenCardHeader(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            LumenCardTitle(child: Text('Project settings')),
+            LumenCardDescription(
+              child: Text('Manage your workspace preferences.'),
+            ),
+          ],
+        ),
+        action: LumenButton(
+          onPressed: openProjectMenu,
+          variant: LumenButtonVariant.ghost,
+          child: const Text('More'),
+        ),
+      ),
+      const LumenCardContent(child: Text('Card content')),
+      LumenCardFooter(
+        actions: [
+          LumenButton(
+            onPressed: cancel,
+            variant: LumenButtonVariant.outline,
+            child: const Text('Cancel'),
+          ),
+          LumenButton(onPressed: save, child: const Text('Save')),
+        ],
+      ),
+    ],
+  ),
+)
+```
+
+`LumenSidebar` is a bounded navigation layout with independently scrollable content and pinned header/footer slots. The application owns responsive presentation and collapse state; `LumenSidebarItem` keeps selection controlled and exposes disabled/selected semantics. This adapts the [shadcn/ui sidebar composition](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/sidebar.tsx) without browser persistence or global shortcut side effects.
+
+```dart
+Row(
+  children: [
+    LumenSidebar(
+      header: const LumenSidebarHeader(child: Text('Workspace')),
+      content: LumenSidebarContent(
+        child: LumenSidebarGroup(
+          children: [
+            const LumenSidebarGroupLabel(child: Text('Projects')),
+            LumenSidebarMenu(
+              children: [
+                LumenSidebarItem(
+                  label: const Text('Overview'),
+                  selected: true,
+                  onPressed: openOverview,
+                ),
+                LumenSidebarItem(
+                  label: const Text('Settings'),
+                  onPressed: openSettings,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+      footer: const LumenSidebarFooter(child: Text('Signed in')),
+    ),
+    const Expanded(child: YourPageContent()),
+  ],
+)
+```
+
 ### Modal overlays
 
 `LumenDialog` and `LumenSheet` expose route-scoped semantics with configurable `semanticLabel` values. Supply a concise label that describes the purpose of the modal (for example, `Delete project` or `Account settings`) rather than relying on a generic route name. Both components keep long content scrollable and account for software-keyboard insets.
+
+For custom dialog content, use `LumenDialogHeader`, `LumenDialogTitle`, `LumenDialogDescription`, and `LumenDialogFooter` to keep heading, supporting text, and wrapping action layouts consistent with the [shadcn/ui dialog composition](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/dialog.tsx).
+
+`LumenAlertDialog.show` presents a response-oriented dialog that cannot be dismissed by tapping outside it. Compose its title, description, optional media/content, and action buttons; action callbacks own the operation and closing the route. Its composition follows the [shadcn/ui Alert Dialog pattern](https://ui.shadcn.com/docs/components/alert-dialog) and [upstream source](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/alert-dialog.tsx), reimplemented with Flutter-native widgets and Lumen tokens.
+
+```dart
+LumenAlertDialog.show<void>(
+  context: context,
+  builder: (dialogContext) => LumenAlertDialog(
+    title: const Text('Delete project?'),
+    description: const Text('This action cannot be undone.'),
+    actions: [
+      LumenAlertDialogCancel(
+        onPressed: () => Navigator.of(dialogContext).pop(),
+        child: const Text('Cancel'),
+      ),
+      LumenAlertDialogAction(
+        onPressed: deleteProject,
+        variant: LumenButtonVariant.destructive,
+        child: const Text('Delete'),
+      ),
+    ],
+  ),
+);
+```
 
 ### Feedback and status
 
@@ -274,17 +491,14 @@ LumenProgress(
   value: 0.68,
   semanticLabel: 'Upload progress',
 )
-
-LumenProgress(
-  value: null,
-  semanticLabel: 'Loading account data',
-)
 ```
 
 ### Form and selection
 
 - `LumenField`, `LumenFieldGroup` — composable field layout with vertical, horizontal and responsive orientations
-- `LumenTextField`, `LumenTextArea`
+- `LumenTextField`, `LumenTextArea`, `LumenPasswordField`
+- `LumenOtpField` — digit-only one-time codes with configurable length
+- `LumenSearchField` — controlled search query with an accessible clear action
 - `LumenInputGroup`, `LumenInputGroupAddon` — shared input surface with leading, trailing, header and footer slots
 - `LumenCheckbox`, `LumenRadio<T>`, `LumenSwitch`, `LumenToggle`
 - `LumenToggleGroup` — layout for related toggle controls
@@ -325,6 +539,29 @@ LumenSlider(
 ```
 
 Text fields accept optional external controllers and focus nodes. When either is replaced during the widget's lifetime, Lumen detaches from the previous object and uses the new one. Internally created objects are disposed by the field; externally supplied objects remain owned by the caller.
+
+`LumenPasswordField` composes `LumenTextField` with a keyboard-operable visibility control. It forwards controller/focus-node ownership and validation callbacks to the underlying field.
+
+`LumenOtpField` composes the standard text field with digit-only input and a
+configurable maximum code length. `LumenSearchField` is controlled: provide the
+current `value` and update it from `onChanged`; it owns its internal editing
+controller and exposes semantic labels for both the field and clear action.
+
+```dart
+LumenOtpField(
+  codeLength: 6,
+  label: 'Verification code',
+  onChanged: (code) => setState(() => verificationCode = code),
+)
+
+LumenSearchField(
+  value: query,
+  semanticLabel: 'Search projects',
+  clearSemanticLabel: 'Clear project search',
+  onChanged: (value) => setState(() => query = value),
+  onSubmitted: (value) => searchProjects(value),
+)
+```
 
 ### Input and action composition
 
@@ -459,6 +696,32 @@ LumenResizable(
 
 ### Advanced components
 
+#### Carousel
+
+`LumenCarousel` uses Flutter's `PageView`, requires a finite `height`, and announces the current slide through semantics. It owns a `PageController` when omitted; a supplied controller remains caller-owned and can drive `LumenCarouselControl` and `LumenCarouselIndicator`. The pattern follows [shadcn/ui's carousel](https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/carousel.tsx), using SDK-native paging instead of a runtime carousel dependency.
+
+```dart
+LumenCarousel(
+  height: 220,
+  semanticLabel: 'Featured projects',
+  onPageChanged: (page) => setState(() => currentPage = page),
+  children: [
+    LumenCarouselSlide(
+      position: 1,
+      total: 2,
+      child: const LumenCard(child: Text('Project one')),
+    ),
+    LumenCarouselSlide(
+      position: 2,
+      total: 2,
+      child: const LumenCard(child: Text('Project two')),
+    ),
+  ],
+)
+```
+
+`LumenCarouselIndicator` expects a valid zero-based `page`, a non-negative `pageCount`, and an `onPageChanged` callback. Use the `PageController` to synchronize its page changes and to build previous/next controls with `LumenCarouselControl`.
+
 #### Tabs
 
 ```dart
@@ -507,6 +770,23 @@ LumenCalendar(
 ```
 
 The calendar supports date bounds, configurable first weekday, a custom `isDateEnabled` predicate, keyboard activation, visible focus feedback, and 44 × 44 logical-pixel date targets. On narrow layouts it scrolls horizontally rather than shrinking day targets below the minimum size. Date semantics expose a full spoken date and identify today. A non-null `selectedDate` or a supplied `onChanged` opts into controlled selection. To represent an explicitly empty controlled value, set `isControlled: true` with `selectedDate: null`. In uncontrolled mode (no selected date, callback, or explicit controlled flag), the calendar manages its own selection and uses `initialDate` as its starting value.
+
+`LumenDatePicker` presents the calendar in a dialog and is controlled through
+`selectedDate` and `onChanged`; a null selection is valid. Supply
+`dateLabelBuilder` to format the trigger label for the application's locale.
+
+```dart
+LumenDatePicker(
+  selectedDate: selectedDate,
+  initialDate: DateTime.now(),
+  minimumDate: DateTime(2025),
+  maximumDate: DateTime(2030),
+  dateLabelBuilder: (date) => date == null
+      ? 'Choose a date'
+      : '${date.month}/${date.day}/${date.year}',
+  onChanged: (date) => setState(() => selectedDate = date),
+)
+```
 
 #### Table
 

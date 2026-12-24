@@ -35,6 +35,153 @@ void main() {
     expect(tapped, isTrue);
   });
 
+  testWidgets('card footer wraps actions when the card is narrow', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      themed(
+        SizedBox(
+          width: 160,
+          child: LumenCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LumenCardHeader(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: const [
+                      LumenCardTitle(child: Text('Project')),
+                      LumenCardDescription(child: Text('Details')),
+                    ],
+                  ),
+                ),
+                const LumenCardContent(child: Text('Card body')),
+                LumenCardFooter(
+                  actions: [
+                    LumenButton(
+                      onPressed: () {},
+                      variant: LumenButtonVariant.outline,
+                      child: const Text('Cancel'),
+                    ),
+                    LumenButton(
+                      onPressed: () {},
+                      child: const Text('Continue'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Project'), findsOneWidget);
+    expect(find.text('Card body'), findsOneWidget);
+    expect(
+      tester.getCenter(find.text('Continue')).dy,
+      greaterThan(tester.getCenter(find.text('Cancel')).dy),
+    );
+  });
+
+  testWidgets('item group composes and activates accessible rows', (
+    tester,
+  ) async {
+    var activated = false;
+    await tester.pumpWidget(
+      themed(
+        LumenItemGroup(
+          children: [
+            LumenItem(
+              onPressed: () => activated = true,
+              child: Row(
+                children: [
+                  const LumenItemMedia(child: Text('A')),
+                  const SizedBox(width: 12),
+                  const Expanded(
+                    child: LumenItemContent(
+                      children: [
+                        LumenItemTitle(child: Text('Account')),
+                        LumenItemDescription(
+                          child: Text('Manage profile settings.'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const LumenItemActions(
+                    children: [LumenBadge(child: Text('Active'))],
+                  ),
+                ],
+              ),
+            ),
+            const LumenItemSeparator(indent: 52),
+            const LumenItem(
+              child: LumenItemHeader(
+                children: [
+                  LumenItemTitle(child: Text('Security')),
+                  LumenItemFooter(
+                    children: [
+                      LumenItemDescription(child: Text('Two-step verification')),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Account'));
+    expect(activated, isTrue);
+    expect(find.text('Manage profile settings.'), findsOneWidget);
+    expect(find.text('Two-step verification'), findsOneWidget);
+  });
+
+  testWidgets('collapsible toggles its locally owned state', (tester) async {
+    await tester.pumpWidget(
+      themed(
+        const LumenCollapsible(
+          trigger: Text('Details'),
+          child: Text('Additional information'),
+        ),
+      ),
+    );
+
+    expect(find.text('Additional information'), findsNothing);
+    await tester.tap(find.text('Details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Additional information'), findsOneWidget);
+
+    await tester.tap(find.text('Details'));
+    await tester.pumpAndSettle();
+    expect(find.text('Additional information'), findsNothing);
+  });
+
+  testWidgets(
+    'collapsible reports controlled changes without mutating state',
+    (tester) async {
+      bool? requestedExpansion;
+      await tester.pumpWidget(
+        themed(
+          LumenCollapsible(
+            trigger: const Text('More'),
+            child: const Text('Controlled content'),
+            expanded: false,
+            onChanged: (value) => requestedExpansion = value,
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('More'));
+      await tester.pumpAndSettle();
+
+      expect(requestedExpansion, isTrue);
+      expect(find.text('Controlled content'), findsNothing);
+    },
+  );
+
   testWidgets('avatar renders its fallback', (tester) async {
     await tester.pumpWidget(themed(const LumenAvatar(child: Text('PD'))));
     expect(find.text('PD'), findsOneWidget);
