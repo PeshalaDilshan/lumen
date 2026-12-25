@@ -1,6 +1,6 @@
 ## 0.2.0
 
-- Clarify pre-publication installation and release-readiness instructions.
+- Prepare the 0.2.0 public release with installation guidance and expanded release validation.
 - Add the transport-neutral `LumenConnection` and opt-in
   `LumenConnectionBinding<T>` for application data and development tooling.
 - Add `LumenResponsiveBuilder` and configurable compact breakpoints for
