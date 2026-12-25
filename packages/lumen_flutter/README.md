@@ -2,7 +2,7 @@
 
 A modern Flutter UI library with a custom design system. Lumen is built on Flutter's widget and rendering foundations without depending on Material or Cupertino widgets.
 
-> **Release:** Version 0.2.0 is the current public release. Lumen is an active
+> **Release target:** Version 0.2.0. Lumen is an active
 > pre-1.0 package; public APIs may evolve before 1.0. Core CI validates
 > formatting, static analysis, tests, the example app, and the pub.dev archive.
 

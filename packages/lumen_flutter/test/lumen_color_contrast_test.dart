@@ -32,9 +32,13 @@ void main() {
         LumenThemeData.dark(style: style),
       ]) {
         final colors = theme.colors;
-        final label = '${theme.brightness}/$style';
+        final label = '\${theme.brightness}/$style';
 
-        expectTextContrast(colors.foreground, colors.background, '$label foreground');
+        expectTextContrast(
+          colors.foreground,
+          colors.background,
+          '$label foreground',
+        );
         expectTextContrast(
           colors.surfaceForeground,
           colors.surface,
@@ -66,17 +70,37 @@ void main() {
           '$label destructive foreground',
         );
 
-        expectUiContrast(colors.input, colors.background, '$label input/background');
-        expectUiContrast(colors.input, colors.surface, '$label input/surface');
-        expectUiContrast(colors.focus, colors.background, '$label focus/background');
-        expectUiContrast(colors.focus, colors.surface, '$label focus/surface');
+        expectUiContrast(
+          colors.input,
+          colors.background,
+          '$label input/background',
+        );
+        expectUiContrast(
+          colors.input,
+          colors.surface,
+          '$label input/surface',
+        );
+        expectUiContrast(
+          colors.focus,
+          colors.background,
+          '$label focus/background',
+        );
+        expectUiContrast(
+          colors.focus,
+          colors.surface,
+          '$label focus/surface',
+        );
       }
     }
   });
 
   test('base light and dark semantic schemes meet text and control contrast', () {
     for (final colors in [LumenColorScheme.light, LumenColorScheme.dark]) {
-      expectTextContrast(colors.foreground, colors.background, 'base foreground');
+      expectTextContrast(
+        colors.foreground,
+        colors.background,
+        'base foreground',
+      );
       expectTextContrast(
         colors.surfaceForeground,
         colors.surface,
@@ -107,10 +131,26 @@ void main() {
         colors.destructive,
         'base destructive foreground',
       );
-      expectUiContrast(colors.input, colors.background, 'base input/background');
-      expectUiContrast(colors.input, colors.surface, 'base input/surface');
-      expectUiContrast(colors.focus, colors.background, 'base focus/background');
-      expectUiContrast(colors.focus, colors.surface, 'base focus/surface');
+      expectUiContrast(
+        colors.input,
+        colors.background,
+        'base input/background',
+      );
+      expectUiContrast(
+        colors.input,
+        colors.surface,
+        'base input/surface',
+      );
+      expectUiContrast(
+        colors.focus,
+        colors.background,
+        'base focus/background',
+      );
+      expectUiContrast(
+        colors.focus,
+        colors.surface,
+        'base focus/surface',
+      );
     }
   });
 }
