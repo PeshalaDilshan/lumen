@@ -2,29 +2,23 @@
 
 A modern Flutter UI library with a custom design system. Lumen is built on Flutter's widget and rendering foundations without depending on Material or Cupertino widgets.
 
-> **Development status:** This is the active development package. Current work
-> focuses on stabilizing core APIs, components, accessibility behavior, tests,
-> and documentation before further `lumen_glass` feature development resumes.
-> CI currently validates analysis, tests, and the package publish archive. The
-> package has not been published; public APIs may change before 1.0.
+> **Release:** Version 0.2.0 is the current public release. Lumen is an active
+> pre-1.0 package; public APIs may evolve before 1.0. Core CI validates
+> formatting, static analysis, tests, the example app, and the pub.dev archive.
 
 ## Installation
 
-The `0.2.0` release candidate is prepared in this repository but is not yet
-available from pub.dev.
-
-After the package is published, add it to your Flutter project with:
+Install the package from pub.dev:
 
 ```sh
 flutter pub add lumen_flutter
 ```
 
-Until then, you can use the repository package as a local path dependency:
+Or pin a specific compatible version in your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  lumen_flutter:
-    path: ../packages/lumen_flutter
+  lumen_flutter: ^0.2.0
 ```
 
 ## Quick start
