@@ -1,3 +1,4 @@
+# Core is the active release target. Glass workflows are manual-only while paused.
 name: Lumen Flutter Core
 
 on:
