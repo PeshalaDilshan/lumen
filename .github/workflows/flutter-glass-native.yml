@@ -1,20 +1,7 @@
 name: Lumen Glass Native Builds
 
 on:
-  push:
-    branches: [beta]
-    paths:
-      - "packages/lumen_flutter/lib/**"
-      - "packages/lumen_flutter/pubspec.yaml"
-      - "packages/lumen_glass/**"
-      - ".github/workflows/flutter-glass-native.yml"
-  pull_request:
-    branches: [beta, main]
-    paths:
-      - "packages/lumen_flutter/lib/**"
-      - "packages/lumen_flutter/pubspec.yaml"
-      - "packages/lumen_glass/**"
-      - ".github/workflows/flutter-glass-native.yml"
+  # Glass development is paused; retain manual execution only.
   workflow_dispatch:
 
 concurrency:
