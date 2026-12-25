@@ -51,6 +51,7 @@ export 'src/components/kbd/lumen_kbd.dart';
 export 'src/components/keyboard_shortcut/lumen_keyboard_shortcut.dart';
 export 'src/components/label/lumen_label.dart';
 export 'src/components/layout/lumen_layout.dart';
+export 'src/components/layout/lumen_responsive_builder.dart';
 export 'src/components/legend/lumen_legend.dart';
 export 'src/components/link/lumen_link.dart';
 export 'src/components/loading_button/lumen_loading_button.dart';

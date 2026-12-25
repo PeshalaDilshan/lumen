@@ -41,4 +41,44 @@ void main() {
 
     expect(tester.getSize(find.byType(LumenAspectRatio)), const Size(300, 150));
   });
+
+  testWidgets('responsive builder classifies its incoming width',
+      (tester) async {
+    LumenWindowSize? size;
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    await tester.binding.setSurfaceSize(const Size(767, 600));
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(
+          breakpoints: const LumenBreakpoints(compact: 768),
+        ),
+        child: LumenResponsiveBuilder(
+          builder: (context, value) {
+            size = value;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+
+    expect(size, LumenWindowSize.compact);
+
+    await tester.binding.setSurfaceSize(const Size(768, 600));
+    await tester.pumpWidget(
+      LumenTheme(
+        data: LumenThemeData.light(
+          breakpoints: const LumenBreakpoints(compact: 768),
+        ),
+        child: LumenResponsiveBuilder(
+          builder: (context, value) {
+            size = value;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+
+    expect(size, LumenWindowSize.medium);
+  });
 }

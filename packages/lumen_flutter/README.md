@@ -112,6 +112,7 @@ configuration can be removed with the corresponding `clear...` flags on
 - `LumenEmpty` — reusable no-results and empty-state composition
 - `LumenResizable` — accessible horizontal or vertical split panes with draggable and keyboard-adjustable dividers
 - `LumenResponsiveContainer`, `LumenAspectRatio` — constraint-driven layout primitives for bounded content and media surfaces
+- `LumenResponsiveBuilder` — constraint-driven replacement for viewport media-query hooks; configure `LumenBreakpoints(compact: 768)` for a 768-pixel mobile boundary
 - `LumenScrollArea` — themed single-child scrolling with configurable scrollbar visibility and interaction
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
@@ -907,6 +908,49 @@ The repository root pins Flutter 3.47.1 stable in `.fvmrc`. When FVM is
 installed, run these commands through `fvm` so the package and its example use
 the project SDK. See the [repository SDK setup](../../README.md#flutter-sdk-setup)
 for VS Code, Android Studio, and existing global SDK guidance.
+
+### Porting semantic web tokens
+
+For a semantic shadcn-style token system with a mobile boundary at 768 CSS
+pixels, provide the values through `LumenThemeData` and use
+`LumenResponsiveBuilder` instead of a React viewport subscription:
+
+```dart
+final lightTheme = LumenThemeData.light(
+  breakpoints: const LumenBreakpoints(compact: 768),
+  colors: const LumenColorScheme(
+    background: Color(0xFFF8F7FB),
+    foreground: Color(0xFF18181B),
+    surface: Color(0xFFFFFFFF),
+    surfaceForeground: Color(0xFF18181B),
+    primary: Color(0xFF6D49D8),
+    primaryForeground: Color(0xFFFFFFFF),
+    secondary: Color(0xFFF1F0F5),
+    secondaryForeground: Color(0xFF30303A),
+    muted: Color(0xFFF4F3F6),
+    mutedForeground: Color(0xFF6F6D76),
+    accent: Color(0xFFEAF8F5),
+    accentForeground: Color(0xFF28695F),
+    destructive: Color(0xFFE5484D),
+    destructiveForeground: Color(0xFFFFFFFF),
+    border: Color(0xFFE5E2EA),
+    input: Color(0xFF8C8994),
+    focus: Color(0xFF8B68E8),
+  ),
+);
+
+LumenResponsiveBuilder(
+  builder: (context, size) {
+    final isMobile = size == LumenWindowSize.compact;
+    return isMobile ? const MobileNavigation() : const DesktopNavigation();
+  },
+)
+```
+
+The CSS `@import`, Tailwind directives, selectors, browser transitions, and
+OKLCH declarations remain web implementation details. Keep application-only
+tokens such as chart series and sidebar variants in the application theme until
+multiple Lumen components have a real shared consumer for them.
 
 ## Principles
 

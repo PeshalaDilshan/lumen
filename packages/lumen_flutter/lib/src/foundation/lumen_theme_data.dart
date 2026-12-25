@@ -64,6 +64,7 @@ class LumenThemeData {
   factory LumenThemeData.light({
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
+    LumenBreakpoints breakpoints = const LumenBreakpoints(),
     LumenSurfaceRenderer? surfaceRenderer,
     LumenMaterialDefinition? surfaceMaterial,
   }) {
@@ -71,6 +72,7 @@ class LumenThemeData {
       style: style,
       brightness: LumenBrightness.light,
       colors: colors,
+      breakpoints: breakpoints,
       surfaceRenderer: surfaceRenderer,
       surfaceMaterial: surfaceMaterial,
     );
@@ -79,6 +81,7 @@ class LumenThemeData {
   factory LumenThemeData.dark({
     LumenStyle style = LumenStyle.lumen,
     LumenColorScheme? colors,
+    LumenBreakpoints breakpoints = const LumenBreakpoints(),
     LumenSurfaceRenderer? surfaceRenderer,
     LumenMaterialDefinition? surfaceMaterial,
   }) {
@@ -86,6 +89,7 @@ class LumenThemeData {
       style: style,
       brightness: LumenBrightness.dark,
       colors: colors,
+      breakpoints: breakpoints,
       surfaceRenderer: surfaceRenderer,
       surfaceMaterial: surfaceMaterial,
     );

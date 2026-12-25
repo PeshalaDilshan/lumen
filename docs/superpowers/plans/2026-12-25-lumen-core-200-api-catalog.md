@@ -1,4 +1,4 @@
-# Lumen Core 200-API Catalog
+# Lumen Core API Catalog
 
 ## Public API audit
 
@@ -8,16 +8,18 @@ and every file it exports.
 | Measure | Current |
 | --- | ---: |
 | Exported public source files | 104 |
-| `Lumen*` declarations reachable through the public barrel | 200 |
-| Component declarations | 172 |
+| `Lumen*` declarations reachable through the public barrel | 201 |
+| Component declarations | 173 |
 | Foundation declarations | 20 |
 | Material declarations | 3 |
 | Rendering declarations | 5 |
-| Net-new declarations needed to reach 200 | 0 |
+| Net-new declarations needed to reach the 200 milestone | 0 |
 
 The declaration count is mechanical and includes public enums and composable
-part classes reachable through the public barrel. The current audit found 200
-unique declarations and classifies each exported declaration as an intentional
+part classes reachable through the public barrel. The milestone audit found 200
+unique declarations; the responsive integration follow-up adds one
+constraint-driven builder, for 201 current declarations. Each is classified as
+an intentional
 application-facing widget, configuration type, state model, renderer-neutral
 contract, or composable part. Enum values, private helpers, and
 implementation-only types are not counted. The count was verified with the
