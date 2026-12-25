@@ -129,6 +129,8 @@
 - Add the transport-neutral `LumenConnection` protocol for application data
   and development-tool channels with request/reply, lifecycle state,
   bounded reconnects, and timeout handling.
+- Add opt-in `LumenConnectionBinding<T>` for mapping targeted messages to
+  controlled component values without making widgets network-aware.
 
 - Add LumenSelect, LumenDropdownMenu, and LumenCombobox selection controls.
 - Add shared anchored overlay, keyboard dismissal, focus traversal, and focus restoration.

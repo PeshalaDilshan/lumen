@@ -42,6 +42,7 @@ void main() {
       channel: 'tooling',
       type: 'inspect',
       id: 'request-1',
+      target: 'inspector',
       payload: const {'component': 'button'},
     );
 
@@ -50,7 +51,41 @@ void main() {
     expect(decoded.channel, 'tooling');
     expect(decoded.type, 'inspect');
     expect(decoded.id, 'request-1');
+    expect(decoded.target, 'inspector');
     expect(decoded.payload['component'], 'button');
+  });
+
+  test('connection binding maps targeted messages and emits values', () async {
+    final transport = _TestTransport();
+    final connection = LumenConnection(transport);
+    final binding = LumenConnectionBinding<int>(
+      connection: connection,
+      channel: 'data',
+      target: 'counter',
+      decode: (message) => message.payload['value']! as int,
+      encode: (value) => {'value': value},
+    );
+
+    await connection.connect();
+    binding.start();
+    transport.emit(
+      LumenConnectionMessage(
+        channel: 'data',
+        type: 'value.changed',
+        target: 'counter',
+        payload: const {'value': 4},
+      ),
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(binding.value, 4);
+
+    await binding.setValue(5);
+    expect(transport.sent.last.target, 'counter');
+    expect(transport.sent.last.payload['value'], 5);
+
+    await binding.stop();
+    binding.dispose();
+    await connection.dispose();
   });
 
   test('close fails pending requests and stops reconnecting', () async {

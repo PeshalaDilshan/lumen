@@ -114,6 +114,7 @@ configuration can be removed with the corresponding `clear...` flags on
 - `LumenResponsiveContainer`, `LumenAspectRatio` — constraint-driven layout primitives for bounded content and media surfaces
 - `LumenResponsiveBuilder` — constraint-driven replacement for viewport media-query hooks; configure `LumenBreakpoints(compact: 768)` for a 768-pixel mobile boundary
 - `LumenConnection` — transport-neutral connection coordinator with named channels, request/reply messages, lifecycle state, timeout handling, and bounded reconnects for application data and development tooling
+- `LumenConnectionBinding<T>` — opt-in `ValueListenable<T?>` bridge for mapping targeted connection messages to controlled component values and optionally publishing user changes
 - `LumenScrollArea` — themed single-child scrolling with configurable scrollbar visibility and interaction
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
@@ -978,6 +979,26 @@ Recommended channel ownership is `data` for application synchronization and
 choose `dart:io`, browser WebSocket APIs, or a third-party transport package;
 those adapters can target the platform where the application runs while the
 same envelopes and lifecycle behavior remain shared.
+
+Bindings are opt-in and remain outside component implementations:
+
+```dart
+final selectedPage = LumenConnectionBinding<int>(
+  connection: connection,
+  channel: 'data',
+  target: 'students-pagination',
+  decode: (message) => message.payload['page']! as int,
+  encode: (page) => {'page': page},
+  messageType: 'page.changed',
+  initialValue: 1,
+);
+
+selectedPage.start();
+// Pass selectedPage.value and selectedPage.setValue to the controlled UI.
+```
+
+The binding does not connect the transport or persist data. Dispose or stop it
+with the same lifecycle as the screen or controller that owns it.
 
 ## Principles
 

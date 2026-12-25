@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 /// Lifecycle state of a [LumenConnection].
 enum LumenConnectionState {
   disconnected,
@@ -23,6 +25,7 @@ class LumenConnectionMessage {
     Map<String, Object?> payload = const <String, Object?>{},
     this.id,
     this.replyTo,
+    this.target,
   }) : payload = Map.unmodifiable(payload);
 
   factory LumenConnectionMessage.fromJson(Map<String, Object?> json) {
@@ -48,6 +51,7 @@ class LumenConnectionMessage {
           : Map<String, Object?>.from(payload as Map),
       id: json['id'] as String?,
       replyTo: json['replyTo'] as String?,
+      target: json['target'] as String?,
     );
   }
 
@@ -57,12 +61,16 @@ class LumenConnectionMessage {
   final String? id;
   final String? replyTo;
 
+  /// Optional application-owned target, such as a component or view id.
+  final String? target;
+
   Map<String, Object?> toJson() => <String, Object?>{
         'channel': channel,
         'type': type,
         if (payload.isNotEmpty) 'payload': payload,
         if (id != null) 'id': id,
         if (replyTo != null) 'replyTo': replyTo,
+        if (target != null) 'target': target,
       };
 }
 
@@ -264,5 +272,106 @@ class LumenConnection {
     if (_state == next) return;
     _state = next;
     if (!_states.isClosed) _states.add(next);
+  }
+}
+
+/// Binds one controlled application value to a [LumenConnection] channel.
+///
+/// The binding is deliberately separate from widgets. An application can use
+/// [value] with `ValueListenableBuilder`, pass it into a component's controlled
+/// API, or map it to an application-owned controller. It never opens a socket,
+/// owns persistence, or changes a component's state implicitly.
+class LumenConnectionBinding<T> extends ChangeNotifier
+    implements ValueListenable<T?> {
+  LumenConnectionBinding({
+    required this.connection,
+    required this.channel,
+    required this.target,
+    required this.decode,
+    this.encode,
+    this.messageType,
+    T? initialValue,
+    this.onDecodeError,
+  }) : _value = initialValue;
+
+  final LumenConnection connection;
+  final String channel;
+  final String target;
+  final T Function(LumenConnectionMessage message) decode;
+  final Map<String, Object?> Function(T value)? encode;
+  final String? messageType;
+  final void Function(Object error, StackTrace stackTrace)? onDecodeError;
+
+  StreamSubscription<LumenConnectionMessage>? _subscription;
+  T? _value;
+
+  @override
+  T? get value => _value;
+
+  /// Starts listening to the already-owned connection.
+  ///
+  /// Calling this method does not connect or reconnect the transport. The
+  /// application controls that lifecycle through [LumenConnection].
+  void start() {
+    if (_subscription != null) return;
+    _subscription = connection.messages.listen(_handleMessage);
+  }
+
+  Future<void> stop() async {
+    await _subscription?.cancel();
+    _subscription = null;
+  }
+
+  /// Applies an application-owned value and optionally publishes it.
+  Future<void> setValue(
+    T next, {
+    String type = 'value.changed',
+    bool publish = true,
+  }) async {
+    _setValue(next);
+    if (publish) await publishValue(next, type: type);
+  }
+
+  /// Publishes [next] without changing the local value.
+  Future<void> publishValue(
+    T next, {
+    String type = 'value.changed',
+  }) {
+    final encodeValue = encode;
+    if (encodeValue == null) {
+      throw StateError('This binding does not have an encoder.');
+    }
+    return connection.send(
+      LumenConnectionMessage(
+        channel: channel,
+        type: type,
+        target: target,
+        payload: encodeValue(next),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    _subscription = null;
+    super.dispose();
+  }
+
+  void _handleMessage(LumenConnectionMessage message) {
+    if (message.channel != channel || message.target != target) return;
+    if (messageType != null && message.type != messageType) return;
+
+    try {
+      _setValue(decode(message));
+    } catch (error, stackTrace) {
+      onDecodeError?.call(error, stackTrace);
+    }
+  }
+
+  void _setValue(T next) {
+    if (_value == next) return;
+    _value = next;
+    notifyListeners();
   }
 }
