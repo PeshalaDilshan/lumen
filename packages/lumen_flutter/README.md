@@ -113,6 +113,7 @@ configuration can be removed with the corresponding `clear...` flags on
 - `LumenResizable` — accessible horizontal or vertical split panes with draggable and keyboard-adjustable dividers
 - `LumenResponsiveContainer`, `LumenAspectRatio` — constraint-driven layout primitives for bounded content and media surfaces
 - `LumenResponsiveBuilder` — constraint-driven replacement for viewport media-query hooks; configure `LumenBreakpoints(compact: 768)` for a 768-pixel mobile boundary
+- `LumenConnection` — transport-neutral connection coordinator with named channels, request/reply messages, lifecycle state, timeout handling, and bounded reconnects for application data and development tooling
 - `LumenScrollArea` — themed single-child scrolling with configurable scrollbar visibility and interaction
 - `LumenKbd` — accessible keyboard keycap for shortcut hints
 - `LumenCommand` — searchable, grouped command palette with keyboard navigation
@@ -951,6 +952,32 @@ The CSS `@import`, Tailwind directives, selectors, browser transitions, and
 OKLCH declarations remain web implementation details. Keep application-only
 tokens such as chart series and sidebar variants in the application theme until
 multiple Lumen components have a real shared consumer for them.
+
+### Connection channels
+
+`LumenConnection` keeps networking outside individual widgets. Supply a
+platform-appropriate `LumenConnectionTransport` from the application or an
+optional tooling package, then use separate channel names for each concern:
+
+```dart
+await connection.connect();
+
+final response = await connection.request(
+  channel: 'data',
+  type: 'students.list',
+  payload: const {'schoolId': 'primary'},
+);
+
+connection.messages
+    .where((message) => message.channel == 'tooling')
+    .listen(handleToolingMessage);
+```
+
+Recommended channel ownership is `data` for application synchronization and
+`tooling` for inspectors or development servers. The core package intentionally does not
+choose `dart:io`, browser WebSocket APIs, or a third-party transport package;
+those adapters can target the platform where the application runs while the
+same envelopes and lifecycle behavior remain shared.
 
 ## Principles
 

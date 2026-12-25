@@ -94,6 +94,7 @@ export 'src/components/tree/lumen_tree_view.dart';
 export 'src/foundation/lumen_async.dart';
 export 'src/foundation/lumen_breakpoints.dart';
 export 'src/foundation/lumen_color_scheme.dart';
+export 'src/foundation/lumen_connection.dart';
 export 'src/foundation/lumen_data_state.dart';
 export 'src/foundation/lumen_motion.dart';
 export 'src/foundation/lumen_radius.dart';

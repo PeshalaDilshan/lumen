@@ -126,6 +126,10 @@
 
 ## 0.1.0
 
+- Add the transport-neutral `LumenConnection` protocol for application data
+  and development-tool channels with request/reply, lifecycle state,
+  bounded reconnects, and timeout handling.
+
 - Add LumenSelect, LumenDropdownMenu, and LumenCombobox selection controls.
 - Add shared anchored overlay, keyboard dismissal, focus traversal, and focus restoration.
 - Add reusable accessible menu-item interaction and keyboard activation.
