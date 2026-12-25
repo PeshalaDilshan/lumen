@@ -94,7 +94,9 @@ void main() {
     }
   });
 
-  test('base light and dark semantic schemes meet text and control contrast', () {
+  test(
+    'base light and dark semantic schemes meet text and control contrast',
+    () {
     for (final colors in [LumenColorScheme.light, LumenColorScheme.dark]) {
       expectTextContrast(
         colors.foreground,
@@ -151,6 +153,6 @@ void main() {
         colors.surface,
         'base focus/surface',
       );
-    }
-  });
+    },
+  );
 }
