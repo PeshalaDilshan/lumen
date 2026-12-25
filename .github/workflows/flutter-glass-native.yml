@@ -1,0 +1,131 @@
+name: Lumen Glass Native Builds
+
+on:
+  # Glass development is paused; retain manual execution only.
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  latest-commit:
+    name: Check latest commit
+    runs-on: ubuntu-latest
+    outputs:
+      is_latest: ${{ steps.check.outputs.is_latest }}
+    steps:
+      - name: Check whether this is still the latest commit
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            if (context.eventName === "workflow_dispatch") {
+              core.setOutput("is_latest", "true");
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            let latestSha;
+
+            if (context.eventName === "pull_request") {
+              const { data } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: context.issue.number,
+              });
+              latestSha = data.head.sha;
+            } else {
+              const { data } = await github.rest.repos.getBranch({
+                owner,
+                repo,
+                branch: context.ref.replace("refs/heads/", ""),
+              });
+              latestSha = data.commit.sha;
+            }
+
+            const eventSha = context.eventName === "pull_request"
+              ? context.payload.pull_request.head.sha
+              : context.sha;
+
+            let shouldRun = latestSha === eventSha;
+            if (!shouldRun) {
+              try {
+                const { data: comparison } = await github.rest.repos.compareCommits({
+                  owner,
+                  repo,
+                  base: eventSha,
+                  head: latestSha,
+                });
+                const changedFiles = comparison.files ?? [];
+                const relevantPrefixes = ["packages/lumen_flutter/","packages/lumen_glass/",".github/workflows/flutter-glass-native.yml"];
+                const hasRelevantChanges = changedFiles.some(({ filename }) =>
+                  relevantPrefixes.some((path) =>
+                    path.endsWith(".yml")
+                      ? filename === path
+                      : filename.startsWith(path)
+                  )
+                );
+                // Compare responses are capped at 300 files. Run rather than
+                // risk skipping relevant validation when the diff is truncated.
+                shouldRun = !hasRelevantChanges || changedFiles.length >= 300;
+              } catch (error) {
+                core.warning(`Could not inspect newer commits; running validation: ${error.message}`);
+                shouldRun = true;
+              }
+            }
+
+            core.setOutput("is_latest", String(shouldRun));
+            core.info(shouldRun
+              ? `Validating ${eventSha}; no newer relevant changes exist`
+              : `Skipping stale commit ${eventSha}; newer relevant changes exist at ${latestSha}`);
+
+  build-glass-native:
+    name: Build Lumen Glass (${{ matrix.platform }})
+    needs: latest-commit
+    if: needs.latest-commit.outputs.is_latest == 'true'
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: android
+            runner: ubuntu-latest
+          - platform: ios
+            runner: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.1
+          channel: stable
+          cache: true
+
+      - name: Set up Gradle cache
+        if: matrix.platform == 'android'
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure native target
+        working-directory: packages/lumen_glass/example
+        run: flutter create . --platforms=${{ matrix.platform }}
+
+      - name: Resolve example dependencies
+        working-directory: packages/lumen_glass/example
+        run: flutter pub get
+
+      - name: Build native release
+        working-directory: packages/lumen_glass/example
+        shell: bash
+        run: |
+          if [ "${{ matrix.platform }}" = "ios" ]; then
+            flutter build ios --simulator --no-codesign
+          else
+            flutter build apk --release
+          fi
