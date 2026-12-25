@@ -1,12 +1,11 @@
 ## 0.2.0
 
+- Clarify pre-publication installation and release-readiness instructions.
 - Add the transport-neutral `LumenConnection` and opt-in
   `LumenConnectionBinding<T>` for application data and development tooling.
 - Add `LumenResponsiveBuilder` and configurable compact breakpoints for
   constraint-driven responsive layouts.
-- Add the final core expansion batch: `LumenAutocomplete`, `LumenCallout`,
-
-- Add the final core expansion batch: `LumenAutocomplete`, `LumenCallout`,
+- Add the final core expansion batch: `LumenAutocomplete` and `LumenCallout`,
   `LumenConfirmationAction`, `LumenDataList`, `LumenDrawer`, `LumenFileField`,
   `LumenFilterBar`, `LumenFocusTrap`, `LumenGrid`, `LumenKeyboardShortcut`,
   `LumenLegend`, `LumenPanelGroup`, `LumenTreeView`, and `LumenCommandDialog`.

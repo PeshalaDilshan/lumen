@@ -1,61 +1,107 @@
-# Package release checklist
+# lumen_flutter 0.2.0 release checklist
 
-This checklist is for a future `lumen_flutter` release. The package is intentionally not being published as part of normal development.
+This checklist tracks the first pub.dev release of `lumen_flutter`. The package
+metadata currently declares version `0.2.0`. Do not publish until every
+release-blocking manual review below is complete and the maintainer explicitly
+approves publication.
 
-## Before the first release
+## Confirmed in the repository and CI
 
-- [x] Confirm the package name, version (`0.2.0`), description, homepage, repository, and issue tracker in `pubspec.yaml`.
-- [x] Confirm the declared Dart (`>=3.4.0 <4.0.0`) and Flutter (`>=3.47.1`) SDK constraints against the current package validation SDK.
-- [x] Review the public barrel in `lib/lumen_flutter.dart`; implementation files remain under `src/`.
-- [ ] Review constructor signatures, nullability, controlled/uncontrolled state behavior, and breaking-change notes.
-- [x] Ensure README examples match the current public API; package analysis and example validation pass.
-- [x] Ensure `CHANGELOG.md` contains the current `0.2.0` release notes.
-- [x] Confirm the package-local MIT `LICENSE` is included in the publish archive.
-- [x] Review the package archive contents; it includes the example and package documentation and excludes generated caches/build output.
-- [ ] Review all components for keyboard navigation, visible focus, semantic labels/state/actions, disabled behavior, minimum hit targets, large text, narrow layouts, and reduced-motion behavior.
-- [ ] Check color contrast for every built-in style in light and dark modes, plus custom palettes.
-- [ ] Verify supported Flutter platforms and document any limitations.
+- [x] Package name, version, description, homepage, repository, issue tracker,
+      topics, and SDK constraints are present in `pubspec.yaml`.
+- [x] The package declares Flutter `>=3.47.1`; the core CI workflow uses
+      Flutter 3.47.1 stable.
+- [x] The runtime dependency list contains only the Flutter SDK.
+- [x] The package-local MIT `LICENSE` exists.
+- [x] `.pubignore` excludes Dart/Flutter generated caches and build output.
+- [x] The `0.2.0` changelog section exists and the duplicate entry has been
+      corrected.
+- [x] Core CI on the release-candidate commit completed dependency resolution,
+      Dart formatting, static analysis, package tests, and
+      `dart pub publish --dry-run`.
 
-## Validation to perform before publishing
+These checks establish repository and automated-validation status only. They
+do not certify the public API, accessibility, platform behavior, or readiness
+for a production application.
 
-Run these locally from `packages/lumen_flutter` when the maintainer is ready:
+## Manual release gates — still required
 
-```sh
-flutter pub get
-dart format --output=none --set-exit-if-changed lib test
-flutter analyze
-flutter test
-dart pub publish --dry-run
-```
+- [ ] Review every public constructor and exported type for naming,
+      nullability, default values, callback contracts, and const usability.
+- [ ] Review controlled/uncontrolled state behavior, controller ownership,
+      disposal, and breaking-change implications across the public API.
+- [ ] Review the README's Dart snippets against the public barrel and compile
+      representative examples. The README is documentation; the core CI
+      workflow does not currently compile Markdown code fences.
+- [ ] Audit interactive components for keyboard reachability and operation,
+      visible focus, semantic roles/labels/states/actions, disabled behavior,
+      focus containment/restoration, and minimum target sizes.
+- [ ] Verify text scaling, narrow constraints, software-keyboard insets, and
+      reduced-motion behavior in representative component states.
+- [ ] Measure text and non-text contrast for all seven built-in styles in both
+      light and dark brightness, plus representative custom color schemes.
+- [ ] Verify platform support and limitations against actual package APIs and
+      the Flutter targets the maintainer intends to support. Document any
+      exclusions before release.
+- [ ] Run and inspect the final archive dry-run from the exact committed
+      release tree; resolve all warnings that affect package contents or
+      pub.dev validation.
+- [ ] Confirm the release commit, version, and annotated Git tag are aligned.
+- [ ] Obtain explicit maintainer approval before publishing.
 
-Package validation completed for version `0.2.0`: dependency resolution,
-formatting, analysis, tests, and archive dry-run passed. The dry-run warned
-that release files are modified in Git; rerun it from the committed release
-tree to get a clean-worktree result.
+Do not mark a manual gate complete based only on static analysis, widget tests,
+a successful archive dry-run, or an unverified documentation claim. In
+particular, do not claim TalkBack/VoiceOver qualification or full accessibility
+compliance without real assistive-technology testing.
 
-Validate the packaged example from `packages/lumen_flutter/example`:
+## Automated validation
+
+Run from `packages/lumen_flutter` using Flutter 3.47.1 stable:
 
 ```sh
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test
 dart analyze
 flutter test
+dart pub publish --dry-run
 ```
 
-Example dependency resolution, formatting, analysis, and tests passed during
-the `0.2.0` preparation.
+Validate the example separately from `packages/lumen_flutter/example`:
 
-Also run the example app on representative mobile, web, and desktop targets where supported. Manually test keyboard-only use and screen-reader output.
+```sh
+flutter pub get
+dart analyze
+flutter test
+```
 
-## Release
+If the example has format-checked source or tests, also run:
 
-- [ ] Update the package version and move the relevant changelog entries into that version section.
-- [ ] Confirm the SDK constraints and package metadata still match the release target.
-- [ ] Review the generated archive and dry-run warnings.
-- [ ] Confirm the release commit and tag point to the intended source revision.
-- [ ] Publish only after an explicit release decision.
-- [ ] Verify the published package page, archive, README rendering, and installation instructions.
+```sh
+dart format --output=none --set-exit-if-changed lib test
+```
+
+For device and platform qualification, run the example on the intended mobile,
+web, and desktop targets. Automated CI compilation is not equivalent to
+real-device interaction or assistive-technology testing.
+
+## Publication procedure
+
+1. Complete every manual release gate and review the final package archive.
+2. Confirm `version: 0.2.0` is still the intended version and that the
+   changelog describes the contents of that exact release.
+3. Confirm the release tag points to the reviewed commit. Use a package-scoped
+   tag such as `lumen_flutter-v0.2.0` so it is unambiguous in this monorepo.
+4. From `packages/lumen_flutter`, run `dart pub publish` only after explicit
+   maintainer approval and authentication with the intended pub.dev account.
+5. Verify the published pub.dev page, archive contents, README rendering,
+   dependency metadata, and installation command.
+6. Create or update the GitHub release using the same tag and release notes.
 
 ## Current status
 
-No release has been published. The repository has automated validation, but the checklist above remains a release gate. Automated checks do not complete manual accessibility, native-device, compatibility, versioning, or release-approval steps.
+The repository is preparing version `0.2.0`; this checklist does not assert
+that the package is published. Core CI has validated formatting, analysis,
+tests, and the publish archive dry-run on the current release-candidate
+commit. The manual gates above remain open until someone performs and records
+those reviews. No pub.dev publication or GitHub release is performed by this
+checklist.

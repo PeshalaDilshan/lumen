@@ -10,7 +10,16 @@ A modern Flutter UI library with a custom design system. Lumen is built on Flutt
 
 ## Installation
 
-The package is being developed in this repository and is not yet presented as a stable pub.dev release. Add it as a local path dependency while developing:
+The `0.2.0` release candidate is prepared in this repository but is not yet
+available from pub.dev.
+
+After the package is published, add it to your Flutter project with:
+
+```sh
+flutter pub add lumen_flutter
+```
+
+Until then, you can use the repository package as a local path dependency:
 
 ```yaml
 dependencies:
@@ -1014,7 +1023,11 @@ The package declares Dart `>=3.4.0 <4.0.0` and Flutter `>=3.47.1`. It has no man
 
 ## Publishing
 
-The package has not been published. Review [PUBLISHING.md](PUBLISHING.md) before preparing a pub.dev release. A successful archive dry-run is a validation step, not authorization to publish; API, accessibility, compatibility, and release review are still required.
+Version `0.2.0` is the current release candidate; the package has not yet
+been published to pub.dev. Review [PUBLISHING.md](PUBLISHING.md) for the
+remaining release gates and the exact validation steps. A successful archive
+dry-run is necessary but does not replace API, accessibility, platform,
+compatibility, or maintainer release review.
 
 ## License
 
