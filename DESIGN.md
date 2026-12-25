@@ -216,6 +216,14 @@ Before a release, manually and automatically validate:
 - Supported Flutter platforms and package archive contents.
 - Public examples against the actual exported API.
 
+The repository pins Flutter 3.47.1 stable in the root `.fvmrc`. FVM is the
+supported project-level workflow and exposes `.fvm/flutter_sdk` for IDEs;
+`.fvm/` remains machine-local. Developers with an existing Flutter 3.47.1
+installation may use it directly after verifying `flutter --version`, without
+adding a machine-specific path or symlink to source control. The active
+development priority remains `lumen_flutter`; Glass validation is retained for
+regression protection while new Glass feature work is paused.
+
 Automated validation is configured for both packages and the Lumen Glass examples. Treat workflow results as a development quality gate, not as a substitute for native-device visual, accessibility, and performance qualification. Neither package has been published.
 
 ## 12. Non-goals for the current phase

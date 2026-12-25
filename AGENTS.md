@@ -224,6 +224,12 @@ Always inspect the current tree before relying on this map; repository structure
 
 ## 10. Development and validation commands
 
+The repository root pins Flutter **3.47.1 stable** in `.fvmrc`. When FVM is
+available, use `fvm flutter` and `fvm dart` so local commands resolve the
+project-pinned SDK. The `.fvm/` link and SDK cache are machine-local and must
+not be committed. A global Flutter 3.47.1 installation may be used directly;
+do not add machine-specific SDK paths or symlinks to the repository.
+
 Run commands from the relevant package directory unless stated otherwise.
 
 Core:

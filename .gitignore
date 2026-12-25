@@ -2,6 +2,7 @@
 .dart_tool/
 .packages
 .pub/
+.fvm/
 build/
 !packages/lumen_glass/build/
 !packages/lumen_glass/build/shaderbundles/

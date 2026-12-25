@@ -6,11 +6,13 @@ on:
     paths:
       - "packages/lumen_flutter/**"
       - ".github/workflows/flutter-core.yml"
+      - ".fvmrc"
   pull_request:
     branches: [beta, main]
     paths:
       - "packages/lumen_flutter/**"
       - ".github/workflows/flutter-core.yml"
+      - ".fvmrc"
   workflow_dispatch:
 
 concurrency:
@@ -71,7 +73,11 @@ jobs:
                   head: latestSha,
                 });
                 const changedFiles = comparison.files ?? [];
-                const relevantPrefixes = ["packages/lumen_flutter/",".github/workflows/flutter-core.yml"];
+                const relevantPrefixes = [
+                  "packages/lumen_flutter/",
+                  ".github/workflows/flutter-core.yml",
+                  ".fvmrc",
+                ];
                 const hasRelevantChanges = changedFiles.some(({ filename }) =>
                   relevantPrefixes.some((path) =>
                     path.endsWith(".yml")
@@ -114,6 +120,9 @@ jobs:
 
       - name: Resolve dependencies
         run: flutter pub get
+
+      - name: Validate Dart formatting
+        run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze package
         run: dart analyze

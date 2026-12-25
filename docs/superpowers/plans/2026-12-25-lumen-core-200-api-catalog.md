@@ -138,41 +138,32 @@ review before any future implementation.
 
 ### Foundation, engine, and utilities
 
-`LumenValidationResult`,
-`LumenValidationMessage`, `LumenSelectionModel`, `LumenFocusScope`,
-`LumenKeyboardScope`, `LumenSemanticsBuilder`, `LumenResponsive`,
-`LumenAnchor`, `LumenOverlayController`, and `LumenMotionBuilder`.
+`LumenFocusScope`, `LumenKeyboardScope`, `LumenSemanticsBuilder`,
+`LumenResponsive`, `LumenAnchor`, `LumenOverlayController`, and
+`LumenMotionBuilder`.
 
 ### Actions and feedback
 
-`LumenLoadingButton`, `LumenStatusIndicator`,
-`LumenConfirmationAction`, and `LumenCallout`.
+`LumenLoadingButton`, `LumenStatusIndicator`.
 
 ### Forms and input
 
-`LumenCurrencyField`, `LumenTimeField`,
-`LumenDateTimeField`, `LumenPhoneField`, `LumenAutocomplete`,
-`LumenFileField`, `LumenForm`, `LumenFormController`, and
-`LumenFieldValidation`.
+`LumenCurrencyField`, `LumenTimeField`, `LumenDateTimeField`,
+`LumenPhoneField`, and `LumenFieldValidation`.
 
 ### Navigation and layout
 
-`LumenDrawer`, `LumenTreeView`, `LumenTreeNode`,
-`LumenGrid`,
-`LumenMasonry`, `LumenPanelGroup`, and `LumenPanel`.
+`LumenMasonry`.
 
 ### Data display and visualization
 
-`LumenDataGrid`, `LumenDataGridColumn`, `LumenDataList`, `LumenTreeTable`,
-`LumenFilterBar`, `LumenFilter`, `LumenChart`, `LumenChartSeries`,
-`LumenLegend`, `LumenCalendarView`, `LumenDataState`, and
-`LumenVirtualCollection`.
+`LumenDataGrid`, `LumenDataGridColumn`, `LumenTreeTable`, `LumenChart`,
+`LumenChartSeries`, `LumenCalendarView`, and `LumenVirtualCollection`.
 
 ### Overlays and advanced interaction
 
-`LumenCommandDialog`, `LumenDrawerController`, `LumenDragTarget`,
-`LumenDraggable`, `LumenDragOverlay`, `LumenContextualToolbar`,
-`LumenFocusTrap`, and `LumenKeyboardShortcut`.
+`LumenDragTarget`, `LumenDraggable`, `LumenDragOverlay`, and
+`LumenContextualToolbar`.
 
 The candidate list intentionally exceeds the remaining capacity so the review
 can select the most valuable APIs rather than treating the number as a quota.

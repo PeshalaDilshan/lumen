@@ -46,6 +46,41 @@ correctness, component completeness, API consistency, accessibility, responsive
 behavior, test coverage, and documentation. Do not add new Glass features or
 expand the Glass API until the core package reaches a stable baseline.
 
+## Flutter SDK setup
+
+The repository pins Flutter **3.47.1 stable** in the root `.fvmrc`. FVM's
+project link and downloaded SDK are machine-local and `.fvm/` is ignored by
+Git; only the version declaration is committed. FVM is optional for machines
+that already have Flutter 3.47.1 on `PATH`.
+
+Install FVM using its official installer, then run this once from the
+repository root:
+
+```sh
+fvm use 3.47.1
+```
+
+Use the project-pinned SDK for daily work:
+
+```sh
+fvm flutter pub get
+fvm dart format --output=none --set-exit-if-changed lib test
+fvm flutter analyze
+fvm flutter test
+fvm dart pub publish --dry-run
+```
+
+The project SDK path for VS Code or Android Studio is
+`.fvm/flutter_sdk`. Android Studio users should select that directory under
+Languages & Frameworks → Flutter. FVM manages the link; it does not commit the
+SDK. If Flutter 3.47.1 is already installed globally, verify it with
+`flutter --version` and use it directly without creating a second SDK until
+you choose to let FVM cache a project SDK. Do not create a tracked symlink to a
+machine-specific Flutter path.
+
+CI uses the same Flutter 3.47.1 stable version through
+`subosito/flutter-action`.
+
 ## Validation
 
 The repository is standardized on Flutter 3.47.1 (stable). Both packages and
@@ -57,6 +92,7 @@ From either package directory:
 
 ```sh
 flutter pub get
+dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test
 ```

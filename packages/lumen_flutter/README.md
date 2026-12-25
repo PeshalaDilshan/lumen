@@ -897,9 +897,16 @@ From the package directory:
 
 ```sh
 flutter pub get
+dart format --output=none --set-exit-if-changed lib test
 flutter analyze
 flutter test
+dart pub publish --dry-run
 ```
+
+The repository root pins Flutter 3.47.1 stable in `.fvmrc`. When FVM is
+installed, run these commands through `fvm` so the package and its example use
+the project SDK. See the [repository SDK setup](../../README.md#flutter-sdk-setup)
+for VS Code, Android Studio, and existing global SDK guidance.
 
 ## Principles
 

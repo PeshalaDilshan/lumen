@@ -1,17 +1,20 @@
 # lumen_flutter_example
 
-A new Flutter project.
+The interactive core gallery is the user-facing reference for the
+`lumen_flutter` components. It uses the package's public barrel and is kept
+compatible with the repository's Flutter 3.47.1 stable pin.
 
-## Getting Started
+From the repository root, use `fvm flutter` and `fvm dart` when FVM is
+installed. Otherwise use the global Flutter 3.47.1 installation:
 
-This project is a starting point for a Flutter application.
+```sh
+cd packages/lumen_flutter/example
+flutter pub get
+dart analyze
+flutter test
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+The example is documentation as well as a demo: keep new component usage
+behind public imports and verify the narrow, keyboard, semantics, and disabled
+states that the package supports.
