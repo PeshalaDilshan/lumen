@@ -132,3 +132,15 @@ jobs:
 
       - name: Validate publish archive
         run: dart pub publish --dry-run
+
+      - name: Resolve example dependencies
+        working-directory: packages/lumen_flutter/example
+        run: flutter pub get
+
+      - name: Analyze example
+        working-directory: packages/lumen_flutter/example
+        run: dart analyze
+
+      - name: Test example and README snippets
+        working-directory: packages/lumen_flutter/example
+        run: flutter test
