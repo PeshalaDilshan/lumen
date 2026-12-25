@@ -32,7 +32,7 @@ void main() {
         LumenThemeData.dark(style: style),
       ]) {
         final colors = theme.colors;
-        final label = '\${theme.brightness}/$style';
+        final label = '${theme.brightness}/$style';
 
         expectTextContrast(
           colors.foreground,
@@ -97,62 +97,63 @@ void main() {
   test(
     'base light and dark semantic schemes meet text and control contrast',
     () {
-    for (final colors in [LumenColorScheme.light, LumenColorScheme.dark]) {
-      expectTextContrast(
-        colors.foreground,
-        colors.background,
-        'base foreground',
-      );
-      expectTextContrast(
-        colors.surfaceForeground,
-        colors.surface,
-        'base surface foreground',
-      );
-      expectTextContrast(
-        colors.primaryForeground,
-        colors.primary,
-        'base primary foreground',
-      );
-      expectTextContrast(
-        colors.secondaryForeground,
-        colors.secondary,
-        'base secondary foreground',
-      );
-      expectTextContrast(
-        colors.mutedForeground,
-        colors.muted,
-        'base muted foreground',
-      );
-      expectTextContrast(
-        colors.accentForeground,
-        colors.accent,
-        'base accent foreground',
-      );
-      expectTextContrast(
-        colors.destructiveForeground,
-        colors.destructive,
-        'base destructive foreground',
-      );
-      expectUiContrast(
-        colors.input,
-        colors.background,
-        'base input/background',
-      );
-      expectUiContrast(
-        colors.input,
-        colors.surface,
-        'base input/surface',
-      );
-      expectUiContrast(
-        colors.focus,
-        colors.background,
-        'base focus/background',
-      );
-      expectUiContrast(
-        colors.focus,
-        colors.surface,
-        'base focus/surface',
-      );
+      for (final colors in [LumenColorScheme.light, LumenColorScheme.dark]) {
+        expectTextContrast(
+          colors.foreground,
+          colors.background,
+          'base foreground',
+        );
+        expectTextContrast(
+          colors.surfaceForeground,
+          colors.surface,
+          'base surface foreground',
+        );
+        expectTextContrast(
+          colors.primaryForeground,
+          colors.primary,
+          'base primary foreground',
+        );
+        expectTextContrast(
+          colors.secondaryForeground,
+          colors.secondary,
+          'base secondary foreground',
+        );
+        expectTextContrast(
+          colors.mutedForeground,
+          colors.muted,
+          'base muted foreground',
+        );
+        expectTextContrast(
+          colors.accentForeground,
+          colors.accent,
+          'base accent foreground',
+        );
+        expectTextContrast(
+          colors.destructiveForeground,
+          colors.destructive,
+          'base destructive foreground',
+        );
+        expectUiContrast(
+          colors.input,
+          colors.background,
+          'base input/background',
+        );
+        expectUiContrast(
+          colors.input,
+          colors.surface,
+          'base input/surface',
+        );
+        expectUiContrast(
+          colors.focus,
+          colors.background,
+          'base focus/background',
+        );
+        expectUiContrast(
+          colors.focus,
+          colors.surface,
+          'base focus/surface',
+        );
+      }
     },
   );
 }
