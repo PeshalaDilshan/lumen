@@ -1,6 +1,6 @@
 name: lumen_flutter
 description: A customizable Flutter UI library with a custom design system and accessible components.
-version: 0.1.0
+version: 0.2.0
 homepage: https://github.com/PeshalaDilshan/lumen
 repository: https://github.com/PeshalaDilshan/lumen
 issue_tracker: https://github.com/PeshalaDilshan/lumen/issues
@@ -21,4 +21,4 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0

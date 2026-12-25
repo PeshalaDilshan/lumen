@@ -1,4 +1,10 @@
-## Unreleased
+## 0.2.0
+
+- Add the transport-neutral `LumenConnection` and opt-in
+  `LumenConnectionBinding<T>` for application data and development tooling.
+- Add `LumenResponsiveBuilder` and configurable compact breakpoints for
+  constraint-driven responsive layouts.
+- Add the final core expansion batch: `LumenAutocomplete`, `LumenCallout`,
 
 - Add the final core expansion batch: `LumenAutocomplete`, `LumenCallout`,
   `LumenConfirmationAction`, `LumenDataList`, `LumenDrawer`, `LumenFileField`,

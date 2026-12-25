@@ -1,9 +1,7 @@
-/// Lumen — a customizable Flutter UI library.
-///
-/// This package intentionally uses Flutter's widget, rendering, and
-/// foundation layers without depending on Material or Cupertino widgets.
-library lumen_flutter;
-
+// Lumen — a customizable Flutter UI library.
+//
+// This package intentionally uses Flutter's widget, rendering, and foundation
+// layers without depending on Material or Cupertino widgets.
 export 'src/components/accordion/lumen_accordion.dart';
 export 'src/components/alert/lumen_alert.dart';
 export 'src/components/alert_dialog/lumen_alert_dialog.dart';
