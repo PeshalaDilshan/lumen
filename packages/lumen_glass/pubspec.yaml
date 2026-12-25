@@ -20,7 +20,7 @@ dependencies:
     sdk: flutter
   flutter_gpu:
     sdk: flutter
-  lumen_flutter: ^0.1.0
+  lumen_flutter: ^0.2.0
   equatable: ^2.1.0
   flutter_gpu_shaders: ^0.5.2
   flutter_shaders: ^0.1.3

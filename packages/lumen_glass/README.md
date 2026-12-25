@@ -21,17 +21,15 @@ Lumen Glass requires Dart `>=3.12.0` and Flutter `>=3.47.1`. It depends on
 `lumen_flutter` and Flutter GPU-related packages. The core package does not
 depend on Lumen Glass. The core package supports Flutter `>=3.47.1`.
 
-For local monorepo development, use the repository's workspace setup. For a
-future hosted release, the declared package dependency is:
+For local monorepo development, use the repository's workspace setup. When consuming the core and Glass packages together, use compatible versions:
 
 ```yaml
 dependencies:
-  lumen_flutter: ^0.1.0
+  lumen_flutter: ^0.2.0
   lumen_glass: ^0.1.0
 ```
 
-Neither package has been published to pub.dev yet. Do not treat these version
-constraints as confirmation that hosted packages are currently available.
+The Glass package remains an optional extension; core can be used independently.
 
 ## Configure the renderer
 

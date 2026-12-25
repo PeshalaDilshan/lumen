@@ -7,7 +7,7 @@ The repository contains two packages:
 - **[lumen_flutter](packages/lumen_flutter/)** — the framework-independent core design system: theme, semantic tokens, components, accessibility behavior, and renderer-neutral surface contracts.
 - **[lumen_glass](packages/lumen_glass/)** — an optional Apple Liquid Glass-inspired rendering extension. It depends on core; core never depends on glass.
 
-> **Project status:** Active pre-1.0 development is currently focused on stabilizing the `lumen_flutter` core package. `lumen_glass` is temporarily paused while core APIs, components, accessibility behavior, tests, and documentation are brought to a stable baseline. Public APIs may change before 1.0, and neither package has been published to pub.dev. Native-device visual, accessibility, and performance qualification remains outstanding.
+> **Project status:** Active pre-1.0 development is currently focused on stabilizing the `lumen_flutter` core package. `lumen_glass` is temporarily paused while core APIs, components, accessibility behavior, tests, and documentation are brought to a stable baseline. Public APIs may change before 1.0. Native-device visual, accessibility, and performance qualification remains outstanding.
 
 ## Start here
 
