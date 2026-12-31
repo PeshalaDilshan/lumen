@@ -1,0 +1,19 @@
+---
+title: Theming
+description: Use a built-in Lumen style or provide your own semantic colors.
+---
+
+# Theming
+
+Lumen provides seven built-in styles: Lumen, Slate, Mist, Ember, Sage, Mono, and Aurora. Each style supports light and dark brightness.
+
+```dart
+final theme = LumenThemeData.fromStyle(
+  style: LumenStyle.sage,
+  brightness: LumenBrightness.dark,
+);
+```
+
+Use `LumenApp` to provide light and dark theme data. For custom palettes, construct a `LumenColorScheme` and pass it to `LumenThemeData`.
+
+The style and brightness controls in the site header update mounted Flutter preview views without replacing their component state.

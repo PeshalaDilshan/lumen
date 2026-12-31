@@ -4,7 +4,7 @@ import nextTypescript from 'eslint-config-next/typescript';
 const eslintConfig = [
   ...nextVitals,
   ...nextTypescript,
-  { ignores: ['.next/**', 'out/**', '.source/**', 'next-env.d.ts'] },
+  { ignores: ['.next/**', 'out/**', '.source/**', 'public/flutter/**', 'test-results/**', 'next-env.d.ts'] },
 ];
 
 export default eslintConfig;

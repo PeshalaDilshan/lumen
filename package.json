@@ -1,11 +1,18 @@
 {
   "name": "lumen-workspace",
   "private": true,
+  "packageManager": "pnpm@12.23.0",
   "engines": { "node": ">=22" },
   "scripts": {
     "docs:dev": "pnpm --filter @lumen/docs dev",
     "docs:build": "pnpm --filter @lumen/docs build",
     "docs:lint": "pnpm --filter @lumen/docs lint",
-    "docs:typecheck": "pnpm --filter @lumen/docs typecheck"
+    "docs:typecheck": "pnpm --filter @lumen/docs typecheck",
+    "lint": "pnpm --filter @lumen/docs lint",
+    "typecheck": "pnpm --filter @lumen/docs typecheck",
+    "test": "pnpm --filter @lumen/docs test && cd apps/previews && flutter test",
+    "build": "bash scripts/build-site.sh",
+    "verify:site": "bash scripts/verify-site-output.sh",
+    "test:browser": "pnpm --filter @lumen/docs test:e2e"
   }
 }

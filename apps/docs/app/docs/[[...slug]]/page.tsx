@@ -10,5 +10,5 @@ export default async function DocsPage({ params }: { params: Promise<{ slug?: st
   const page = source.getPage(slug);
   if (!page) notFound();
   const MDX = page.data.body;
-  return <><h1>{page.data.title}</h1>{page.data.description && <p>{page.data.description}</p>}<MDX /></>;
+  return <MDX />;
 }

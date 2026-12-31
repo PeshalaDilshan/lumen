@@ -234,3 +234,18 @@ Automated validation is configured for both packages and the Lumen Glass example
 - Providing a global singleton theme or hidden global component state.
 - Building a CLI before the source-copy contract and component APIs are stable.
 - Publishing a stable package before accessibility, compatibility, and archive review are complete.
+
+## 13. Website and preview applications
+
+The repository keeps application code separate from publishable packages:
+
+- `apps/docs` owns the public Next.js App Router site, Fumadocs MDX content, shadcn/ui source primitives, navigation, component catalog, code examples, and static search data.
+- `apps/previews` owns the internal Flutter Web preview runtime and depends on `lumen_flutter` through `../../packages/lumen_flutter`.
+- `packages/lumen_flutter` remains independently publishable and has no website or preview runtime dependency.
+- `packages/lumen_glass` and its feature work remain paused.
+
+The docs site does not recreate Lumen widgets in React. Its preview hosts mount allowlisted Flutter scenes in one multi-view Flutter engine. The host passes versioned JSON-safe initial data; Dart validates it and renders each attached view with `View` and `ViewCollection`. Style and brightness updates use a typed browser event and retain scene-local interaction state.
+
+The combined site is a static export under `/lumen/`, preserving `https://peshaladilshan.github.io/lumen/`. Flutter assets use `/lumen/flutter/`. The Pages workflow builds and validates pushes to `beta` and `main` and pull requests targeting those branches. Only a successful push build on `main` can deploy. Core validation remains a separate workflow.
+
+Use pnpm from the repository root for docs tooling and the combined build. Flutter preview development and package validation remain ordinary Flutter projects with their own pubspecs. Generated output stays out of both publishable package archives.

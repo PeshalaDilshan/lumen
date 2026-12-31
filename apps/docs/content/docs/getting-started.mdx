@@ -1,0 +1,35 @@
+---
+title: Getting started
+description: Install Lumen and add it to a Flutter application.
+---
+
+# Getting started
+
+Lumen is a Flutter-native component library. It uses Flutter's widgets and rendering layers and does not require a Material or Cupertino application shell.
+
+## Install
+
+```sh
+flutter pub add lumen_flutter
+```
+
+## Add Lumen to your app
+
+Import the public barrel and provide your theme to `LumenApp`:
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:lumen_flutter/lumen_flutter.dart';
+
+void main() {
+  runApp(
+    LumenApp(
+      theme: LumenThemeData.light(),
+      darkTheme: LumenThemeData.dark(),
+      home: const HomeScreen(),
+    ),
+  );
+}
+```
+
+Explore the [component library](../../components/) to see live Flutter previews and Dart examples.

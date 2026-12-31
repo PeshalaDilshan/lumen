@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { SiteHeader } from '@/components/layout/site-header';
+import { SiteThemeProvider } from '@/lib/site-theme';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 export const metadata: Metadata = {
   title: { default: 'Lumen', template: '%s | Lumen' },
@@ -8,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body>{children}</body>
+    <html lang="en">
+      <body><TooltipProvider><SiteThemeProvider><SiteHeader />{children}</SiteThemeProvider></TooltipProvider></body>
     </html>
   );
 }

@@ -15,6 +15,13 @@ The repository currently contains two packages:
 | `packages/lumen_flutter` | Core design system, theme, semantic tokens, components, accessibility, renderer-neutral surface contracts | Depends on Flutter SDK only at runtime. Must not depend on Material, Cupertino, or optional extensions. |
 | `packages/lumen_glass` | Optional Apple Liquid Glass-inspired rendering extension, glass API, engine adapter, geometry, shaders, GPU resources and fallbacks | May depend on `lumen_flutter`; core must never depend on glass. |
 
+The repository also contains two applications:
+
+| Application | Responsibility | Dependency rule |
+| --- | --- | --- |
+| `apps/docs` | Static Next.js website, Fumadocs MDX, shadcn/ui primitives, component catalog, docs, and search | May use JavaScript dependencies; must not recreate Lumen widgets in React. |
+| `apps/previews` | Flutter Web preview runtime for real `lumen_flutter` widgets | Depends on core through a local path; remains an internal app, not a published package. |
+
 Public imports:
 - Core: `package:lumen_flutter/lumen_flutter.dart`
 - Glass: use the package's documented public barrel; do not import private implementation paths from applications.
@@ -117,6 +124,14 @@ Application
 
 Never add a Glass import, Flutter GPU dependency, shader dependency, or vendor implementation dependency to core.
 
+### Documentation and preview applications
+
+The public website is `apps/docs`; the internal Flutter Web preview app is `apps/previews`. JavaScript workspace commands use pnpm from the repository root. The docs app uses static export with `/lumen/`; Flutter runtime assets use `/lumen/flutter/`.
+
+The preview app uses one Flutter Web engine in multi-view mode. The host registers views with `addView` and removes them with `removeView`. Dart starts with `runWidget`, reconciles `FlutterView`s using `ViewCollection`, and validates versioned JSON-safe per-view initial data before selecting a scene from an explicit registry. Host theme updates are limited to Lumen style and brightness. Preview scenes import only the public `lumen_flutter` barrel.
+
+React components may implement site navigation, dialogs, cards, search, code panels, and other website-only UI. They must not approximate or recreate Lumen component previews; previews use actual Flutter widgets. Keep docs and preview dependencies outside `packages/lumen_flutter`. The existing Pages workflow deploys only from pushes to `main`; changes on `beta` build and validate without deployment.
+
 The vendored engine is an implementation detail. Keep vendor types behind the private adapter; application-facing APIs must use Lumen-owned names and types. Preserve required third-party license and attribution files when editing vendored code.
 
 Core renderer contracts describe what a component requests, not how a renderer implements blur, refraction, shader uniforms, render passes, or GPU resources. A renderer must:
@@ -217,6 +232,11 @@ Do not assume core and Glass have identical platform or SDK requirements.
 - `.github/workflows/flutter-core.yml` — core package validation.
 - `.github/workflows/flutter-glass.yml` — Glass analysis/tests/archive and web fallback validation.
 - `.github/workflows/flutter-glass-native.yml` — Android and iOS native release compilation.
+- `.github/workflows/lumen-gallery.yml` — combined static docs and Flutter preview build; Pages deploy is restricted to `main` pushes.
+- `apps/docs/` — Next.js static documentation site.
+- `apps/previews/` — Flutter Web multi-view preview application.
+- `scripts/build-site.sh` — ordered Flutter asset and Next.js export build.
+- `scripts/verify-site-output.sh` — static route and asset checks.
 - `packages/lumen_flutter/` — core package, public barrel, source, tests, example, README, changelog, publishing guide.
 - `packages/lumen_glass/` — optional extension, private engine, shaders, example, tests, engine architecture, and third-party notices.
 
@@ -231,6 +251,28 @@ not be committed. A global Flutter 3.47.1 installation may be used directly;
 do not add machine-specific SDK paths or symlinks to the repository.
 
 Run commands from the relevant package directory unless stated otherwise.
+
+Website workspace (Node.js 22+, pnpm 12.23.0), from the repository root:
+```sh
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm verify:site
+```
+
+The `pnpm build` script builds Flutter previews, stages generated assets under `apps/docs/public/flutter/`, and creates the combined static export in `apps/docs/out/`. Browser QA uses Playwright to launch an existing Brave executable through `BRAVE_PATH`; do not install or download another browser.
+
+Preview app:
+```sh
+cd apps/previews
+flutter pub get
+dart format --output=none --set-exit-if-changed lib test
+dart analyze
+flutter test
+flutter build web --release --base-href /lumen/flutter/
+```
 
 Core:
 ```sh
@@ -336,6 +378,9 @@ Keep CI as small and targeted as possible without weakening required validation.
 - Preserve Android/iOS native compilation and web fallback checks while those targets remain supported validation requirements.
 - Keep permissions least-privilege.
 - Pin tool versions to Flutter `3.47.1` consistently across all workflows.
+- Keep `lumen-gallery.yml` scoped to docs, previews, core package inputs, and build scripts; validate on `beta` and `main` pushes and pull requests targeting those branches.
+- Grant GitHub Pages write and OIDC permissions only to the deploy job, and deploy only after a successful push build on `main`.
+- Do not enable, resume, or modify the paused Glass workflow feature-development status as part of website changes.
 - Do not add matrix dimensions, services, caches, or actions without measurable value.
 - Check workflow syntax and GitHub Actions expression semantics carefully, especially job outputs, path filters, and skipped-job dependencies.
 - Never make a workflow green by suppressing failures or removing meaningful checks.
@@ -344,6 +389,7 @@ Current workflow responsibilities:
 - `flutter-core.yml`: core dependency resolution, Dart analysis, tests, publish archive dry-run.
 - `flutter-glass.yml`: Glass dependency resolution, analysis, tests, archive dry-run, example formatting/analysis, web fallback release build.
 - `flutter-glass-native.yml`: Android APK and iOS simulator release compilation.
+- `lumen-gallery.yml`: Next.js static export plus Flutter Web assets, with deployment restricted to successful `main` pushes.
 
 If changing workflow boundaries or triggers, update this file and repository documentation to match.
 

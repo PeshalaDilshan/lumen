@@ -2,8 +2,9 @@
 
 Documentation and presentation release. No public API changes.
 
-- Add a live interactive gallery, deployed from the example app, and link
-  it from the README and the pub.dev homepage field.
+- Add the static Next.js documentation site and its internal Flutter Web
+  preview app for real Lumen widgets; keep the package example as a compact
+  consumer application.
 - Rewrite the README opening around Lumen's positioning: Flutter-native,
   seven light/dark styles, composable components with caller-owned state,
   and accessibility designed in.
