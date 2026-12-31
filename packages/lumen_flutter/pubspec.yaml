@@ -1,6 +1,8 @@
 name: lumen_flutter
-description: A customizable Flutter UI library with a custom design system and accessible components.
-version: 0.2.0
+description: >-
+  Flutter-native design system with seven light/dark styles, composable
+  accessible components, and no Material or Cupertino dependency.
+version: 0.2.1
 homepage: https://peshaladilshan.github.io/lumen/
 documentation: https://pub.dev/documentation/lumen_flutter/latest/
 repository: https://github.com/PeshalaDilshan/lumen
@@ -8,8 +10,9 @@ issue_tracker: https://github.com/PeshalaDilshan/lumen/issues
 topics:
   - ui
   - design-system
-  - widgets
+  - widget
   - theming
+  - accessibility
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
