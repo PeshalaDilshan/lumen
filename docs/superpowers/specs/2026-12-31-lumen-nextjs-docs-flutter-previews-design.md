@@ -2,7 +2,7 @@
 
 **Status:** Approved design  
 **Date:** 31 December 2026  
-**Target branch:** \`beta\`  
+**Target branch:** `beta`  
 **Scope:** Repository architecture and the first documentation/preview platform
 
 ## Intent
@@ -13,16 +13,16 @@ The website must not reimplement Lumen widgets in React. The Flutter package rem
 
 ## Audience and success
 
-The primary audience is Flutter developers evaluating, learning, and adopting \`lumen_flutter\`.
+The primary audience is Flutter developers evaluating, learning, and adopting `lumen_flutter`.
 
 The architecture succeeds when:
 
-- The public website is easy to navigate, searchable, responsive, and statically hosted at \`https://peshaladilshan.github.io/lumen/\`.
-- Component previews render actual widgets imported from the local \`packages/lumen_flutter\` package.
+- The public website is easy to navigate, searchable, responsive, and statically hosted at `https://peshaladilshan.github.io/lumen/`.
+- Component previews render actual widgets imported from the local `packages/lumen_flutter` package.
 - Multiple visible previews can be hosted by one Flutter Web engine through embedded multi-view mode rather than starting a separate engine for every card.
 - Preview views can be added and removed as the user navigates or scrolls.
 - The seven Lumen styles and light/dark modes can be demonstrated without duplicating the package theme implementation in React.
-- The published \`lumen_flutter\` package remains independently installable and publishable.
+- The published `lumen_flutter` package remains independently installable and publishable.
 - The existing package example remains a small, compiling consumer example.
 - Core package validation and publishing remain independent from website builds.
 
@@ -30,11 +30,11 @@ The architecture succeeds when:
 
 At the time of this design:
 
-- \`beta\` is the sole development branch; \`main\` is stable.
-- \`packages/lumen_flutter\` is the active, published Flutter core package.
-- \`packages/lumen_flutter/example\` currently contains a large gallery implementation and is validated by Core CI.
-- \`packages/lumen_glass\` is an optional extension whose feature development is paused. It is outside this work.
-- \`.github/workflows/lumen-gallery.yml\` currently builds the Flutter example and deploys it to GitHub Pages from \`main\`.
+- `beta` is the sole development branch; `main` is stable.
+- `packages/lumen_flutter` is the active, published Flutter core package.
+- `packages/lumen_flutter/example` currently contains a large gallery implementation and is validated by Core CI.
+- `packages/lumen_glass` is an optional extension whose feature development is paused. It is outside this work.
+- `.github/workflows/lumen-gallery.yml` currently builds the Flutter example and deploys it to GitHub Pages from `main`.
 - Flutter 3.47.1 stable is pinned by the repository and is the current CI SDK.
 
 ## Visual direction
@@ -48,20 +48,20 @@ Use near-black/charcoal surfaces, subtle layers and borders, readable typography
 
 ## Goals
 
-1. Introduce a clear \`apps/\` and \`packages/\` monorepo boundary.
-2. Create \`apps/docs\`, a Next.js App Router application for the public website and documentation.
-3. Create \`apps/previews\`, a dedicated Flutter Web application that depends on \`lumen_flutter\` through a local path dependency.
+1. Introduce a clear `apps/` and `packages/` monorepo boundary.
+2. Create `apps/docs`, a Next.js App Router application for the public website and documentation.
+3. Create `apps/previews`, a dedicated Flutter Web application that depends on `lumen_flutter` through a local path dependency.
 4. Embed the Flutter preview app into Next.js with Flutter Web multi-view support.
 5. Build the docs site as static output for GitHub Pages, retaining the current public URL.
-6. Reorganize the existing large gallery into reusable Flutter preview scenes while keeping \`packages/lumen_flutter/example\` as a minimal consumer example.
+6. Reorganize the existing large gallery into reusable Flutter preview scenes while keeping `packages/lumen_flutter/example` as a minimal consumer example.
 7. Make preview loading, view lifecycle, theme updates, and error states explicit and testable.
 8. Update repository instructions, documentation, scripts, and the Pages workflow to match the new structure.
 
 ## Non-goals
 
-- Do not change or expand the public \`lumen_flutter\` API for the website.
+- Do not change or expand the public `lumen_flutter` API for the website.
 - Do not change the published package version or publish a package release as part of this architecture work.
-- Do not resume, refactor, or add features to \`lumen_glass\`.
+- Do not resume, refactor, or add features to `lumen_glass`.
 - Do not rebuild Flutter component previews as React components or screenshots.
 - Do not introduce a backend, database, account system, server-side search service, analytics, telemetry, or paid hosting.
 - Do not add Turborepo or other orchestration infrastructure without a demonstrated need.
@@ -95,7 +95,7 @@ The Next.js site renders visual approximations of Lumen widgets using React.
 
 ## Target repository structure
 
-\`\`\`text
+```text
 lumen/
 ├── apps/
 │   ├── docs/                 # Next.js public website and documentation
@@ -113,13 +113,13 @@ lumen/
 ├── AGENTS.md
 ├── DESIGN.md
 └── README.md
-\`\`\`
+```
 
 The website is an application, not a Dart package. The preview runtime is also an application, not a published package. The existing package paths remain unchanged.
 
 ## Application responsibilities
 
-### \`apps/docs\`
+### `apps/docs`
 
 - Next.js App Router, TypeScript, React, Tailwind CSS, and shadcn/ui source components for website-only UI.
 - Fumadocs MDX for authored documentation and generated documentation navigation.
@@ -130,23 +130,23 @@ The website is an application, not a Dart package. The preview runtime is also a
 
 The docs website may use React components for its sidebar, dialogs, tabs, search, code panels, cards, and navigation. It must not use React to impersonate a Flutter component preview.
 
-### \`apps/previews\`
+### `apps/previews`
 
 - A Flutter 3.47.1 stable web application.
-- A local dependency on \`../../packages/lumen_flutter\`.
+- A local dependency on `../../packages/lumen_flutter`.
 - A registry of stable preview identifiers mapped to real Lumen widget demonstrations.
-- A multi-view root that uses \`runWidget\`, creates a \`View\` for each attached \`FlutterView\`, and groups views in \`ViewCollection\`.
+- A multi-view root that uses `runWidget`, creates a `View` for each attached `FlutterView`, and groups views in `ViewCollection`.
 - Per-view configuration for preview ID, Lumen style, brightness, and validated example parameters.
 - Per-view state isolation unless a shared state is an intentional part of a particular demonstration.
-- No dependency on private implementation paths from \`lumen_flutter\`.
+- No dependency on private implementation paths from `lumen_flutter`.
 
 The preview registry must be an explicit allowlist. Unknown preview identifiers or invalid configuration must render a clear fallback rather than attempting dynamic code execution or importing arbitrary names.
 
-### \`packages/lumen_flutter/example\`
+### `packages/lumen_flutter/example`
 
 Remain a small, conventional application showing how a package consumer installs and uses the public package barrel. It must continue to resolve the package using the local package path and remain covered by Core CI.
 
-### \`packages/lumen_glass\`
+### `packages/lumen_glass`
 
 No changes are planned. Keep the existing paused status and workflow behavior intact.
 
@@ -156,14 +156,14 @@ Flutter's documented embedded mode is the selected integration:
 
 1. Next.js creates a stable host element for a preview.
 2. A client-side preview manager loads the Flutter bootstrap script only when a preview is needed.
-3. The bootstrap initializes the engine with \`multiViewEnabled: true\`, runs the Flutter app, and exposes the returned app handle to the host integration.
-4. The host calls \`addView\` with the host element and a typed initial-data object.
-5. Dart reads the per-view initial data for the attached \`viewId\`, validates it against the preview registry, and builds the selected component scene inside a \`View\`.
-6. The Flutter root maintains a \`ViewCollection\` as views are attached and removed.
-7. When a preview is unmounted, the host calls \`removeView\` and releases its registration.
+3. The bootstrap initializes the engine with `multiViewEnabled: true`, runs the Flutter app, and exposes the returned app handle to the host integration.
+4. The host calls `addView` with the host element and a typed initial-data object.
+5. Dart reads the per-view initial data for the attached `viewId`, validates it against the preview registry, and builds the selected component scene inside a `View`.
+6. The Flutter root maintains a `ViewCollection` as views are attached and removed.
+7. When a preview is unmounted, the host calls `removeView` and releases its registration.
 8. A small typed host-to-preview update mechanism propagates global style and brightness changes to active views. It must not accept executable code or arbitrary imports.
 
-The bridge should use Flutter's supported web initialization and JavaScript interoperability APIs. It must not depend on deprecated loader entrypoints or assume that \`runApp\` is valid when no implicit view exists; Flutter's current multi-view instructions call for \`runWidget\`.
+The bridge should use Flutter's supported web initialization and JavaScript interoperability APIs. It must not depend on deprecated loader entrypoints or assume that `runApp` is valid when no implicit view exists; Flutter's current multi-view instructions call for `runWidget`.
 
 ### Lifecycle and performance
 
@@ -180,69 +180,69 @@ The bridge should use Flutter's supported web initialization and JavaScript inte
 
 - MDX owns explanatory documentation, installation guidance, design-system guides, and component reference pages.
 - A component metadata source defines each component's title, category, description, preview ID, and Dart example reference.
-- Preview IDs map to explicit Flutter scenes in \`apps/previews\`.
+- Preview IDs map to explicit Flutter scenes in `apps/previews`.
 - The component explorer must show an actual Flutter preview, a code view, and relevant variants/states where the component supports them.
 - Provide textual descriptions and code alongside previews so the documentation remains useful when the Flutter runtime is loading or unavailable.
 - Do not document unsupported component variants or claim that an interaction works unless the Flutter preview demonstrates it.
 
 ## Static hosting and URL behavior
 
-- Preserve \`https://peshaladilshan.github.io/lumen/\`.
-- Configure Next.js static export with the \`/lumen\` base path and directory-style trailing-slash output to support GitHub Pages subpath hosting and direct navigation to generated pages.
-- Build the Flutter preview app into a dedicated static asset directory under the Next.js public output, using a matching \`/lumen/flutter/\` asset base.
+- Preserve `https://peshaladilshan.github.io/lumen/`.
+- Configure Next.js static export with the `/lumen` base path and directory-style trailing-slash output to support GitHub Pages subpath hosting and direct navigation to generated pages.
+- Build the Flutter preview app into a dedicated static asset directory under the Next.js public output, using a matching `/lumen/flutter/` asset base.
 - The combined Pages artifact must contain the Next.js static export and the Flutter runtime assets.
 - Update the existing Pages workflow rather than creating a competing deployment workflow.
-- Deploy only from \`main\`; validate pull requests targeting the stable deployment branch without publishing preview changes to the public site.
-- Keep the existing public deployment live while work proceeds on \`beta\`; it changes only after the completed work reaches \`main\`.
+- Deploy only from `main`; validate pull requests targeting the stable deployment branch without publishing preview changes to the public site.
+- Keep the existing public deployment live while work proceeds on `beta`; it changes only after the completed work reaches `main`.
 
 Next.js static export does not support features that require a request-time Node.js server, such as server actions, request-dependent route handlers, cookies, rewrites, or runtime image optimization. Fumadocs must be configured for static output and static search indexes.
 
 ## Tooling choices
 
 - Root JavaScript workspace uses pnpm and contains the Next.js docs app.
-- \`apps/previews\` remains a normal Flutter project and is not treated as a pnpm package.
+- `apps/previews` remains a normal Flutter project and is not treated as a pnpm package.
 - Do not include Dart package directories in JavaScript workspace patterns.
 - Use the current mutually compatible stable releases of Next.js, React, Fumadocs, Tailwind CSS, and shadcn/ui at implementation time; pin resolved versions in the lockfile.
 - Use Node.js 22 or newer for the current Fumadocs toolchain.
 - Do not add Turborepo initially. Root scripts are sufficient for the two applications and their ordered build.
 - Continue using the repository-pinned Flutter 3.47.1 stable SDK.
-- Do not add a runtime dependency to \`lumen_flutter\`.
+- Do not add a runtime dependency to `lumen_flutter`.
 
 ## CI and deployment boundaries
 
-- Core package validation remains scoped to \`packages/lumen_flutter/**\` and its own workflow.
+- Core package validation remains scoped to `packages/lumen_flutter/**` and its own workflow.
 - Website validation covers docs sources, Next.js configuration, and root JavaScript workspace files.
-- Preview validation covers \`apps/previews/**\`, \`packages/lumen_flutter/**\`, and the Flutter SDK pin.
+- Preview validation covers `apps/previews/**`, `packages/lumen_flutter/**`, and the Flutter SDK pin.
 - The Pages deployment workflow builds Flutter previews first, stages their web output into the docs app, builds the Next.js static export, and uploads one combined artifact.
 - The deployment job requires the successful build job and has Pages permissions only.
-- Push deployment is restricted to \`main\`; pull requests must build and validate without deploying.
+- Push deployment is restricted to `main`; pull requests must build and validate without deploying.
 - Keep latest-commit cancellation behavior for deployment builds where appropriate.
 - Do not modify the paused Glass workflows as part of this work.
 
 ## Compatibility and repository rules
 
-- \`beta\` remains the only development branch. Do not create another branch.
-- Do not commit directly to \`main\`.
-- Preserve published package path \`packages/lumen_flutter\`, public import \`package:lumen_flutter/lumen_flutter.dart\`, pubspec constraints, package version, and release history.
+- `beta` remains the only development branch. Do not create another branch.
+- Do not commit directly to `main`.
+- Preserve published package path `packages/lumen_flutter`, public import `package:lumen_flutter/lumen_flutter.dart`, pubspec constraints, package version, and release history.
 - Do not alter or remove public APIs merely because the new website does not currently call them.
 - Keep core free of Material, Cupertino, website, and optional-extension dependencies.
 - Preserve current tests and add equivalent coverage when moving or extracting gallery behavior.
-- Update \`AGENTS.md\`, \`README.md\`, and \`DESIGN.md\` so the repository map, development commands, CI responsibilities, and application/package boundaries remain accurate.
+- Update `AGENTS.md`, `README.md`, and `DESIGN.md` so the repository map, development commands, CI responsibilities, and application/package boundaries remain accurate.
 
 ## Acceptance criteria
 
-1. The repository has the target \`apps/docs\` and \`apps/previews\` boundaries without moving the published package.
-2. \`apps/docs\` builds as a static Next.js export and supports the \`/lumen/\` GitHub Pages base path.
+1. The repository has the target `apps/docs` and `apps/previews` boundaries without moving the published package.
+2. `apps/docs` builds as a static Next.js export and supports the `/lumen/` GitHub Pages base path.
 3. MDX documentation pages and static search output are generated without a request-time server.
-4. \`apps/previews\` builds with Flutter 3.47.1 and imports the local core package.
+4. `apps/previews` builds with Flutter 3.47.1 and imports the local core package.
 5. A browser smoke test demonstrates that one Flutter engine can render at least two different Lumen preview scenes into separate host elements.
 6. The host can remove a preview view without leaving an attached canvas or active registration behind.
 7. Invalid preview identifiers produce a safe fallback.
 8. The docs style/brightness control updates active preview scenes.
 9. Preview runtime loading is deferred until a preview is needed, and non-preview pages do not load Flutter assets.
 10. The minimal package example, Core CI, package archive validation, and pubspec constraints remain intact.
-11. The existing GitHub Pages workflow deploys the combined static site only from \`main\`, and direct links to documentation pages work after deployment.
-12. The public URL remains \`https://peshaladilshan.github.io/lumen/\`.
+11. The existing GitHub Pages workflow deploys the combined static site only from `main`, and direct links to documentation pages work after deployment.
+12. The public URL remains `https://peshaladilshan.github.io/lumen/`.
 
 ## External technical references
 
