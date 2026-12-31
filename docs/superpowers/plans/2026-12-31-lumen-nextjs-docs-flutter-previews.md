@@ -209,7 +209,7 @@
 
 - [ ] **Step 6: Test host manager lifecycle**
   
-  Test duplicate mount protection, one-time bootstrap initialization, unmount cleanup, failed initialization, and update delivery. Verify that two preview containers can mount different registered scenes. Use Playwright for browser-level lifecycle assertions. Read initial view configuration through Flutter's documented \\`dart:ui_web\\` \\`views.getInitialData(viewId)\\` API and validate the versioned allowlisted payload. Use Playwright for browser-level lifecycle assertions.
+  Test duplicate mount protection, one-time bootstrap initialization, unmount cleanup, failed initialization, and update delivery. Verify that two preview containers can mount different registered scenes. Read initial view configuration through Flutter's documented \\`dart:ui_web\\` \\`views.getInitialData(viewId)\\` API and validate the versioned allowlisted payload. Use Playwright for browser-level lifecycle assertions.
 
 - [ ] **Step 7: Validate with a browser smoke test**
   
@@ -234,7 +234,6 @@
 - Create: \`apps/docs/components/component-explorer/component-search.tsx\`
 - Create: \`apps/docs/components/component-explorer/component-card.tsx\`
 - Create: \`apps/docs/components/component-explorer/component-grid.tsx\`
-- Create: \`apps/docs/components/component-explorer/component-catalog.ts\`
 - Create: \`apps/docs/components/code/dart-code-panel.tsx\`
 - Create: \`apps/docs/content/docs/\` component and guide MDX files
 - Create: \`apps/docs/lib/component-catalog.ts\`
@@ -337,7 +336,7 @@
 **Interfaces:**
 - Root \`pnpm build\` builds the Flutter preview app, stages its web output under the docs app public assets, then builds Next.js static output.
 - The Pages artifact path is the Next.js \`out\` directory containing both generated site files and Flutter assets.
-- Deployment runs only for a push to \`main\`; pull-request runs build and validate without Pages deployment.
+- The Pages build validates pushes to both \\`beta\\` and \\`main\\` plus pull requests targeting either branch. It deploys only after a successful push build on \\`main\\`.
 
 - [ ] **Step 1: Add build output verification tests**
   
@@ -349,7 +348,7 @@
 
 - [ ] **Step 3: Update the Pages workflow**
   
-  Trigger on relevant docs, preview, root tooling, Flutter core, SDK pin, and workflow changes. Validate pull requests targeting \`beta\` and \`main\`; build on pushes to \`main\` for deployment. Restrict Pages deployment to \`main\`, grant Pages permissions only to the deployment job, retain concurrency cancellation, and upload one combined artifact.
+  Trigger build validation on relevant changes pushed to both \\`beta\\` and \\`main\\`, and on pull requests targeting either branch. A push to \\`beta\\` must build and validate but never deploy. A push to \\`main\\` builds and deploys only after validation succeeds. Restrict Pages permissions to the deploy job, retain concurrency cancellation, and upload one combined artifact.
 
 - [ ] **Step 4: Verify the static output**
   
