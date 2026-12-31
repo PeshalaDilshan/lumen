@@ -1,3 +1,10 @@
+## Unreleased
+
+- Add a browser-based interactive gallery hosted on GitHub Pages.
+- Improve the gallery introduction with a clear package description and a
+  copyable installation command.
+- Link the live gallery and API reference from package metadata and README.
+
 ## 0.2.0
 
 - Align the 0.2.0 release notes, pub.dev installation guidance, and validation coverage.
