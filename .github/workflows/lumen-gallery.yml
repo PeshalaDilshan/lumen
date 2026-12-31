@@ -1,0 +1,79 @@
+name: Deploy Lumen Gallery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/lumen_flutter/**"
+      - ".fvmrc"
+      - ".github/workflows/lumen-gallery.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "packages/lumen_flutter/**"
+      - ".fvmrc"
+      - ".github/workflows/lumen-gallery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lumen-gallery-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Flutter gallery
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/lumen_flutter/example
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.1"
+          channel: stable
+          cache: true
+
+      - name: Resolve example dependencies
+        run: flutter pub get
+
+      # The example currently targets desktop. Generate the web bootstrap
+      # files in the ephemeral runner so the repository's other platform
+      # metadata is not rewritten or removed by flutter create.
+      - name: Configure Flutter web target
+        run: flutter create . --platforms=web
+
+      - name: Build production gallery
+        run: flutter build web --release --base-href /lumen/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: packages/lumen_flutter/example/build/web
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Publish gallery
+        id: deployment
+        uses: actions/deploy-pages@v5
