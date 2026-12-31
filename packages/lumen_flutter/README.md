@@ -1,36 +1,45 @@
 # lumen_flutter
 
-A modern Flutter UI library with a custom design system. Lumen is built on Flutter's widget and rendering foundations without depending on Material or Cupertino widgets.
+**Build Flutter interfaces that feel like your product — not like Material.**
 
-[pub.dev](https://pub.dev/packages/lumen_flutter) · [Live interactive gallery](https://peshaladilshan.github.io/lumen/) · [API reference](https://pub.dev/documentation/lumen_flutter/latest/) · [GitHub repository](https://github.com/PeshalaDilshan/lumen)
+Lumen is a Flutter-native design system: composable components, semantic
+theme tokens, and accessible interactions, built on Flutter's widget and
+rendering foundations without depending on Material or Cupertino widgets.
+Pick one of seven built-in styles, or define your own color scheme, and
+every component follows.
 
-## Live gallery
+[**Live gallery**](https://peshaladilshan.github.io/lumen/) ·
+[pub.dev](https://pub.dev/packages/lumen_flutter) ·
+[API reference](https://pub.dev/documentation/lumen_flutter/latest/) ·
+[GitHub](https://github.com/PeshalaDilshan/lumen)
 
-Explore the package in a running Flutter web application. The gallery includes
-interactive examples for themes, forms, navigation, overlays, data components,
-and responsive layouts.
-
-**[Open the Lumen interactive gallery](https://peshaladilshan.github.io/lumen/)**
-
-
-> **Latest release:** `0.2.0`. Lumen is an active pre-1.0 package;
-> public APIs may evolve before 1.0. Core CI validates formatting, static
-> analysis, tests, the example app, and the pub.dev archive.
-
-## Installation
-
-Install the package from pub.dev:
+## Install
 
 ```sh
 flutter pub add lumen_flutter
 ```
 
-Or pin a specific compatible version in your `pubspec.yaml`:
+## Why Lumen
 
-```yaml
-dependencies:
-  lumen_flutter: ^0.2.0
-```
+- **Your design language, not a platform costume.** Seven complete styles —
+  Lumen, Slate, Mist, Ember, Sage, Mono and Aurora — each in light and dark,
+  plus custom color schemes through semantic tokens.
+- **Flutter-native, dependency-light.** No Material or Cupertino widget
+  dependencies, and no mandatory runtime dependencies beyond Flutter.
+- **Composable, caller-owned state.** Components expose explicit state and
+  callbacks; your app keeps routing, data and persistence.
+- **Accessibility designed in.** Keyboard navigation, visible focus,
+  semantics, live regions and reduced-motion handling are part of the
+  components, not an afterthought.
+- **Surfaces beyond flat cards.** Solid and translucent surfaces with
+  optional backdrop blur through a renderer-neutral material definition.
+- **The full app surface.** Forms, overlays, navigation, command palette,
+  data table, calendar, carousel, tabs, toasts and more — see the
+  [live gallery](https://peshaladilshan.github.io/lumen/).
+
+> **Status:** `0.2.1`, active pre-1.0 development. Public APIs may evolve
+> before 1.0. Requires Flutter `>=3.47.1` and Dart `>=3.4.0 <4.0.0`.
+> Supports Android, iOS, Linux, macOS, Web and Windows.
 
 ## Quick start
 
