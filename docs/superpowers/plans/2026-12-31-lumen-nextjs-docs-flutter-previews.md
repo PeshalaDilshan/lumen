@@ -182,7 +182,7 @@
 
 **Interfaces:**
 - The bootstrap exposes a single initialized Flutter app handle to the Next.js preview manager.
-- The host manager provides mount, update, and unmount operations keyed by a stable preview instance ID.
+- The host manager provides mount, update, and unmount operations keyed by a stable preview instance ID. Each host element must reserve non-zero width and height and use `position: relative` plus `overflow: hidden` before mounting.
 - Initial view data contains only validated preview ID and configuration values.
 - Dart renders each attached FlutterView using \`View\` and \`ViewCollection\`; the root uses \`runWidget\` for multi-view mode.
 - The update channel carries typed theme/brightness updates only; it does not accept source code, arbitrary imports, or executable callbacks from content metadata.
@@ -261,7 +261,7 @@
 
 - [ ] **Step 4: Build the component explorer**
   
-  Add category filters, text search, a responsive card grid at `/components`, and component detail pages at `/components/[slug]` with live preview and Dart code tabs. Keep MDX documentation under `/docs` to avoid route ownership conflicts. The actual preview region must use the Flutter preview manager from Task 3.
+  Add category filters, text search, a responsive card grid at `/components`, and component detail pages at `/components/[slug]` with live preview and Dart code tabs. Keep MDX documentation under `/docs` to avoid route ownership conflicts. Keep the single canonical catalog module at `apps/docs/lib/component-catalog.ts`; components consume it instead of maintaining a second catalog. The actual preview region must use the Flutter preview manager from Task 3.
 
 - [ ] **Step 5: Connect global theme controls**
   
