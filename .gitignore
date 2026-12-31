@@ -19,3 +19,12 @@ coverage/
 # OS
 .DS_Store
 Thumbs.db
+# JavaScript workspace
+node_modules/
+.pnpm-store/
+
+# Next.js static documentation app
+apps/docs/.next/
+apps/docs/out/
+apps/docs/.source/
+apps/docs/next-env.d.ts

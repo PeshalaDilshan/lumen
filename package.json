@@ -1,0 +1,11 @@
+{
+  "name": "lumen-workspace",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "docs:dev": "pnpm --filter @lumen/docs dev",
+    "docs:build": "pnpm --filter @lumen/docs build",
+    "docs:lint": "pnpm --filter @lumen/docs lint",
+    "docs:typecheck": "pnpm --filter @lumen/docs typecheck"
+  }
+}
