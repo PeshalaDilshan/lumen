@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:lumen_flutter/lumen_flutter.dart';
 
 void main() {
@@ -21,6 +22,15 @@ class LumenGalleryApp extends StatefulWidget {
 class _LumenGalleryAppState extends State<LumenGalleryApp> {
   LumenStyle _style = LumenStyle.lumen;
   bool _dark = false;
+  bool _installCommandCopied = false;
+
+  Future<void> _copyInstallCommand() async {
+    await Clipboard.setData(
+      const ClipboardData(text: 'flutter pub add lumen_flutter'),
+    );
+    if (!mounted) return;
+    setState(() => _installCommandCopied = true);
+  }
   bool _checked = true;
   String? _selectedPlan = 'Starter';
   DateTime? _selectedDate = DateTime.now();
@@ -66,20 +76,10 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                'Build with clarity.',
-                                style: theme.typography.display.copyWith(
-                                  color: colors.foreground,
-                                ),
-                              ),
-                              SizedBox(height: theme.spacing.sm),
-                              Text(
-                                'A component playground for Lumen Flutter. '
-                                'Explore the primitives, form controls, '
-                                'overlays and advanced components.',
-                                style: theme.typography.body.copyWith(
-                                  color: colors.mutedForeground,
-                                ),
+                              _GalleryHero(
+                                theme: theme,
+                                copied: _installCommandCopied,
+                                onCopyInstallCommand: _copyInstallCommand,
                               ),
                               SizedBox(height: theme.spacing.xl),
                               _Section(
@@ -887,6 +887,109 @@ class _LumenGalleryAppState extends State<LumenGalleryApp> {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class _GalleryHero extends StatelessWidget {
+  const _GalleryHero({
+    required this.theme,
+    required this.copied,
+    required this.onCopyInstallCommand,
+  });
+
+  final LumenThemeData theme;
+  final bool copied;
+  final VoidCallback onCopyInstallCommand;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = theme.colors;
+
+    return Container(
+      padding: EdgeInsets.all(theme.spacing.xl),
+      decoration: BoxDecoration(
+        color: colors.surface,
+        border: Border.all(color: colors.border),
+        borderRadius: BorderRadius.circular(theme.radius.lg),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const LumenBadge(
+            variant: LumenBadgeVariant.primary,
+            child: Text('FLUTTER-NATIVE DESIGN SYSTEM'),
+          ),
+          SizedBox(height: theme.spacing.md),
+          Text(
+            'Build with clarity.',
+            style: theme.typography.display.copyWith(
+              color: colors.foreground,
+            ),
+          ),
+          SizedBox(height: theme.spacing.sm),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: Text(
+              'A cohesive set of accessible, composable Flutter components. '
+              'Bring your interface together with seven built-in styles, '
+              'light and dark themes, and no Material or Cupertino dependency.',
+              style: theme.typography.body.copyWith(
+                color: colors.mutedForeground,
+              ),
+            ),
+          ),
+          SizedBox(height: theme.spacing.xl),
+          Container(
+            padding: EdgeInsets.all(theme.spacing.md),
+            decoration: BoxDecoration(
+              color: colors.muted,
+              border: Border.all(color: colors.border),
+              borderRadius: BorderRadius.circular(theme.radius.md),
+            ),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: theme.spacing.md,
+              runSpacing: theme.spacing.sm,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'GET STARTED',
+                      style: theme.typography.label.copyWith(
+                        color: colors.mutedForeground,
+                        letterSpacing: 1,
+                      ),
+                    ),
+                    SizedBox(height: theme.spacing.xs),
+                    Text(
+                      'flutter pub add lumen_flutter',
+                      style: theme.typography.body.copyWith(
+                        color: colors.foreground,
+                      ),
+                    ),
+                  ],
+                ),
+                LumenButton(
+                  variant: LumenButtonVariant.outline,
+                  onPressed: onCopyInstallCommand,
+                  child: Text(copied ? 'Copied' : 'Copy command'),
+                ),
+              ],
+            ),
+          ),
+          SizedBox(height: theme.spacing.md),
+          Text(
+            '7 styles  •  Light and dark themes  •  200+ public API declarations',
+            style: theme.typography.label.copyWith(
+              color: colors.mutedForeground,
+            ),
+          ),
+        ],
       ),
     );
   }
