@@ -1,5 +1,17 @@
-## 0.2.0
+## 0.2.1 - unreleased
 
+Documentation and presentation release. No public API changes.
+
+- Add a live interactive gallery, deployed from the example app, and link
+  it from the README and the pub.dev homepage field.
+- Rewrite the README opening around Lumen's positioning: Flutter-native,
+  seven light/dark styles, composable components with caller-owned state,
+  and accessibility designed in.
+- Clarify the package description and add the `accessibility` topic.
+- Correct stale release-status wording left over from before the 0.2.0
+  publish.
+
+## 0.2.0 - 2026-12-25
 - Align the 0.2.0 release notes, pub.dev installation guidance, and validation coverage.
 - Add the transport-neutral `LumenConnection` and opt-in
   `LumenConnectionBinding<T>` for application data and development tooling.
@@ -129,8 +141,11 @@
 - Handle runtime replacement of externally supplied text-field controllers and focus nodes without leaking internally owned objects.
 - Document controller and focus-node ownership, calendar selection behaviour, and table overflow guidance.
 
-## 0.1.0
+## 0.1.0 - internal, not published
 
+Initial internal release used to develop the core design system. First public release was 0.2.0.
+
+<!-- Historical internal implementation notes retained below for contributors. -->
 - Add the transport-neutral `LumenConnection` protocol for application data
   and development-tool channels with request/reply, lifecycle state,
   bounded reconnects, and timeout handling.
