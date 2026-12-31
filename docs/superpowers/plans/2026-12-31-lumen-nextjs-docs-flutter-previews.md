@@ -209,7 +209,7 @@
 
 - [ ] **Step 6: Test host manager lifecycle**
   
-  Test duplicate mount protection, one-time bootstrap initialization, unmount cleanup, failed initialization, and update delivery. Verify that two preview containers can mount different registered scenes. Use Playwright for browser-level lifecycle assertions. Use Playwright for browser-level lifecycle assertions.
+  Test duplicate mount protection, one-time bootstrap initialization, unmount cleanup, failed initialization, and update delivery. Verify that two preview containers can mount different registered scenes. Use Playwright for browser-level lifecycle assertions. Read initial view configuration through Flutter's documented \\`dart:ui_web\\` \\`views.getInitialData(viewId)\\` API and validate the versioned allowlisted payload. Use Playwright for browser-level lifecycle assertions.
 
 - [ ] **Step 7: Validate with a browser smoke test**
   
